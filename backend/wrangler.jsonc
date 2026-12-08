@@ -1,0 +1,22 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // LOCAL DEVELOPMENT ONLY. Never use this file to deploy.
+  "name": "dobre-wariaty-api-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  "vars": { "LOG_LEVEL": "info" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dobre-wariaty-db",
+      // Explicit local placeholder, NOT a Cloudflare resource identifier.
+      "database_id": "LOCAL_ONLY_D1_PLACEHOLDER",
+      "migrations_dir": "migrations",
+      "remote": false,
+    },
+  ],
+  "r2_buckets": [{ "binding": "STORAGE", "bucket_name": "dobre-wariaty-storage", "remote": false }],
+}

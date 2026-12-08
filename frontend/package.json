@@ -1,0 +1,26 @@
+{
+  "name": "@dobre-wariaty/frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dobre-wariaty/shared": "0.0.0",
+    "pinia": "4.1.0",
+    "vue": "3.5.47",
+    "vue-router": "5.6.1",
+    "@lucide/vue": "1.89.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-vue": "6.1.1",
+    "sass": "1.108.2",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.1",
+    "vue-tsc": "3.4.1"
+  }
+}

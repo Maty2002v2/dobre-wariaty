@@ -1,0 +1,20 @@
+{
+  "name": "@dobre-wariaty/backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "WRANGLER_SEND_METRICS=false WRANGLER_LOG_PATH=.wrangler/logs wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "build": "esbuild src/index.ts --bundle --format=esm --platform=neutral --target=es2022 --outfile=dist/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dobre-wariaty/shared": "0.0.0",
+    "hono": "5.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261207.1",
+    "esbuild": "0.28.2",
+    "wrangler": "4.171.1"
+  }
+}

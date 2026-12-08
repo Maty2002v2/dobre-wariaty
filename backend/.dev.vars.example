@@ -1,0 +1,3 @@
+# Optional local override. Copy to .dev.vars; never commit real secrets.
+# Accepted logging levels: info, error, silent.
+LOG_LEVEL=info

@@ -1,0 +1,20 @@
+import { createApp } from 'vue';
+import { createPinia } from 'pinia';
+import App from './App.vue';
+import { router } from './router';
+import { useThemeStore } from './stores/theme';
+import { brand } from './config/brand';
+import './styles/tailwind.css';
+import './styles/tokens.css';
+import './styles/global.scss';
+
+const app = createApp(App);
+const pinia = createPinia();
+app.use(pinia);
+useThemeStore(pinia);
+const description = document.createElement('meta');
+description.name = 'description';
+description.content = brand.description;
+document.head.append(description);
+app.use(router);
+app.mount('#app');

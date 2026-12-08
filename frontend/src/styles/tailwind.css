@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@source '../**/*.{vue,ts}';
+
+@theme inline {
+  --color-secondary: var(--text-secondary);
+}
