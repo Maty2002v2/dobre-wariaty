@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
+import { RouterLink } from 'vue-router';
 import { ArrowDown, CheckCircle2, CircleAlert, LoaderCircle, Sprout } from '@lucide/vue';
 import BaseButton from '../components/BaseButton.vue';
 import BaseCard from '../components/BaseCard.vue';
@@ -25,6 +26,10 @@ onMounted(check);
         >Poznaj fundament <ArrowDown :size="18" aria-hidden="true"
       /></a>
     </section>
+
+    <RouterLink to="/design-system" class="gallery-entry"
+      >Otwórz galerię systemu wizualnego →</RouterLink
+    >
 
     <div id="foundation" class="grid scroll-mt-6 gap-5 md:grid-cols-2">
       <BaseCard aria-labelledby="api-title">
@@ -79,6 +84,15 @@ onMounted(check);
 </template>
 
 <style scoped lang="scss">
+.gallery-entry {
+  display: block;
+  width: fit-content;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--border-decorative);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-weight: 750;
+}
 .hero {
   max-width: 52rem;
   h1 {

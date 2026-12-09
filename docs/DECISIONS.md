@@ -55,3 +55,59 @@
 - Decyzja: ESLint 10, oficjalny @lucide/vue, testy komponentów przez Vue createApp/jsdom/Vitest bez @vue/test-utils.
 - Uzasadnienie: ostrzeżenia o zakończeniu wsparcia ESLint 9 i starej nazwie Lucide oraz podatności w dodatkowym drzewie formatowania HTML narzędzia testowego. Zakres małych testów nie wymaga tego pakietu.
 - Konsekwencje: zachowano wszystkie scenariusze testowe, zmniejszono zależności, finalny npm audit zgłasza 0 podatności. Nie wymuszano zmian transytywnych overrides ani audit fix --force.
+
+## DW-008 — zakres etapu 01A i rozdzielenie wyglądu
+
+- Data: 2026-12-08.
+- Status: ZATWIERDZONA PRZEZ WŁAŚCICIELA w zleceniu etapu 01A.
+- Decyzja: dwie skórki, cztery wynikowe kombinacje, niezależna preferencja solar/light/dark/system; nowy użytkownik adventure + solar. Galeria i dostarczone grafiki, bez dashboardu, nowych funkcji biznesowych i etapu 01B.
+- Uzasadnienie: ocena wspólnego systemu wizualnego przed budową docelowego układu.
+- Konsekwencje: zastępuje domyślne ustawienie systemowe z DW-005 dla nowych użytkowników. Zachowujemy jawne stare preferencje. Etap 00 jest zaakceptowany; jego raport pozostaje historyczny.
+
+## DW-009 — astronomia i aktualizacja wyglądu
+
+- Data: 2026-12-08.
+- Status: ROBOCZA TECHNICZNA AGENTA w ramach zatwierdzonego trybu solar.
+- Decyzja: SunCalc 2.1.4 (BSD-2-Clause, natywne typy, bez runtime dependencies), Intl Europe/Warsaw, półotwarty przedział od wschodu do zachodu, jeden timer 30 s i odświeżenie po powrocie do karty. Niezależna referencja USNO, tolerancja 120 s. Fallback do urządzenia.
+- Uzasadnienie: lokalna, mała biblioteka zamiast własnego modelu astronomicznego lub zewnętrznego API; poprawna data Polski niezależnie od urządzenia.
+- Konsekwencje: wynik opisuje umowny horyzont; nie zależy od pogody. Zegar klienta nie jest źródłem prawdy biznesowej. Symulacja tylko lokalna, lata 2000–2099; jesienną dwuznaczną godzinę rozstrzygamy na wcześniejsze wystąpienie, wiosenną lukę odrzucamy.
+
+## DW-010 — trwałość preferencji i pierwszy render
+
+- Data: 2026-12-08.
+- Status: ROBOCZA TECHNICZNA AGENTA.
+- Decyzja: wersjonowany obiekt dw-appearance-v1, odczyt starego dw-theme, walidowane wartości, bezpieczna obsługa niedostępnego storage. Ten sam moduł preferencji i solar w bootstrapie head i Pinia.
+- Uzasadnienie: niezależne ustawienia oraz ograniczenie błysku niewłaściwego motywu bez rozbieżnych algorytmów.
+- Konsekwencje: skrypt generowany przez esbuild; produkcyjne CSP wymaga później hash/nonce. Nie powstaje PWA ani stan na backendzie.
+
+## DW-011 — materiały graficzne i lokalne warstwy
+
+- Data: 2026-12-08.
+- Status: ZATWIERDZONE PRZEZ WŁAŚCICIELA materiały i ograniczenia; ROBOCZA TECHNICZNA AGENTA realizacja.
+- Decyzja: zachowanie 37 PNG, 106 proporcjonalnych wariantów WebP, typed catalogue, lazy loading, bez wycinania i zmian artystycznych. Scena demonstracyjna, slot postaci za skałami, krótki crossfade po decode; gaming wykorzystuje CSS bez leśnych dekoracji.
+- Uzasadnienie: ograniczenie transferu i kontrolowana hierarchia warstw przy zachowaniu wspólnych płócien par dzień/noc.
+- Konsekwencje: różnice geometrii zatwierdzonych ilustracji pozostają widoczne w przenikaniu. Brak finalnej animacji wymiany kompasu na latarnię, sekretów i silnika efektów. Globalny layout otoczenia ustali etap 01B.
+
+## DW-012 — typografia, dostępność i moneta
+
+- Data: 2026-12-08.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym zakresie.
+- Decyzja: lokalne fonty systemowe, semantyczne tokeny czterech kombinacji, natywny dialog z jawnym cyklem Tab, natywne selecty, tooltip obsługujący dotyk. Moneta jako dwa płaskie obrazy CSS 3D, tylko ręczny start i stop.
+- Uzasadnienie: brak zewnętrznych fontów i zbędnych zależności; dostępne kontrolki i mały koszt animacji.
+- Konsekwencje: fonty różnią się między OS; obrót nie daje realistycznej grubości monety. Reduced motion wyłącza ruch, pozostawiając ręczny wybór awersu/rewersu. Nie dodano modeli ani bibliotek 3D.
+
+## DW-013 — dopracowanie charakteru systemu 01A.1
+
+- Data: 2026-12-09.
+- Status: ZATWIERDZONA PRZEZ WŁAŚCICIELA w zleceniu 01A.1; szczegóły wyglądu DO OCENY.
+- Decyzja: rozwijamy istniejące komponenty i galerię, rozróżniając kształty, materiały, cienie i oświetlenie skórek. Dodajemy demonstracyjną aktywną serię i wspólne porównanie czterech kombinacji.
+- Uzasadnienie: po ocenie 01A właściciel uznał fundament i palety za zadowalające, ale oczekuje wyraźniejszego charakteru inspirowanego grami.
+- Konsekwencje: zachowujemy astronomię, preferencje, backend, bazę i wszystkie zatwierdzone grafiki. Brak etapu 01B i funkcji biznesowych.
+
+## DW-014 — materiały CSS, izolowane porównanie i rant monety
+
+- Data: 2026-12-09.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym zakresie 01A.1.
+- Decyzja: dodatkowe tokeny materiałów i reliefu, pseudoelementy CSS, refleks 520 ms na interakcję, wspólny PortalExampleCard w galerii i lokalnych wrapperach porównania. Rant monety: 48 segmentów, średnica około 174 px, grubość 12 px, przy oryginalnych stronach 180 px. Niezmienione API bazowych komponentów.
+- Uzasadnienie: różny charakter przy wspólnej implementacji, bez nowych bibliotek/bitmap, bez zapisu preferencji przez podglądy. Rant pozostaje widoczny również przy 90° obrotu.
+- Konsekwencje: moneta to przybliżenie CSS, oświetlenie jest stylizowane i związane z segmentami, bez fizycznego renderowania. Drobne różnice obrysu wynikają z oryginalnych grafik. Progress używa aktualizacji szerokości bez animacji, zachowując zaokrąglenia. Przycisk odbioru pokazuje tylko lokalny komunikat, a nie operację punktową. Zrzuty 01A.1 trafiają do osobnego podkatalogu, zachowując historię 01A.

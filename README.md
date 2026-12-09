@@ -1,6 +1,6 @@
 # Dobre Wariaty
 
-Lokalny fundament portalu społeczności TJM — To Ja Mati. Etap 00: demonstracyjna aplikacja Vue, health API Hono/Workers, lokalne D1 i R2, dokumentacja i testy. Funkcje społecznościowe, konta oraz Punkty Stylu nie są jeszcze wdrożone.
+Portal społeczności TJM — Dobre Wariaty. Etap 00 jest zaakceptowany. Etap 01A dodaje galerię systemu wizualnego, dwie skórki, naturalny cykl dnia i nocy dla Warszawy oraz warstwowe otoczenie. Funkcje społecznościowe, konta oraz operacje Punktów Stylu nie są jeszcze wdrożone.
 
 ## Wymagania
 
@@ -59,6 +59,7 @@ npm run dev
 ```
 
 - Frontend: http://127.0.0.1:5173
+- Galeria etapu 01A: http://127.0.0.1:5173/design-system
 - Backend: http://127.0.0.1:8787/api/v1/health
 - API przez proxy: http://127.0.0.1:5173/api/v1/health
 
@@ -68,19 +69,20 @@ Nie trzeba kopiować plików środowiskowych. Opcjonalnie skopiuj backend/.dev.v
 
 ## Polecenia
 
-| Polecenie            | Znaczenie                                              |
-| -------------------- | ------------------------------------------------------ |
-| npm run dev          | Frontend i lokalny Worker jednocześnie                 |
-| npm run dev:frontend | Vite na 5173                                           |
-| npm run dev:backend  | Wrangler --local na 8787, bez telemetrii               |
-| npm run build        | Build Vite i lokalne bundlowanie Workera przez esbuild |
-| npm run typecheck    | Typy frontend/backend/shared oraz narzędzi i testów    |
-| npm run lint         | ESLint bez dozwolonych ostrzeżeń                       |
-| npm run format       | Formatuje pliki Prettierem                             |
-| npm run format:check | Sprawdza formatowanie                                  |
-| npm run test         | Vitest: frontend, API, rzeczywiste lokalne D1/R2       |
-| npm run test:e2e     | Playwright: desktop i viewport 390 px                  |
-| npm run check        | typecheck → lint → format:check → test → build         |
+| Polecenie               | Znaczenie                                                |
+| ----------------------- | -------------------------------------------------------- |
+| npm run dev             | Frontend i lokalny Worker jednocześnie                   |
+| npm run dev:frontend    | Vite na 5173                                             |
+| npm run dev:backend     | Wrangler --local na 8787, bez telemetrii                 |
+| npm run build           | Build Vite i lokalne bundlowanie Workera przez esbuild   |
+| npm run typecheck       | Typy frontend/backend/shared oraz narzędzi i testów      |
+| npm run lint            | ESLint bez dozwolonych ostrzeżeń                         |
+| npm run format          | Formatuje pliki Prettierem                               |
+| npm run format:check    | Sprawdza formatowanie                                    |
+| npm run test            | Vitest: frontend, API, rzeczywiste lokalne D1/R2         |
+| npm run test:e2e        | Playwright: desktop i viewport 390 px                    |
+| npm run check           | typecheck → lint → format:check → test → build           |
+| npm run assets:optimize | Regeneruje WebP, manifest i audyt zachowanych oryginałów |
 
 ## Testy
 
@@ -94,9 +96,23 @@ Jeśli brakuje bibliotek systemowych Chromium, administrator może jednorazowo w
 
 E2E samodzielnie uruchamia npm run dev; wcześniej zatrzymaj własny serwer. Konfiguracja nie używa istniejącego serwera, aby nie pomylić wersji aplikacji. Raport: playwright-report/index.html, ślady i zrzuty: test-results. Playwright nie jest uruchamiany przez check ze względu na wymagania przeglądarkowe. Testy D1/R2 potrzebują lokalnego workerd i możliwości utworzenia lokalnego serwera; nie wymagają internetu ani konta Cloudflare.
 
+## Galeria etapu 01A
+
+Otwórz `/design-system`. Wybierz niezależnie skórkę przygodową/gamingową i motyw naturalny/jasny/ciemny/urządzenia. Nowy użytkownik otrzymuje adventure + solar. Dawne ręczne ustawienie motywu jest zachowane przy migracji. Preferencje zapisują się lokalnie i są stosowane przed startem Vue.
+
+Jedenaście sekcji prezentuje komponenty, zatwierdzone logo i kapucynki, awers/rewers PS, przedmioty, puchary, odznaki, przykładowe karty, solar, otoczenie oraz porównanie czterech wariantów obok siebie. W 01A.1 dodano głębię przycisków, odmienne materiały kart, aktywną serię i złoty rant monety. Wszystkie liczby są demonstracyjne. W sekcji solar wybierz lato/zimę, datę Warszawy lub granicę wschodu/zachodu; zmienia się wyłącznie podgląd. Opuszczenie galerii kończy symulację. Moneta zaczyna obrót dopiero po kliknięciu; ograniczony ruch pozwala nadal ręcznie przełączyć jej stronę. W otoczeniu sprawdź dzień/noc, maskotkę za skałą, wyłączenie dekoracji i modal.
+
+Obliczenia SunCalc są lokalne — aplikacja nie pobiera geolokalizacji i nie łączy się z serwisem pogodowym. Ręczny motyw ma pierwszeństwo. Polskie godziny są niezależne od strefy urządzenia; dokładny opis i ograniczenia: [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md).
+
+37 oryginałów pozostaje bez zmian. Warianty WebP są dołączone do repozytorium i zwykłe `npm ci` nie wymaga ich ponownej generacji. Po zatwierdzonej zmianie grafik uruchom `npm run assets:optimize`, sprawdź [audyt](docs/ASSET_AUDIT.md) i wykonaj check. Szczegóły dodawania materiałów i skórek opisuje DESIGN_SYSTEM.
+
+Rozszerzone E2E obejmuje cztery kombinacje w szerokościach 320/390/768/1024/1440, dotyk, klawiaturę, kontrolowany zegar i strefy Los Angeles/Tokio. Aktualne zrzuty są w `docs/assets/screenshots/etap-01a-1/`; testy galerii odtwarzają je. Dawne zrzuty w katalogu nadrzędnym pozostają zachowane. Raport techniczny i stan akceptacji: [ETAP_01A_1_REPORT](docs/ETAP_01A_1_REPORT.md).
+
 ## Struktura
 
-- frontend/src: komponenty bazowe, layout, widoki, Router, magazyn motywu, serwis health i style.
+- frontend/src: komponenty bazowe/portalowe/otoczenia, layout, widoki, Router, store wyglądu, moduły theme, katalog i grafiki, serwis health i style.
+- scripts/optimize-assets.mjs: powtarzalna optymalizacja grafik i audyt.
+- tests/fixtures: niezależne referencje USNO dla testów astronomii.
 - backend/src: Worker, trasa health, middleware błędów i logowania, typy bindingów.
 - backend/tests: testy API i lokalnych zasobów.
 - backend/migrations: zasady przyszłych migracji; brak tabel biznesowych.
@@ -118,4 +134,4 @@ Health informuje o dostępności API; nie jest kompletnym monitoringiem D1/R2. B
 
 Nie rozpoczynaj kolejnego etapu ani nie wykonuj commit, push lub wdrożenia bez wyraźnej zgody właściciela.
 
-Wyniki wykonania i ograniczenia: [raport etapu 00](docs/ETAP_00_REPORT.md).
+Historyczny fundament: [raport etapu 00](docs/ETAP_00_REPORT.md). Historia systemu: [raport etapu 01A](docs/ETAP_01A_REPORT.md). Aktualne dopracowanie: [raport 01A.1](docs/ETAP_01A_1_REPORT.md). Etap 01B nie został rozpoczęty.

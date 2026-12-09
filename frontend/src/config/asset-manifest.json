@@ -1,0 +1,971 @@
+{
+  "logo-dobre-wariaty": {
+    "group": "brand",
+    "alt": "Logo Dobre Wariaty z kompasem",
+    "width": 1754,
+    "height": 897,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "logo-dobre-wariaty-320.webp",
+        "width": 320,
+        "height": 164,
+        "bytes": 24380
+      },
+      {
+        "file": "logo-dobre-wariaty-640.webp",
+        "width": 640,
+        "height": 327,
+        "bytes": 68910
+      }
+    ]
+  },
+  "ps-capuchin-gold-reverse": {
+    "group": "currency",
+    "alt": "Złota moneta PS z literami TJM — rewers",
+    "width": 1254,
+    "height": 1254,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "ps-capuchin-gold-reverse-64.webp",
+        "width": 64,
+        "height": 64,
+        "bytes": 3476
+      },
+      {
+        "file": "ps-capuchin-gold-reverse-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 9166
+      },
+      {
+        "file": "ps-capuchin-gold-reverse-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 24490
+      },
+      {
+        "file": "ps-capuchin-gold-reverse-512.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 64094
+      }
+    ]
+  },
+  "ps-capuchin-gold": {
+    "group": "currency",
+    "alt": "Złota moneta PS z kapucynką — awers",
+    "width": 1254,
+    "height": 1254,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "ps-capuchin-gold-64.webp",
+        "width": 64,
+        "height": 64,
+        "bytes": 3736
+      },
+      {
+        "file": "ps-capuchin-gold-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 10086
+      },
+      {
+        "file": "ps-capuchin-gold-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 27164
+      },
+      {
+        "file": "ps-capuchin-gold-512.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 77372
+      }
+    ]
+  },
+  "capuchin-sad": {
+    "group": "mascot",
+    "alt": "Smutna kapucynka",
+    "width": 1312,
+    "height": 1199,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "capuchin-sad-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 17582
+      },
+      {
+        "file": "capuchin-sad-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 46884
+      },
+      {
+        "file": "capuchin-sad-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 96590
+      }
+    ]
+  },
+  "capuchin-welcome": {
+    "group": "mascot",
+    "alt": "Kapucynka wita społeczność",
+    "width": 1312,
+    "height": 1199,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "capuchin-welcome-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 14636
+      },
+      {
+        "file": "capuchin-welcome-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 39340
+      },
+      {
+        "file": "capuchin-welcome-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 82034
+      }
+    ]
+  },
+  "capuchin-with-coin": {
+    "group": "mascot",
+    "alt": "Kapucynka z monetą",
+    "width": 1312,
+    "height": 1199,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "capuchin-with-coin-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 17692
+      },
+      {
+        "file": "capuchin-with-coin-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 47196
+      },
+      {
+        "file": "capuchin-with-coin-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 99156
+      }
+    ]
+  },
+  "capuchin-with-flame": {
+    "group": "mascot",
+    "alt": "Kapucynka z płomieniem",
+    "width": 1312,
+    "height": 1199,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "capuchin-with-flame-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 18368
+      },
+      {
+        "file": "capuchin-with-flame-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 49650
+      },
+      {
+        "file": "capuchin-with-flame-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 100466
+      }
+    ]
+  },
+  "capuchin-with-heart": {
+    "group": "mascot",
+    "alt": "Kapucynka z sercem",
+    "width": 1312,
+    "height": 1199,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "capuchin-with-heart-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 16172
+      },
+      {
+        "file": "capuchin-with-heart-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 42976
+      },
+      {
+        "file": "capuchin-with-heart-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 88772
+      }
+    ]
+  },
+  "capuchin-with-shield": {
+    "group": "mascot",
+    "alt": "Kapucynka z tarczą",
+    "width": 1312,
+    "height": 1199,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "capuchin-with-shield-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 17996
+      },
+      {
+        "file": "capuchin-with-shield-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 48540
+      },
+      {
+        "file": "capuchin-with-shield-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 100220
+      }
+    ]
+  },
+  "landscape-day": {
+    "group": "backgrounds",
+    "alt": "Słoneczny krajobraz gór i lasu",
+    "width": 1672,
+    "height": 941,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "landscape-day-768.webp",
+        "width": 768,
+        "height": 432,
+        "bytes": 102984
+      },
+      {
+        "file": "landscape-day-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 221542
+      },
+      {
+        "file": "landscape-day-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 319672
+      }
+    ]
+  },
+  "landscape-night": {
+    "group": "backgrounds",
+    "alt": "Nocny krajobraz gór i lasu",
+    "width": 1672,
+    "height": 941,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "landscape-night-768.webp",
+        "width": 768,
+        "height": 432,
+        "bytes": 81770
+      },
+      {
+        "file": "landscape-night-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 175418
+      },
+      {
+        "file": "landscape-night-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 251680
+      }
+    ]
+  },
+  "streak-flame": {
+    "group": "items",
+    "alt": "Płomień serii",
+    "width": 1312,
+    "height": 1199,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "streak-flame-96.webp",
+        "width": 96,
+        "height": 88,
+        "bytes": 4640
+      },
+      {
+        "file": "streak-flame-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 12204
+      },
+      {
+        "file": "streak-flame-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 31644
+      }
+    ]
+  },
+  "streak-restoration-potion": {
+    "group": "items",
+    "alt": "Mikstura odnowienia serii",
+    "width": 1312,
+    "height": 1199,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "streak-restoration-potion-96.webp",
+        "width": 96,
+        "height": 88,
+        "bytes": 5060
+      },
+      {
+        "file": "streak-restoration-potion-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 13262
+      },
+      {
+        "file": "streak-restoration-potion-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 35306
+      }
+    ]
+  },
+  "streak-shield": {
+    "group": "items",
+    "alt": "Tarcza ochrony serii",
+    "width": 1312,
+    "height": 1199,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "streak-shield-96.webp",
+        "width": 96,
+        "height": 88,
+        "bytes": 4862
+      },
+      {
+        "file": "streak-shield-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 12206
+      },
+      {
+        "file": "streak-shield-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 32152
+      }
+    ]
+  },
+  "badge-achievement": {
+    "group": "badges",
+    "alt": "Osiągnięcie",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-achievement-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6296
+      },
+      {
+        "file": "badge-achievement-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 16088
+      },
+      {
+        "file": "badge-achievement-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 41090
+      }
+    ]
+  },
+  "badge-challenge": {
+    "group": "badges",
+    "alt": "Wyzwanie",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-challenge-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6350
+      },
+      {
+        "file": "badge-challenge-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 16194
+      },
+      {
+        "file": "badge-challenge-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 41358
+      }
+    ]
+  },
+  "badge-community": {
+    "group": "badges",
+    "alt": "Społeczność",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-community-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6102
+      },
+      {
+        "file": "badge-community-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15630
+      },
+      {
+        "file": "badge-community-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 40328
+      }
+    ]
+  },
+  "badge-discipline": {
+    "group": "badges",
+    "alt": "Dyscyplina",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-discipline-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6340
+      },
+      {
+        "file": "badge-discipline-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 16472
+      },
+      {
+        "file": "badge-discipline-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 41796
+      }
+    ]
+  },
+  "badge-endurance": {
+    "group": "badges",
+    "alt": "Wytrzymałość",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-endurance-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6332
+      },
+      {
+        "file": "badge-endurance-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 16618
+      },
+      {
+        "file": "badge-endurance-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 42870
+      }
+    ]
+  },
+  "badge-growth": {
+    "group": "badges",
+    "alt": "Rozwój",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-growth-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 5914
+      },
+      {
+        "file": "badge-growth-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15156
+      },
+      {
+        "file": "badge-growth-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 39324
+      }
+    ]
+  },
+  "badge-health": {
+    "group": "badges",
+    "alt": "Zdrowie",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-health-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6202
+      },
+      {
+        "file": "badge-health-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15658
+      },
+      {
+        "file": "badge-health-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 40782
+      }
+    ]
+  },
+  "badge-project": {
+    "group": "badges",
+    "alt": "Projekt",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-project-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6320
+      },
+      {
+        "file": "badge-project-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15926
+      },
+      {
+        "file": "badge-project-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 40724
+      }
+    ]
+  },
+  "badge-publication": {
+    "group": "badges",
+    "alt": "Publikacja",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-publication-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6026
+      },
+      {
+        "file": "badge-publication-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15422
+      },
+      {
+        "file": "badge-publication-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 40566
+      }
+    ]
+  },
+  "badge-streak-30-days": {
+    "group": "badges",
+    "alt": "30 dni serii",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-streak-30-days-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 7864
+      },
+      {
+        "file": "badge-streak-30-days-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 20478
+      },
+      {
+        "file": "badge-streak-30-days-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 55788
+      }
+    ]
+  },
+  "badge-streak": {
+    "group": "badges",
+    "alt": "Seria",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-streak-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 5776
+      },
+      {
+        "file": "badge-streak-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 14474
+      },
+      {
+        "file": "badge-streak-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 38134
+      }
+    ]
+  },
+  "badge-strength": {
+    "group": "badges",
+    "alt": "Siła",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "badge-strength-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6004
+      },
+      {
+        "file": "badge-strength-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 14910
+      },
+      {
+        "file": "badge-strength-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 38944
+      }
+    ]
+  },
+  "trophy-bronze": {
+    "group": "trophies",
+    "alt": "Puchar brązowy",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "trophy-bronze-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 3490
+      },
+      {
+        "file": "trophy-bronze-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 8886
+      },
+      {
+        "file": "trophy-bronze-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 24488
+      }
+    ]
+  },
+  "trophy-champion": {
+    "group": "trophies",
+    "alt": "Puchar mistrzowski",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "trophy-champion-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6016
+      },
+      {
+        "file": "trophy-champion-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15884
+      },
+      {
+        "file": "trophy-champion-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 44144
+      }
+    ]
+  },
+  "trophy-diamond": {
+    "group": "trophies",
+    "alt": "Puchar diamentowy",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "trophy-diamond-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 5032
+      },
+      {
+        "file": "trophy-diamond-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 13060
+      },
+      {
+        "file": "trophy-diamond-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 36464
+      }
+    ]
+  },
+  "trophy-gold": {
+    "group": "trophies",
+    "alt": "Puchar złoty",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "trophy-gold-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 4636
+      },
+      {
+        "file": "trophy-gold-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 11566
+      },
+      {
+        "file": "trophy-gold-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 31544
+      }
+    ]
+  },
+  "trophy-silver": {
+    "group": "trophies",
+    "alt": "Puchar srebrny",
+    "width": 512,
+    "height": 512,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "trophy-silver-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 3752
+      },
+      {
+        "file": "trophy-silver-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 9334
+      },
+      {
+        "file": "trophy-silver-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 25170
+      }
+    ]
+  },
+  "corner-bottom-left-day": {
+    "group": "decorations",
+    "alt": "Lewy narożnik z kompasem",
+    "width": 1448,
+    "height": 1086,
+    "anchor": "left bottom",
+    "variants": [
+      {
+        "file": "corner-bottom-left-day-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 46046
+      },
+      {
+        "file": "corner-bottom-left-day-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 136616
+      }
+    ]
+  },
+  "corner-bottom-left-night": {
+    "group": "decorations",
+    "alt": "Lewy narożnik z latarenką",
+    "width": 1448,
+    "height": 1086,
+    "anchor": "left bottom",
+    "variants": [
+      {
+        "file": "corner-bottom-left-night-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 50388
+      },
+      {
+        "file": "corner-bottom-left-night-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 148850
+      }
+    ]
+  },
+  "corner-bottom-right-day": {
+    "group": "decorations",
+    "alt": "Prawy narożnik — skały i roślinność",
+    "width": 1536,
+    "height": 1024,
+    "anchor": "right bottom",
+    "variants": [
+      {
+        "file": "corner-bottom-right-day-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 48418
+      },
+      {
+        "file": "corner-bottom-right-day-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 142516
+      }
+    ]
+  },
+  "corner-bottom-right-night": {
+    "group": "decorations",
+    "alt": "Prawy narożnik w nocnym świetle",
+    "width": 1536,
+    "height": 1024,
+    "anchor": "right bottom",
+    "variants": [
+      {
+        "file": "corner-bottom-right-night-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 51290
+      },
+      {
+        "file": "corner-bottom-right-night-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 144216
+      }
+    ]
+  },
+  "foliage-top-day": {
+    "group": "decorations",
+    "alt": "Dzienna roślinność u góry",
+    "width": 2149,
+    "height": 366,
+    "anchor": "center top",
+    "variants": [
+      {
+        "file": "foliage-top-day-1024.webp",
+        "width": 1024,
+        "height": 174,
+        "bytes": 75200
+      },
+      {
+        "file": "foliage-top-day-2149.webp",
+        "width": 2149,
+        "height": 366,
+        "bytes": 233686
+      }
+    ]
+  },
+  "foliage-top-night": {
+    "group": "decorations",
+    "alt": "Nocna roślinność u góry",
+    "width": 2149,
+    "height": 366,
+    "anchor": "center top",
+    "variants": [
+      {
+        "file": "foliage-top-night-1024.webp",
+        "width": 1024,
+        "height": 174,
+        "bytes": 78622
+      },
+      {
+        "file": "foliage-top-night-2149.webp",
+        "width": 2149,
+        "height": 366,
+        "bytes": 250618
+      }
+    ]
+  }
+}

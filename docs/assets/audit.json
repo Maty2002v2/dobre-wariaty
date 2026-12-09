@@ -1,0 +1,1267 @@
+[
+  {
+    "id": "logo-dobre-wariaty",
+    "source": "brand/logo-dobre-wariaty.png",
+    "format": "png",
+    "width": 1754,
+    "height": 897,
+    "sourceBytes": 1831909,
+    "sha256": "952ac84a6bbd4c272090670536d400b8cbde82b29d1912024413d280fbd659f4",
+    "alpha": true,
+    "transparentPixels": 687343,
+    "partialPixels": 885932,
+    "visibleBoundsAlphaAbove8": [163, 3, 1582, 894],
+    "anchor": "center",
+    "optimizedBytes": 93290,
+    "variants": [
+      {
+        "file": "logo-dobre-wariaty-320.webp",
+        "width": 320,
+        "height": 164,
+        "bytes": 24380
+      },
+      {
+        "file": "logo-dobre-wariaty-640.webp",
+        "width": 640,
+        "height": 327,
+        "bytes": 68910
+      }
+    ]
+  },
+  {
+    "id": "ps-capuchin-gold-reverse",
+    "source": "currency/ps-capuchin-gold-reverse.png",
+    "format": "png",
+    "width": 1254,
+    "height": 1254,
+    "sourceBytes": 2415941,
+    "sha256": "e4c336de3e9f29b365aa193967da4ccb80dd4bb16fcba566610f428f062d42b4",
+    "alpha": true,
+    "transparentPixels": 370108,
+    "partialPixels": 1202056,
+    "visibleBoundsAlphaAbove8": [18, 0, 1224, 1244],
+    "anchor": "center",
+    "optimizedBytes": 101226,
+    "variants": [
+      {
+        "file": "ps-capuchin-gold-reverse-64.webp",
+        "width": 64,
+        "height": 64,
+        "bytes": 3476
+      },
+      {
+        "file": "ps-capuchin-gold-reverse-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 9166
+      },
+      {
+        "file": "ps-capuchin-gold-reverse-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 24490
+      },
+      {
+        "file": "ps-capuchin-gold-reverse-512.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 64094
+      }
+    ]
+  },
+  {
+    "id": "ps-capuchin-gold",
+    "source": "currency/ps-capuchin-gold.png",
+    "format": "png",
+    "width": 1254,
+    "height": 1254,
+    "sourceBytes": 2477147,
+    "sha256": "e05fc889d3782103b08f62b2704296cc05c1f7541a221708eab15bafc6e7642e",
+    "alpha": true,
+    "transparentPixels": 426348,
+    "partialPixels": 1145909,
+    "visibleBoundsAlphaAbove8": [20, 19, 1220, 1241],
+    "anchor": "center",
+    "optimizedBytes": 118358,
+    "variants": [
+      {
+        "file": "ps-capuchin-gold-64.webp",
+        "width": 64,
+        "height": 64,
+        "bytes": 3736
+      },
+      {
+        "file": "ps-capuchin-gold-128.webp",
+        "width": 128,
+        "height": 128,
+        "bytes": 10086
+      },
+      {
+        "file": "ps-capuchin-gold-256.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 27164
+      },
+      {
+        "file": "ps-capuchin-gold-512.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 77372
+      }
+    ]
+  },
+  {
+    "id": "capuchin-sad",
+    "source": "mascot/capuchin-sad.png",
+    "format": "png",
+    "width": 1312,
+    "height": 1199,
+    "sourceBytes": 1725148,
+    "sha256": "e666905a0e833743fee447913926a4175b004b9a5debbe0199d49433a81eefce",
+    "alpha": true,
+    "transparentPixels": 715169,
+    "partialPixels": 857858,
+    "visibleBoundsAlphaAbove8": [57, 13, 1244, 1073],
+    "anchor": "center",
+    "optimizedBytes": 161056,
+    "variants": [
+      {
+        "file": "capuchin-sad-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 17582
+      },
+      {
+        "file": "capuchin-sad-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 46884
+      },
+      {
+        "file": "capuchin-sad-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 96590
+      }
+    ]
+  },
+  {
+    "id": "capuchin-welcome",
+    "source": "mascot/capuchin-welcome.png",
+    "format": "png",
+    "width": 1312,
+    "height": 1199,
+    "sourceBytes": 1563562,
+    "sha256": "7a1cc3d69ecb51acaf4c20a16d70479332dafe5a1fd967b99a1c77bbf6700cd3",
+    "alpha": true,
+    "transparentPixels": 870653,
+    "partialPixels": 701913,
+    "visibleBoundsAlphaAbove8": [160, 38, 1027, 1166],
+    "anchor": "center",
+    "optimizedBytes": 136010,
+    "variants": [
+      {
+        "file": "capuchin-welcome-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 14636
+      },
+      {
+        "file": "capuchin-welcome-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 39340
+      },
+      {
+        "file": "capuchin-welcome-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 82034
+      }
+    ]
+  },
+  {
+    "id": "capuchin-with-coin",
+    "source": "mascot/capuchin-with-coin.png",
+    "format": "png",
+    "width": 1312,
+    "height": 1199,
+    "sourceBytes": 1777214,
+    "sha256": "588d9bce4a80434ef4f35ded8d89ea79bcdd794f960695992020131b20eb2809",
+    "alpha": true,
+    "transparentPixels": 692609,
+    "partialPixels": 880333,
+    "visibleBoundsAlphaAbove8": [63, 2, 1179, 1161],
+    "anchor": "center",
+    "optimizedBytes": 164044,
+    "variants": [
+      {
+        "file": "capuchin-with-coin-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 17692
+      },
+      {
+        "file": "capuchin-with-coin-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 47196
+      },
+      {
+        "file": "capuchin-with-coin-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 99156
+      }
+    ]
+  },
+  {
+    "id": "capuchin-with-flame",
+    "source": "mascot/capuchin-with-flame.png",
+    "format": "png",
+    "width": 1312,
+    "height": 1199,
+    "sourceBytes": 1744043,
+    "sha256": "3f968b3549bb7bd21e3582c81807515ce9ae76d4c8f2ea5d1992b65b53516cbb",
+    "alpha": true,
+    "transparentPixels": 665362,
+    "partialPixels": 907676,
+    "visibleBoundsAlphaAbove8": [33, 12, 1214, 1142],
+    "anchor": "center",
+    "optimizedBytes": 168484,
+    "variants": [
+      {
+        "file": "capuchin-with-flame-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 18368
+      },
+      {
+        "file": "capuchin-with-flame-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 49650
+      },
+      {
+        "file": "capuchin-with-flame-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 100466
+      }
+    ]
+  },
+  {
+    "id": "capuchin-with-heart",
+    "source": "mascot/capuchin-with-heart.png",
+    "format": "png",
+    "width": 1312,
+    "height": 1199,
+    "sourceBytes": 1567610,
+    "sha256": "877c4f95d2bbe50d613d5f0a9cb3db2520ed2026ff1e393319578d23b72bb7c2",
+    "alpha": true,
+    "transparentPixels": 714168,
+    "partialPixels": 858866,
+    "visibleBoundsAlphaAbove8": [73, 2, 1128, 1158],
+    "anchor": "center",
+    "optimizedBytes": 147920,
+    "variants": [
+      {
+        "file": "capuchin-with-heart-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 16172
+      },
+      {
+        "file": "capuchin-with-heart-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 42976
+      },
+      {
+        "file": "capuchin-with-heart-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 88772
+      }
+    ]
+  },
+  {
+    "id": "capuchin-with-shield",
+    "source": "mascot/capuchin-with-shield.png",
+    "format": "png",
+    "width": 1312,
+    "height": 1199,
+    "sourceBytes": 1876835,
+    "sha256": "94aecc1064f6731c05c4a581ad9c094d04ff4433c1b1a5b4eb5ca55e36c8526d",
+    "alpha": true,
+    "transparentPixels": 617452,
+    "partialPixels": 955458,
+    "visibleBoundsAlphaAbove8": [25, 9, 1231, 1158],
+    "anchor": "center",
+    "optimizedBytes": 166756,
+    "variants": [
+      {
+        "file": "capuchin-with-shield-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 17996
+      },
+      {
+        "file": "capuchin-with-shield-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 48540
+      },
+      {
+        "file": "capuchin-with-shield-640.webp",
+        "width": 640,
+        "height": 585,
+        "bytes": 100220
+      }
+    ]
+  },
+  {
+    "id": "landscape-day",
+    "source": "backgrounds/landscape-day.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "sourceBytes": 2743400,
+    "sha256": "4f055909fc24a9ae003dd7ff409b11f91d33f74466eec25657d9dc12c8186580",
+    "alpha": false,
+    "transparentPixels": 0,
+    "partialPixels": 0,
+    "visibleBoundsAlphaAbove8": [0, 0, 1672, 941],
+    "anchor": "center",
+    "optimizedBytes": 644198,
+    "variants": [
+      {
+        "file": "landscape-day-768.webp",
+        "width": 768,
+        "height": 432,
+        "bytes": 102984
+      },
+      {
+        "file": "landscape-day-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 221542
+      },
+      {
+        "file": "landscape-day-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 319672
+      }
+    ]
+  },
+  {
+    "id": "landscape-night",
+    "source": "backgrounds/landscape-night.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "sourceBytes": 2513502,
+    "sha256": "4d2b26c8e837326b46c89973588b6407f37c21a607b9a70af3a6c3f04e7f7425",
+    "alpha": false,
+    "transparentPixels": 0,
+    "partialPixels": 0,
+    "visibleBoundsAlphaAbove8": [0, 0, 1672, 941],
+    "anchor": "center",
+    "optimizedBytes": 508868,
+    "variants": [
+      {
+        "file": "landscape-night-768.webp",
+        "width": 768,
+        "height": 432,
+        "bytes": 81770
+      },
+      {
+        "file": "landscape-night-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 175418
+      },
+      {
+        "file": "landscape-night-1672.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 251680
+      }
+    ]
+  },
+  {
+    "id": "streak-flame",
+    "source": "items/streak-flame.png",
+    "format": "png",
+    "width": 1312,
+    "height": 1199,
+    "sourceBytes": 1025418,
+    "sha256": "5167a947aabe4b529fead7ff8518db8e80bac1cc8cadee25b6856358c19c4531",
+    "alpha": true,
+    "transparentPixels": 978886,
+    "partialPixels": 594179,
+    "visibleBoundsAlphaAbove8": [228, 51, 1073, 1090],
+    "anchor": "center",
+    "optimizedBytes": 48488,
+    "variants": [
+      {
+        "file": "streak-flame-96.webp",
+        "width": 96,
+        "height": 88,
+        "bytes": 4640
+      },
+      {
+        "file": "streak-flame-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 12204
+      },
+      {
+        "file": "streak-flame-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 31644
+      }
+    ]
+  },
+  {
+    "id": "streak-restoration-potion",
+    "source": "items/streak-restoration-potion.png",
+    "format": "png",
+    "width": 1312,
+    "height": 1199,
+    "sourceBytes": 1390529,
+    "sha256": "3fcbc196a378266171f9df0d94c80e76ac7ab9fec5f8e0a018340542e7a779ef",
+    "alpha": true,
+    "transparentPixels": 882040,
+    "partialPixels": 690899,
+    "visibleBoundsAlphaAbove8": [238, 41, 1090, 1153],
+    "anchor": "center",
+    "optimizedBytes": 53628,
+    "variants": [
+      {
+        "file": "streak-restoration-potion-96.webp",
+        "width": 96,
+        "height": 88,
+        "bytes": 5060
+      },
+      {
+        "file": "streak-restoration-potion-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 13262
+      },
+      {
+        "file": "streak-restoration-potion-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 35306
+      }
+    ]
+  },
+  {
+    "id": "streak-shield",
+    "source": "items/streak-shield.png",
+    "format": "png",
+    "width": 1312,
+    "height": 1199,
+    "sourceBytes": 1383096,
+    "sha256": "33ec14c70dbe634b56ed500188f5071ab1cac94e056128e24a2f7ef028f795e4",
+    "alpha": true,
+    "transparentPixels": 888842,
+    "partialPixels": 684246,
+    "visibleBoundsAlphaAbove8": [201, 50, 1091, 1148],
+    "anchor": "center",
+    "optimizedBytes": 49220,
+    "variants": [
+      {
+        "file": "streak-shield-96.webp",
+        "width": 96,
+        "height": 88,
+        "bytes": 4862
+      },
+      {
+        "file": "streak-shield-192.webp",
+        "width": 192,
+        "height": 175,
+        "bytes": 12206
+      },
+      {
+        "file": "streak-shield-384.webp",
+        "width": 384,
+        "height": 351,
+        "bytes": 32152
+      }
+    ]
+  },
+  {
+    "id": "badge-achievement",
+    "source": "achievements/badge-achievement.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 291342,
+    "sha256": "1f3e77d43a19025cb08f9a5c9e0b6efa18fa97a0737ef69dad884a138fc116c9",
+    "alpha": true,
+    "transparentPixels": 105790,
+    "partialPixels": 156131,
+    "visibleBoundsAlphaAbove8": [39, 25, 474, 488],
+    "anchor": "center",
+    "optimizedBytes": 63474,
+    "variants": [
+      {
+        "file": "badge-achievement-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6296
+      },
+      {
+        "file": "badge-achievement-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 16088
+      },
+      {
+        "file": "badge-achievement-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 41090
+      }
+    ]
+  },
+  {
+    "id": "badge-challenge",
+    "source": "achievements/badge-challenge.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 298755,
+    "sha256": "e27ce29f3bedccbf7b30a466b83e7b2d5cab528e6d46f1f262d353f535bd626e",
+    "alpha": true,
+    "transparentPixels": 104630,
+    "partialPixels": 157254,
+    "visibleBoundsAlphaAbove8": [39, 25, 473, 491],
+    "anchor": "center",
+    "optimizedBytes": 63902,
+    "variants": [
+      {
+        "file": "badge-challenge-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6350
+      },
+      {
+        "file": "badge-challenge-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 16194
+      },
+      {
+        "file": "badge-challenge-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 41358
+      }
+    ]
+  },
+  {
+    "id": "badge-community",
+    "source": "achievements/badge-community.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 290411,
+    "sha256": "38f16c14e9cc6b648ad0192931ecf9e08b001373b97ea7948b6f691fd29054a8",
+    "alpha": true,
+    "transparentPixels": 108376,
+    "partialPixels": 153535,
+    "visibleBoundsAlphaAbove8": [39, 22, 474, 488],
+    "anchor": "center",
+    "optimizedBytes": 62060,
+    "variants": [
+      {
+        "file": "badge-community-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6102
+      },
+      {
+        "file": "badge-community-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15630
+      },
+      {
+        "file": "badge-community-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 40328
+      }
+    ]
+  },
+  {
+    "id": "badge-discipline",
+    "source": "achievements/badge-discipline.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 307533,
+    "sha256": "28c9df3e8e9b6f6fbe83c6acaf740202da5bec988529b0f711e1275c28c21fd2",
+    "alpha": true,
+    "transparentPixels": 101292,
+    "partialPixels": 160569,
+    "visibleBoundsAlphaAbove8": [35, 25, 479, 488],
+    "anchor": "center",
+    "optimizedBytes": 64608,
+    "variants": [
+      {
+        "file": "badge-discipline-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6340
+      },
+      {
+        "file": "badge-discipline-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 16472
+      },
+      {
+        "file": "badge-discipline-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 41796
+      }
+    ]
+  },
+  {
+    "id": "badge-endurance",
+    "source": "achievements/badge-endurance.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 311810,
+    "sha256": "64dba5aad32b355b1dff3c91ec520c81ba840290738a583b8c5963589bccf3b3",
+    "alpha": true,
+    "transparentPixels": 102193,
+    "partialPixels": 159669,
+    "visibleBoundsAlphaAbove8": [34, 25, 477, 488],
+    "anchor": "center",
+    "optimizedBytes": 65820,
+    "variants": [
+      {
+        "file": "badge-endurance-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6332
+      },
+      {
+        "file": "badge-endurance-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 16618
+      },
+      {
+        "file": "badge-endurance-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 42870
+      }
+    ]
+  },
+  {
+    "id": "badge-growth",
+    "source": "achievements/badge-growth.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 284212,
+    "sha256": "898028a09b44a9f3ccc2d2d76b46b579e53eabb8f30e1cda4026609e6551636b",
+    "alpha": true,
+    "transparentPixels": 106187,
+    "partialPixels": 155685,
+    "visibleBoundsAlphaAbove8": [36, 26, 476, 487],
+    "anchor": "center",
+    "optimizedBytes": 60394,
+    "variants": [
+      {
+        "file": "badge-growth-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 5914
+      },
+      {
+        "file": "badge-growth-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15156
+      },
+      {
+        "file": "badge-growth-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 39324
+      }
+    ]
+  },
+  {
+    "id": "badge-health",
+    "source": "achievements/badge-health.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 286719,
+    "sha256": "e254bb1e5faf6456a7dcd0667ea3fb06add652222f3f09cbf0cbe9e2cc08a078",
+    "alpha": true,
+    "transparentPixels": 101387,
+    "partialPixels": 160556,
+    "visibleBoundsAlphaAbove8": [45, 25, 467, 491],
+    "anchor": "center",
+    "optimizedBytes": 62642,
+    "variants": [
+      {
+        "file": "badge-health-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6202
+      },
+      {
+        "file": "badge-health-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15658
+      },
+      {
+        "file": "badge-health-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 40782
+      }
+    ]
+  },
+  {
+    "id": "badge-project",
+    "source": "achievements/badge-project.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 293973,
+    "sha256": "a53cc4d5fc8b74266634b71b5b134af317ddbcd6ad0cb89f228960313f5fdf42",
+    "alpha": true,
+    "transparentPixels": 103264,
+    "partialPixels": 158673,
+    "visibleBoundsAlphaAbove8": [40, 25, 473, 491],
+    "anchor": "center",
+    "optimizedBytes": 62970,
+    "variants": [
+      {
+        "file": "badge-project-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6320
+      },
+      {
+        "file": "badge-project-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15926
+      },
+      {
+        "file": "badge-project-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 40724
+      }
+    ]
+  },
+  {
+    "id": "badge-publication",
+    "source": "achievements/badge-publication.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 287417,
+    "sha256": "c3f96b1b07319aed967a1571f7ff4934a6e3cee295d221d5ac5a5012451fa259",
+    "alpha": true,
+    "transparentPixels": 106872,
+    "partialPixels": 155013,
+    "visibleBoundsAlphaAbove8": [38, 25, 474, 488],
+    "anchor": "center",
+    "optimizedBytes": 62014,
+    "variants": [
+      {
+        "file": "badge-publication-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6026
+      },
+      {
+        "file": "badge-publication-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15422
+      },
+      {
+        "file": "badge-publication-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 40566
+      }
+    ]
+  },
+  {
+    "id": "badge-streak-30-days",
+    "source": "achievements/badge-streak-30-days.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 353657,
+    "sha256": "50a74cb016225fea0ffb74a9ce779b191da6a282b36d14a9ce625afd705bdd33",
+    "alpha": true,
+    "transparentPixels": 58197,
+    "partialPixels": 203825,
+    "visibleBoundsAlphaAbove8": [21, 25, 491, 487],
+    "anchor": "center",
+    "optimizedBytes": 84130,
+    "variants": [
+      {
+        "file": "badge-streak-30-days-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 7864
+      },
+      {
+        "file": "badge-streak-30-days-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 20478
+      },
+      {
+        "file": "badge-streak-30-days-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 55788
+      }
+    ]
+  },
+  {
+    "id": "badge-streak",
+    "source": "achievements/badge-streak.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 271247,
+    "sha256": "4dd0ae67aa22de4ca590889671cd60e74ec367f9191d7ffbdfd1abe7d2772ad0",
+    "alpha": true,
+    "transparentPixels": 115219,
+    "partialPixels": 146738,
+    "visibleBoundsAlphaAbove8": [49, 21, 463, 491],
+    "anchor": "center",
+    "optimizedBytes": 58384,
+    "variants": [
+      {
+        "file": "badge-streak-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 5776
+      },
+      {
+        "file": "badge-streak-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 14474
+      },
+      {
+        "file": "badge-streak-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 38134
+      }
+    ]
+  },
+  {
+    "id": "badge-strength",
+    "source": "achievements/badge-strength.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 285621,
+    "sha256": "5ddf6b67ce51dd4f0bf1666992d18364832482c4c999fdeb79bdd1db67453dee",
+    "alpha": true,
+    "transparentPixels": 106589,
+    "partialPixels": 155333,
+    "visibleBoundsAlphaAbove8": [40, 25, 473, 490],
+    "anchor": "center",
+    "optimizedBytes": 59858,
+    "variants": [
+      {
+        "file": "badge-strength-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6004
+      },
+      {
+        "file": "badge-strength-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 14910
+      },
+      {
+        "file": "badge-strength-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 38944
+      }
+    ]
+  },
+  {
+    "id": "trophy-bronze",
+    "source": "achievements/trophy-bronze.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 154346,
+    "sha256": "8c488accbd556445e23f2a84dfd8461ff11730577b670f2e6009eec117c7358b",
+    "alpha": true,
+    "transparentPixels": 196367,
+    "partialPixels": 65777,
+    "visibleBoundsAlphaAbove8": [110, 85, 401, 426],
+    "anchor": "center",
+    "optimizedBytes": 36864,
+    "variants": [
+      {
+        "file": "trophy-bronze-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 3490
+      },
+      {
+        "file": "trophy-bronze-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 8886
+      },
+      {
+        "file": "trophy-bronze-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 24488
+      }
+    ]
+  },
+  {
+    "id": "trophy-champion",
+    "source": "achievements/trophy-champion.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 267488,
+    "sha256": "0422bf2c56ae631a408b5aa053933ce0cac4c7bc7b1089a06b1b37d452856891",
+    "alpha": true,
+    "transparentPixels": 146102,
+    "partialPixels": 114879,
+    "visibleBoundsAlphaAbove8": [77, 27, 434, 485],
+    "anchor": "center",
+    "optimizedBytes": 66044,
+    "variants": [
+      {
+        "file": "trophy-champion-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 6016
+      },
+      {
+        "file": "trophy-champion-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 15884
+      },
+      {
+        "file": "trophy-champion-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 44144
+      }
+    ]
+  },
+  {
+    "id": "trophy-diamond",
+    "source": "achievements/trophy-diamond.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 228579,
+    "sha256": "ef9074f521efa8dfb6f983b3a45ff0fb3ad30f6058caa6eaa2742afff037a2e9",
+    "alpha": true,
+    "transparentPixels": 170773,
+    "partialPixels": 90407,
+    "visibleBoundsAlphaAbove8": [84, 28, 427, 484],
+    "anchor": "center",
+    "optimizedBytes": 54556,
+    "variants": [
+      {
+        "file": "trophy-diamond-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 5032
+      },
+      {
+        "file": "trophy-diamond-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 13060
+      },
+      {
+        "file": "trophy-diamond-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 36464
+      }
+    ]
+  },
+  {
+    "id": "trophy-gold",
+    "source": "achievements/trophy-gold.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 191031,
+    "sha256": "8741f0db7fbe839e1e169f084d0c016b470717970f9e592f727178fad5757963",
+    "alpha": true,
+    "transparentPixels": 174592,
+    "partialPixels": 87552,
+    "visibleBoundsAlphaAbove8": [79, 60, 432, 447],
+    "anchor": "center",
+    "optimizedBytes": 47746,
+    "variants": [
+      {
+        "file": "trophy-gold-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 4636
+      },
+      {
+        "file": "trophy-gold-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 11566
+      },
+      {
+        "file": "trophy-gold-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 31544
+      }
+    ]
+  },
+  {
+    "id": "trophy-silver",
+    "source": "achievements/trophy-silver.png",
+    "format": "png",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 182628,
+    "sha256": "40e3ab6faeb2ac72e79f09236411b365f57534948774327ef0dfba97f3ca605a",
+    "alpha": true,
+    "transparentPixels": 182870,
+    "partialPixels": 79274,
+    "visibleBoundsAlphaAbove8": [88, 72, 423, 439],
+    "anchor": "center",
+    "optimizedBytes": 38256,
+    "variants": [
+      {
+        "file": "trophy-silver-96.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 3752
+      },
+      {
+        "file": "trophy-silver-192.webp",
+        "width": 192,
+        "height": 192,
+        "bytes": 9334
+      },
+      {
+        "file": "trophy-silver-384.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 25170
+      }
+    ]
+  },
+  {
+    "id": "corner-bottom-left-day",
+    "source": "decorations/corner-bottom-left-day.png",
+    "format": "png",
+    "width": 1448,
+    "height": 1086,
+    "sourceBytes": 1245623,
+    "sha256": "c9c7b7b50435bc6b280a3ea6e8da6f8d099eed65cfd958e45c191b5907be2d83",
+    "alpha": true,
+    "transparentPixels": 1005227,
+    "partialPixels": 566612,
+    "visibleBoundsAlphaAbove8": [0, 41, 1252, 1067],
+    "anchor": "left bottom",
+    "optimizedBytes": 182662,
+    "variants": [
+      {
+        "file": "corner-bottom-left-day-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 46046
+      },
+      {
+        "file": "corner-bottom-left-day-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 136616
+      }
+    ]
+  },
+  {
+    "id": "corner-bottom-left-night",
+    "source": "decorations/corner-bottom-left-night.png",
+    "format": "png",
+    "width": 1448,
+    "height": 1086,
+    "sourceBytes": 1349452,
+    "sha256": "088e8a8cf08b48138d36b5171680be3724be52db0b8d3e8f24f8603146f59fec",
+    "alpha": true,
+    "transparentPixels": 991141,
+    "partialPixels": 581149,
+    "visibleBoundsAlphaAbove8": [0, 33, 1253, 1070],
+    "anchor": "left bottom",
+    "optimizedBytes": 199238,
+    "variants": [
+      {
+        "file": "corner-bottom-left-night-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 50388
+      },
+      {
+        "file": "corner-bottom-left-night-960.webp",
+        "width": 960,
+        "height": 720,
+        "bytes": 148850
+      }
+    ]
+  },
+  {
+    "id": "corner-bottom-right-day",
+    "source": "decorations/corner-bottom-right-day.png",
+    "format": "png",
+    "width": 1536,
+    "height": 1024,
+    "sourceBytes": 2065273,
+    "sha256": "c7d810462c852832915a6198af5aa52c6d5b1e360a51715cbfa3591f49f99f39",
+    "alpha": true,
+    "transparentPixels": 957743,
+    "partialPixels": 615121,
+    "visibleBoundsAlphaAbove8": [130, 8, 1529, 999],
+    "anchor": "right bottom",
+    "optimizedBytes": 190934,
+    "variants": [
+      {
+        "file": "corner-bottom-right-day-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 48418
+      },
+      {
+        "file": "corner-bottom-right-day-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 142516
+      }
+    ]
+  },
+  {
+    "id": "corner-bottom-right-night",
+    "source": "decorations/corner-bottom-right-night.png",
+    "format": "png",
+    "width": 1536,
+    "height": 1024,
+    "sourceBytes": 1969081,
+    "sha256": "d703794b5ef36723e696957033162b7a215632963a0128d6d045f308de2fbfc6",
+    "alpha": true,
+    "transparentPixels": 907726,
+    "partialPixels": 665138,
+    "visibleBoundsAlphaAbove8": [128, 4, 1536, 1003],
+    "anchor": "right bottom",
+    "optimizedBytes": 195506,
+    "variants": [
+      {
+        "file": "corner-bottom-right-night-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 51290
+      },
+      {
+        "file": "corner-bottom-right-night-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 144216
+      }
+    ]
+  },
+  {
+    "id": "foliage-top-day",
+    "source": "decorations/foliage-top-day.png",
+    "format": "png",
+    "width": 2149,
+    "height": 366,
+    "sourceBytes": 745545,
+    "sha256": "8d4aea54b51d384d8cd0059b6df570c654ff3df57821bc812a4b2598dbffe5d1",
+    "alpha": true,
+    "transparentPixels": 427228,
+    "partialPixels": 359179,
+    "visibleBoundsAlphaAbove8": [0, 0, 2149, 366],
+    "anchor": "center top",
+    "optimizedBytes": 308886,
+    "variants": [
+      {
+        "file": "foliage-top-day-1024.webp",
+        "width": 1024,
+        "height": 174,
+        "bytes": 75200
+      },
+      {
+        "file": "foliage-top-day-2149.webp",
+        "width": 2149,
+        "height": 366,
+        "bytes": 233686
+      }
+    ]
+  },
+  {
+    "id": "foliage-top-night",
+    "source": "decorations/foliage-top-night.png",
+    "format": "png",
+    "width": 2149,
+    "height": 366,
+    "sourceBytes": 954564,
+    "sha256": "5b25ce1be35cae1d041cabdb8ed598fedef60c2c9e291033a4d68b74497639ce",
+    "alpha": true,
+    "transparentPixels": 302541,
+    "partialPixels": 483978,
+    "visibleBoundsAlphaAbove8": [0, 0, 2149, 346],
+    "anchor": "center top",
+    "optimizedBytes": 329240,
+    "variants": [
+      {
+        "file": "foliage-top-night-1024.webp",
+        "width": 1024,
+        "height": 174,
+        "bytes": 78622
+      },
+      {
+        "file": "foliage-top-night-2149.webp",
+        "width": 2149,
+        "height": 366,
+        "bytes": 250618
+      }
+    ]
+  }
+]

@@ -1,17 +1,139 @@
-# Fundament systemu wizualnego
+# System wizualny — etap 01A po dopracowaniu 01A.1
 
-Status: robocze tokeny etapu 00, nie finalna identyfikacja.
+Status: wdrożony warsztat do weryfikacji właściciela. Kierunek i dostarczone grafiki są zatwierdzone; szczegóły tokenów, rozmiarów i odstępów pozostają techniczną realizacją do oceny. Galeria: `/design-system`. Układ docelowego portalu jest zakresem etapu 01B.
 
-Zatwierdzony kierunek łączy naturę, przygodę i gaming: kremowe/piaskowe powierzchnie, brąz, oliwka, złote akcenty. Monety, odznaki i przyjazna kreskówkowa kapucynka pozostają przyszłymi grafikami. Nie powstają w etapie 00.
+## Skórka i motyw
 
-Paleta źródłowa: krem #F5EFE3, piasek #E3D3B7, brąz #34271F, oliwka #587535, złoto #FFCF40, bursztyn #D88B23, ciemny #191C19. Jest propozycją do dalszego dostrojenia, nie ostatecznym brandingiem.
+| Skórka / wynikowy motyw | Charakter                                                                                                         |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| adventure / light       | Kremowe i piaskowe powierzchnie, brązowy tekst, oliwka, miękkie narożniki, dzienny krajobraz                      |
+| adventure / dark        | Głęboka zieleń, kremowy tekst, jaśniejsza oliwka, ciepłe złoto, nocny krajobraz                                   |
+| gaming / light          | Jasne lawendowe powierzchnie, fioletowe gradienty, turkusowy akcent, mniejsze promienie, wyraźniejsze obramowania |
+| gaming / dark           | Granatowo-fioletowe powierzchnie, biel, neonowy turkus i fiolet, poświaty oraz pasy wyróżnionych kart             |
 
-Źródłem tokenów jest frontend/src/styles/tokens.css. Semantyka: background, surface, surface-elevated, text-primary, text-secondary, border, primary, on-primary, accent, gold, success, warning, error, focus. Jasny motyw wykorzystuje ciepłe powierzchnie i ciemny tekst. Ciemny korzysta z zielonkawych głębokich powierzchni, kremowego tekstu i jaśniejszej oliwki. Kolory sygnałów dobieramy osobno do obu teł.
+`skin` (`adventure`, `gaming`) jest niezależny od `themePreference` (`solar`, `light`, `dark`, `system`). `resolvedTheme` to wyłącznie `light` albo `dark`. Root otrzymuje `data-skin`, `data-theme` i `color-scheme`. Komponenty są wspólne dla czterech kombinacji. Gaming nie montuje leśnych narożników i roślinności; krajobrazy pozostają dostępne jako jawne banery prezentacyjne.
 
-Układ: mobile-first, elastyczne kolumny, ograniczona szerokość tekstu, zawijanie długich treści. Font systemowy, bez zewnętrznych fontów. Robocze promienie zaokrągleń, cienie i odstępy. Tailwind odpowiada za układ i utilities; SCSS za charakter BaseButton, BaseCard i przełącznika. Nie powielamy tej samej deklaracji w obu warstwach.
+Nowa instalacja: adventure + solar. LocalStorage: `dw-appearance-v1`, obiekt `{version: 1, skin, theme}`. Walidujemy wersję i wartości, a zablokowany storage nie przerywa działania. Dotychczasowy `dw-theme=light|dark|system` migruje bez zmiany wyboru użytkownika. Nie usuwamy starego klucza. Nieprawidłowe nowe pola wracają do wartości domyślnych; uszkodzony JSON pozwala jeszcze odczytać stare ustawienie.
 
-BaseButton: podstawowy i drugorzędny wariant, disabled, natywny button, widoczny fokus. BaseCard: semantyczna sekcja, tytuł przez slot. ThemeSwitcher: natywny select z widoczną etykietą, wybór jasny/ciemny/systemowy. Cele dotykowe mają minimum 44 px.
+Przed uruchomieniem Vue mały skrypt w `<head>` ustawia aktualny wygląd. Jest generowany przez esbuild z tych samych modułów preferencji i astronomii co store, bez ręcznie powielonego algorytmu. Docelowe CSP musi uwzględnić hash lub nonce tego skryptu.
 
-Motyw zapisuje się w localStorage; systemowy reaguje na prefers-color-scheme. Niepoprawny zapis wraca do systemowego; brak dostępu do localStorage nie blokuje działania. prefers-reduced-motion ogranicza przejścia i animacje. Statusy API używają tekstu, nie wyłącznie koloru, oraz regionu aria-live. Nawigacja posiada link pomijający nagłówek.
+## Cykl słoneczny
 
-Etap 01 dopracuje identyfikację i kompozycję na danych przykładowych; obecny ekran to demonstracja fundamentu.
+Punkt odniesienia: Warszawa, 52.2297 N, 21.0122 E, `Europe/Warsaw`. SunCalc 2.1.4 wylicza wschód i zachód lokalnie. Brak geolokalizacji i zewnętrznych zapytań w działającej aplikacji. Intl określa polską datę i uwzględnia CET/CEST niezależnie od strefy urządzenia. Obliczenie zdarzeń kotwiczy południe UTC wybranej polskiej daty, z jawnym offsetem 0; porównywane są rzeczywiste chwile UTC.
+
+- Jasny: `sunrise <= now < sunset`.
+- Ciemny: przed wschodem oraz od chwili zachodu.
+- Po zachodzie następne przełączenie przypada na wschód następnej polskiej daty.
+- Jeden timer Pinia co 30 sekund; dodatkowe przeliczenie po `focus` i `visibilitychange` na widoczną kartę. Usunięcie store zwalnia timer i listenery.
+- Przeglądarki mogą usypiać timery w tle. Powrót do karty koryguje stan natychmiast. Na aktywnej karcie opóźnienie przełączenia wynosi do około 30 sekund.
+- Błąd obliczeń: bezpieczne użycie motywu urządzenia i ponowna próba przy kolejnym odświeżeniu.
+- Zegar klienta wpływa jedynie na wygląd. Nie może określać punktów, nagród ani dni aktywności.
+
+Galeria pozwala podać datę/godzinę Warszawy, wybrać lato/zimę oraz chwile przed i dokładnie na granicach. Symulacja zmienia tylko wydzielony podgląd, nie zapisuje storage, nie wywołuje API i znika po opuszczeniu widoku. Nieistniejąca godzina wiosennej zmiany czasu jest odrzucana; dla powtórzonej godziny jesiennej wybrano wcześniejsze wystąpienie. Zakres formularza: lata 2000–2099.
+
+Referencje: [SunCalc](https://github.com/mourner/suncalc), [USNO API](https://aa.usno.navy.mil/data/api). Niezależne odpowiedzi USNO dla przesileń i dwóch dni zmiany czasu są zapisane w `tests/fixtures/usno-warsaw.json`. Tolerancja testu: 120 sekund, uwzględniająca zaokrąglenie referencji do minuty i różnice modeli astronomicznych/refrakcji. To cykl wizualny, nie pomiar rzeczywistego horyzontu lub pogody. Licencja BSD-2-Clause SunCalc jest dołączona w `frontend/public/licenses/suncalc.txt`.
+
+## Tokeny
+
+Źródło: `frontend/src/styles/tokens.css`. Nie wpisujemy kolorów poszczególnych skórek w komponentach.
+
+| Grupa        | Przykładowe tokeny                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Powierzchnie | background, surface, surface-elevated, surface-muted, surface-interactive, overlay, header-background, sidebar-background |
+| Tekst        | text-primary, text-secondary, text-muted, text-inverse, text-on-primary, text-on-gold                                     |
+| Kolory       | primary, primary-hover, primary-active, secondary, accent, gold, gold-hover, success, warning, error, info                |
+| Obramowania  | border, border-strong, border-active, border-decorative, focus-ring                                                       |
+| Efekty       | shadow-small/medium/large, glow-primary/gold/reward, gradient-primary/accent/reward, decorative-texture                   |
+| Geometria    | radius-control/card, space-1/2/3/4/6/8                                                                                    |
+| Typografia   | font-body, font-heading, heading-spacing                                                                                  |
+| Ruch         | transition-fast/normal/environment, animation-intensity, button-lift                                                      |
+| Warstwy      | layer-background/content/character/foreground/effects/popover                                                             |
+| Otoczenie    | decoration-corner-width, decoration-foliage-height, environment-intensity                                                 |
+
+`on-primary`, `focus` i `shadow-card` pozostają aliasami wspierającymi fundament. Wartości semantyczne tekstu są dobierane oddzielnie dla czterech zestawów. Złoto nie służy jako mały tekst na kremowym tle. Tekst na zdjęciowych krajobrazach otrzymuje pełną powierzchnię ochronną. Test przeglądarkowy sprawdza kontrast tekstów i etykiet na trzech podstawowych powierzchniach oraz oba końce gradientów przycisków i panelu akcentowego (minimum 4,5:1).
+
+Font treści: lokalny stos systemowy. Nagłówki przygodowe: Trebuchet MS / Verdana / systemowy; gamingowe: Arial Black / systemowy. Brak pobieranych fontów, CDN i dodatkowych licencji fontów. Kształt może nieznacznie różnić się między systemami. Polskie znaki są prezentowane w galerii.
+
+Tailwind odpowiada za układ i proste utilities, SCSS za charakter komponentów. Ruch opiera się na transform/opacity, bez efektów ciągle działających w tle. `prefers-reduced-motion` wyłącza animacje i przejścia, a przycisk uruchamiania monety jest wtedy niedostępny.
+
+## Komponenty
+
+| Komponent        | Kontrakt / zastosowanie                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| BaseButton       | primary, secondary, gold, ghost, danger; type, disabled, loading; natywny button            |
+| BaseCard         | default, elevated, highlighted, reward; treść w slocie                                      |
+| BaseBadge        | neutral, success, warning, error, info, gold; status zawsze ma tekst                        |
+| BaseProgressBar  | value ograniczone do 0–100; standard, gold, reward; role i wartości ARIA                    |
+| BaseModal        | modelValue, title; natywny dialog, Tab/Shift+Tab, Escape, przywracanie fokusu i przewijania |
+| BaseTooltip      | text, label; hover, fokus, dotyk, Escape i zamknięcie poza kontrolką                        |
+| ThemeSwitcher    | niezależne, opisane selecty skórki i preferencji motywu                                     |
+| BrandLogo        | dostarczone logo, size, centralna nazwa marki w alt                                         |
+| CurrencyIcon     | face front/back, size, opcja decorative                                                     |
+| PointsAmount     | amount, change, size; format PL i PS; wyłącznie prezentacja                                 |
+| MascotImage      | welcome, coin, heart, sad, shield, flame                                                    |
+| StreakIndicator  | days, active; płomień i tekst, bez obliczania serii                                         |
+| ItemImage        | shield, potion, flame                                                                       |
+| TrophyImage      | bronze, silver, gold, diamond, champion                                                     |
+| AchievementImage | 12 logicznych wariantów z katalogu                                                          |
+| LandscapeBanner  | theme opcjonalnie nadpisuje bieżący wynik, eager, treść w slocie                            |
+
+Typy wariantów i ścieżki są w `config/assets.ts`, wygenerowane wymiary, alt i warianty w `asset-manifest.json`. `AssetImage` zapewnia srcset, sizes, proporcje, ładowanie leniwe i puste alt dla dekoracji. URL-e w katalogu nie oznaczają pobrania obrazów. Szczegóły audytu i optymalizacji: [ASSET_AUDIT](ASSET_AUDIT.md).
+
+Moneta: dwie oryginalne grafiki z `backface-visibility: hidden`, perspektywą i obrotem rewersu o 180°. Obrót rodzica o kolejne 180° pokazuje TJM bez lustrzanego odbicia. Pomiędzy stronami, odległymi o 12 px, znajduje się rant z 48 segmentów CSS z rowkowaniem i złotym gradientem. Start/stop tylko na żądanie; brak autostartu, silnika 3D i modeli GLB. Jest to stylizowane przybliżenie walca, nie fizyczna symulacja metalu. Różnice drobnych detali awersu/rewersu pozostają zgodne z oryginałami.
+
+## Otoczenie
+
+`EnvironmentDecorations` tworzy lokalny, izolowany kontekst sceny. Nie dekoruje jeszcze globalnego layoutu aplikacji. Warstwy:
+
+1. Krajobraz: layer-background 0.
+2. Treść: layer-content 1, z zarezerwowanym miejscem nad i pod kartami.
+3. W narożniku: lokalny character-plane 2 ze slotem.
+4. Skały narożnika i górna roślinność: foreground 3, zasłaniające właściwe fragmenty postaci.
+5. Token effects 4 jest miejscem na przyszłe efekty; obecnie brak silnika efektów.
+6. Popover 5; natywne dialogi są w przeglądarkowej top layer.
+
+Dekoracje są `aria-hidden`, z pustym alt i `pointer-events: none`. Same warstwy nie mają niezależnych reakcji na kliknięcia. Narożniki zachowują pełne płótna i stałe proporcje: lewy 1448/1086, prawy 1536/1024; roślinność 2149/366. Kotwice: lewy dół, prawy dół i góra. Nie ma zmiany wymiarów sceny przy przełączeniu dnia/nocy. Responsywne odstępy rezerwują obszar poza kartami, a narożniki maleją na telefonie.
+
+`PairedArtwork` pokazuje od razu aktualny stan, bez początkowej animacji. Podczas zmiany dekoduje nowy obraz przed przejściem opacity 480 ms. Nieudana wymiana zachowuje dotychczasową dekorację. Numer żądania chroni przed spóźnionym zakończeniem poprzedniego przełączenia. Wyłączenie ruchu pomija przejście. Niewielkie różnice geometrii ilustracji nie są morfowane.
+
+Scena ładuje obrazy dopiero blisko viewportu przez IntersectionObserver; gaming w ogóle nie montuje leśnych dekoracji. Prezentacyjna kapucynka wychyla się za skałę wyłącznie po kliknięciu i jest opisana jako demonstracja warstw. Nie wykonuje wymiany kompasu na latarnię.
+
+## Rozszerzanie po zatwierdzeniu zakresu
+
+- Nowa skórka: rozszerz typ Skin, etykiety, walidację, dwa zestawy tokenów i testy kontrastu/responsywności. Nie kopiuj komponentów.
+- Nowa grafika: dodaj zatwierdzony oryginał, wpis optymalizatora (alt/rozmiary/grupa), zaktualizuj oczekiwaną liczbę materiałów i uruchom `npm run assets:optimize`. Przejrzyj audyt i warianty na obu tłach.
+- Nowa para dekoracji: wspólne wymiary płótna i kotwice, logiczna para w katalogu, istniejący mechanizm PairedArtwork; sprawdź obszar bezpieczny.
+- Przyszła animacja: użyj slotu character-plane, zachowaj skały przed postacią i rozdzielenie UI. Osobno uzgodnij klatki i zachowanie. Nie dodawaj mechanik sekretów ani zdarzeń sezonowych w etapie 01A.
+
+## Galeria i dostępność
+
+Jedenaście sekcji: wygląd/paleta, typografia, komponenty bazowe, marka/kapucynki, moneta, serie/przedmioty, puchary/odznaki, siedem kart demonstracyjnych, solar, otoczenie i porównanie czterech wariantów. Dane przykładowe są oznaczone; przycisk odbioru w przykładzie zmienia wyłącznie lokalny komunikat demonstracyjny, bez naliczania PS, API ani storage. Karty nie stanowią dashboardu.
+
+Kontrolki mają etykiety, cele około 44 px, widoczny fokus, natywną obsługę klawiatury i status tekstowy. Galeria jest sprawdzana w 320, 390, 768, 1024 i 1440 px, w czterech kombinacjach. Audyt automatyczny nie zastępuje przyszłej weryfikacji na fizycznych urządzeniach i czytnikach ekranu.
+
+## Charakter komponentów po etapie 01A.1
+
+Zatwierdzony cel: obie skórki mają różnić się również materiałem, kształtem i głębią. Palety bazowe pozostają zachowane; realizacja efektów jest roboczą decyzją techniczną do oceny właściciela.
+
+| Element      | Przygodowa                                               | Gamingowa                                                     |
+| ------------ | -------------------------------------------------------- | ------------------------------------------------------------- |
+| Geometria    | Miękkie, szerokie narożniki; ciepła wewnętrzna ramka     | Asymetryczne narożniki; małe geometryczne romby               |
+| Materiał     | Drobna faktura papieru, ciepły refleks                   | Ukośna geometria CSS, fioletowe i cyjanowe światło            |
+| Primary      | Zielony gradient, krawędź i podstawa 4 px, górny refleks | Mocniejszy fioletowy gradient, podstawa 5 px, szybsza reakcja |
+| Statystyki   | Miękkie zagłębione pola                                  | Wyraźne bloki z cyjanowym paskiem i mniejszym promieniem      |
+| Reward       | Złota podwójna ramka, narożniki i ciepłe oświetlenie     | Złota ramka, fioletowa poświata i chłodny refleks             |
+| Ciemny motyw | Zieleń lasu i ciepły blask latarni                       | Głęboki granat/fiolet i kontrast neonowych akcentów           |
+
+Hierarchia: default ma delikatną fakturę i niewielki cień; elevated mocniejszy cień; highlighted akcent skórki; reward złote obramowanie, lokalne światło i ramkę wewnętrzną. Zwykłe karty nie podnoszą się na hover i nie udają przycisków. Grafiki mają niewielkie, statyczne cienie/poświaty tylko w kontekście prezentacyjnym; oryginalne pliki i wrappery katalogu pozostają niezmienione.
+
+Nowe grupy tokenów: `button-depth/relief/edge/gloss`, `gradient-gold`, `gold-edge/relief`, `material-light`, `card-light/inset`, `reward-border/light`, `texture-size`, `ornament-size/angle/border-width/radius`, `stat-border/radius/shadow`, `art-shadow/halo`, `streak-light`, `progress-track/gradient`, `control-inset` oraz `coin-edge/light/shadow`. Skorygowano gradient-primary, promienie, czas gamingowego transition-fast i wybrane cienie/poświaty. Kolory tekstu i podstawowe powierzchnie są zachowane.
+
+Refleks przycisku trwa 520 ms, występuje tylko przy hover/fokusie primary/gold i mieści się w górnym pasku 6 px, poza tekstem. Naciśnięcie obniża przycisk o 3 px i skraca cień podstawy. Disabled/loading wyłączają transform, cień i refleks; natywny disabled blokuje zdarzenia. Secondary/ghost pozostają spokojne. Reduced motion wyłącza animacje i przejścia.
+
+Progress: zaokrąglone wypełnienie z gradientem, nieruchomy refleks i zagłębiony tor. Szerokość wynika bezpośrednio z ograniczonej wartości, bez animacji layoutu; dzięki temu promień zakończenia nie skaluje się wraz z wartością. Suwak zachowuje natywną klawiaturę i semantykę. Select ma CSS-owy znacznik rozwijania; checkbox korzysta z accent-color, a jego etykieta ma co najmniej 44 px wysokości. Modal i tooltip otrzymują akcentowane krawędzie oraz głębię, bez zmiany mechanizmu fokusu/dotyku.
+
+`PortalExampleCard` współdzieli przykłady challenge/streak/reward między `PortalExamples` i `AppearanceComparison`. Pozostałe przykłady to codzienna aktywność, pomaganie, ranking i aktualność. Wartości 127, 42, 12, +2 PS, 62%, miejsce 01 i 1420 PS są fikcyjnymi danymi do oceny wyglądu, nie ustaleniami biznesowymi.
+
+Porównanie używa czterech lokalnych wrapperów data-skin/data-theme i wspólnych tokenów, bez store wyglądu. Przyciski zmieniają tylko komunikat danego podglądu. Układ: jedna kolumna poniżej 700 px, dwie od 700 px, cztery od 1200 px. Nie zmienia root, localStorage ani zegara. Tokeny zależne od innych tokenów są deklarowane także na `[data-skin]`, aby rozwiązywały się lokalnie.
+
+Weryfikacja i aktualne zrzuty: [raport 01A.1](ETAP_01A_1_REPORT.md). Raport i 13 zrzutów pierwotnego 01A pozostają historyczne.

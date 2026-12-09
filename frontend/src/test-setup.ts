@@ -12,6 +12,7 @@ beforeEach(() => {
   media = new EventTarget();
   localStorage.clear();
   delete document.documentElement.dataset.theme;
+  delete document.documentElement.dataset.skin;
   vi.stubGlobal(
     'matchMedia',
     vi.fn(() => ({
@@ -25,6 +26,7 @@ beforeEach(() => {
   );
 });
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });

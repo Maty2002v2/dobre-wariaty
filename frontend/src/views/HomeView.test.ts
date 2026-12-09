@@ -1,4 +1,5 @@
 import { nextTick } from 'vue';
+import { createRouter, createMemoryHistory } from 'vue-router';
 import { describe, expect, it, vi } from 'vitest';
 import { API_SERVICE, HEALTH_PATH } from '@dobre-wariaty/shared';
 import { mountComponent } from '../test-helpers';
@@ -11,7 +12,15 @@ describe('home page and API connection', () => {
   it('renders the approved demonstration and reports a valid API response', async () => {
     const request = vi.fn().mockResolvedValue(healthy());
     vi.stubGlobal('fetch', request);
-    const { element } = mountComponent(HomeView);
+    const { element } = mountComponent(HomeView, [
+      createRouter({
+        history: createMemoryHistory(),
+        routes: [
+          { path: '/', component: HomeView },
+          { path: '/design-system', component: HomeView },
+        ],
+      }),
+    ]);
     expect(element.querySelector('h1')?.textContent).toBe('Każdego dnia o krok dalej');
     expect(element.textContent).toContain('Dobre Wariaty — projekt jest w trakcie budowy.');
     await vi.waitFor(() => expect(statusText(element)).toContain('Backend działa poprawnie'));
@@ -32,7 +41,15 @@ describe('home page and API connection', () => {
           }),
       ),
     );
-    const { element } = mountComponent(HomeView);
+    const { element } = mountComponent(HomeView, [
+      createRouter({
+        history: createMemoryHistory(),
+        routes: [
+          { path: '/', component: HomeView },
+          { path: '/design-system', component: HomeView },
+        ],
+      }),
+    ]);
     await nextTick();
     expect(statusText(element)).toContain('Sprawdzanie połączenia');
     expect(element.querySelector('button')?.disabled).toBe(true);
@@ -45,7 +62,15 @@ describe('home page and API connection', () => {
       'fetch',
       vi.fn().mockRejectedValueOnce(new Error('private failure')).mockResolvedValueOnce(healthy()),
     );
-    const { element } = mountComponent(HomeView);
+    const { element } = mountComponent(HomeView, [
+      createRouter({
+        history: createMemoryHistory(),
+        routes: [
+          { path: '/', component: HomeView },
+          { path: '/design-system', component: HomeView },
+        ],
+      }),
+    ]);
     await vi.waitFor(() => expect(statusText(element)).toContain('Nie udało się połączyć'));
     expect(element.textContent).not.toContain('private failure');
     element.querySelector('button')?.click();
@@ -57,7 +82,15 @@ describe('home page and API connection', () => {
     [200, { status: 'ok', service: 'unexpected-service' }],
   ])('rejects an invalid API response (%s)', async (status, body) => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(body, { status })));
-    const { element } = mountComponent(HomeView);
+    const { element } = mountComponent(HomeView, [
+      createRouter({
+        history: createMemoryHistory(),
+        routes: [
+          { path: '/', component: HomeView },
+          { path: '/design-system', component: HomeView },
+        ],
+      }),
+    ]);
     await vi.waitFor(() => expect(statusText(element)).toContain('Nie udało się połączyć'));
   });
 
@@ -70,7 +103,15 @@ describe('home page and API connection', () => {
         return new Promise<Response>(() => {});
       }),
     );
-    const { unmount } = mountComponent(HomeView);
+    const { unmount } = mountComponent(HomeView, [
+      createRouter({
+        history: createMemoryHistory(),
+        routes: [
+          { path: '/', component: HomeView },
+          { path: '/design-system', component: HomeView },
+        ],
+      }),
+    ]);
     unmount();
     expect(signal?.aborted).toBe(true);
   });

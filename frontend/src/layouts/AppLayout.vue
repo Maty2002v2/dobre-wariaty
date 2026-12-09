@@ -12,7 +12,7 @@ import { brand } from '../config/brand';
     </main>
     <footer class="page-container flex flex-wrap justify-between gap-3 py-6 text-sm text-secondary">
       <p>{{ brand.creator }}</p>
-      <p>Fundament projektu · Etap 00</p>
+      <p>Warsztat projektu · Etap 01A</p>
     </footer>
   </div>
 </template>

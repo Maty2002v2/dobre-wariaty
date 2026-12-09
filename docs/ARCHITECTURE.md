@@ -29,3 +29,19 @@ Nie ma account_id, sekretów, konfiguracji produkcji ani skryptów wdrożenia. w
 Frontend nie jest granicą zaufania. Przyszła walidacja, autoryzacja i operacje punktowe będą backendowe. Błędy mają kod, bezpieczną wiadomość i requestId; logi zawierają metodę, kod statusu, czas oraz requestId, bez body, query, nagłówków i sekretów. Brak kont, JWT i modeli punktowych w etapie 00.
 
 Tailwind 4 jest kompilowany z osobnego pliku CSS przez plugin Vite. SCSS komponentów jest odrębnym wejściem, bez @apply i importowania Tailwinda do Sass; wynika to z [ograniczeń integracji Tailwind](https://tailwindcss.com/docs/compatibility).
+
+## Warstwa wizualna etapu 01A
+
+Router udostępnia dodatkowy, leniwie importowany widok `/design-system`. Strona startowa nadal sprawdza health i prowadzi do galerii; nie powstała docelowa nawigacja ani dashboard. Backend, shared, bindingi oraz kontrakt health pozostają bez zmian. Punkty i aktywności galerii są wyłącznie lokalnymi przykładami prezentacji.
+
+Moduły `theme/preferences.ts` i `theme/solar.ts` są niezależne od Vue. Pierwszy odpowiada za walidację i migrację ustawień, drugi za obliczenia Warszawy i konwersję dat. Są używane zarówno przez wczesny bootstrap HTML (bundlowany esbuild w pluginie Vite), jak i przez store Pinia. Store jest jedynym właścicielem zegara 30 s i listenerów focus/visibility/system theme; zwalnia je przy dispose. Galeria trzyma symulację w stanie lokalnego komponentu, bez mutacji zegara store i localStorage.
+
+`config/assets.ts` jest typowanym katalogiem URL-i i grup, a `asset-manifest.json` opisuje warianty, wymiary i opisy. `scripts/optimize-assets.mjs` używa Sharp jako narzędzia developerskiego; generuje WebP i raport z SHA-256 oryginałów. Oryginały nie są importowane do buildu. W Vite dev importy `?url` pobierają małe moduły zawierające adresy; dopiero element img pobiera binarny obraz. W buildzie adresy znajdują się w skompilowanym chunku. Nie ma backendowego magazynu mediów ani edycji R2.
+
+Komponenty bazowe używają tokenów skórek. Komponenty portalowe odpowiadają za prezentację grafik/liczb. EnvironmentDecorations i PairedArtwork izolują warstwy, responsywne kotwice i dekodowane przejścia. Galeria składa je z tych samych komponentów, bez kopiowania czterech wersji interfejsu. Szczegóły kontraktów i rozbudowy: DESIGN_SYSTEM.md.
+
+SunCalc 2.1.4 działa lokalnie i nie wymaga API ani geolokalizacji. Zapisane odpowiedzi USNO to tylko statyczne, niezależne dane testowe. Żadna operacja ekonomii lub uprawnień nie zależy od czasu klienta. Nowe zależności developerskie: bezpośrednio zadeklarowane Sharp 0.35.5 i esbuild 0.28.2, już obecne w drzewie narzędzi.
+
+## Dopracowanie wizualne 01A.1
+
+Zmiany dotyczą warstwy prezentacyjnej. Materiały, głębia, kształty i refleksy są tokenami CSS; istniejące kontrakty BaseButton/BaseCard/BaseProgressBar pozostają zachowane. Galeria współdzieli PortalExampleCard pomiędzy siedmioma przykładami i AppearanceComparison. Lokalne wrappery data-skin/data-theme nie korzystają ze store ani API. Rant CSS monety składa się z 48 powierzchni wokół zachowanych bitmap. Nie dodano zależności, zasobów graficznych ani zmian backendu, shared, storage czy algorytmu solar. Dokumentacja wyglądu: DESIGN_SYSTEM; wynik wdrożenia: ETAP_01A_1_REPORT.

@@ -1,5 +1,23 @@
 # Historia zmian
 
+## 2026-12-09 — Etap 01A.1
+
+Dopracowano relief i gradienty przycisków, stany hover/active/focus i wygaszenie disabled/loading; materiały, dekoracyjne obramowania i hierarchię kart; gradientowe paski postępu oraz natywne kontrolki, tooltip i modal. Przygodowa skórka ma papierową fakturę i ciepłe refleksy, gamingowa asymetryczne narożniki, geometryczne akcenty i neonowe wyróżnienia. Refleks przycisku jest uruchamiany wyłącznie interakcją.
+
+Zachowano sześć przykładów portalu i dodano aktywną serię z płomieniem. Wyeksponowano monety, przedmioty, maskotkę pomagania i statystyki. Wspólny PortalExampleCard zasila także nową sekcję porównania czterech wariantów, bez zmiany preferencji. Moneta CSS otrzymała rant 12 px z 48 segmentów; awers i rewers pozostają oryginalne.
+
+Kontrole: check PASS, 58/58 Vitest, 28/28 E2E, audit 0 podatności. Zachowano wszystkie dotychczasowe scenariusze i dodano dwa testy E2E oraz asercje rantu i kontrastu złotego gradientu. Nowe 33 zrzuty zapisano osobno; 13 historycznych zrzutów 01A zachowano. Szczegóły: [raport 01A.1](ETAP_01A_1_REPORT.md). Bez nowych zależności, zmian backendu/bazy, solar, grafik, commit/push/merge/deploy i implementacji 01B.
+
+## 2026-12-08 — Etap 01A
+
+Dodano `/design-system`: dziesięć sekcji, dwie skórki i cztery kombinacje, niezależne motywy solar/light/dark/system, wersjonowane preferencje i migrację ustawień etapu 00. Bootstrap head stosuje wygląd przed Vue. Naturalny cykl oblicza SunCalc dla Warszawy, z CET/CEST, timerem 30 s, obsługą powrotu do karty i fallbackiem. Symulacja działa wyłącznie w podglądzie galerii.
+
+Rozszerzono wspólne komponenty bazowe i dodano prezentacyjne komponenty portalu, dwustronną monetę CSS 3D oraz lokalną scenę otoczenia z dekodowanym crossfade, responsywnymi kotwicami i slotem postaci za skałami. Zachowano stronę startową/health/404 i backend. Brak implementacji ekonomii, kont, realnych aktywności i etapu 01B.
+
+Zaudytowano 37 oryginalnych PNG bez ich modyfikacji. Sharp generuje 106 WebP (4,75 MiB wobec 37,15 MiB oryginałów), typowany katalog korzysta z srcset i lazy loading. Dodano statyczne niezależne referencje USNO, dokumentację systemu i grafiki, rejestr decyzji oraz raport ETAP_01A_REPORT.md. Zaktualizowano zakres AGENTS i roadmapę po akceptacji etapu 00 przez właściciela.
+
+Weryfikacja: czyste npm ci i npm run check PASS, 58/58 testów Vitest (51 frontend, 5 API, 2 D1/R2), 26/26 E2E, 0 podatności npm audit, 13 zrzutów PNG. Regeneracja 108 plików pochodnych jest identyczna bajtowo. Szczegóły i artefakty: [raport etapu 01A](ETAP_01A_REPORT.md). Nie wykonano commit, push, deploy ani operacji na zasobach chmurowych.
+
 ## 2026-12-08 — Etap 00
 
 Przygotowano wizję, statusy wymagań, architekturę, roboczy design system, propozycję ekonomii PS, zasady danych, plan etapów i rejestr decyzji. Utworzono AGENTS.md. Zainicjalizowano lokalne repozytorium Git bez commit i push.

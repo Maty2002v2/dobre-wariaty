@@ -1,7 +1,7 @@
 # Zasady pracy nad projektem
 
 1. Przed zadaniem przeczytaj README, REQUIREMENTS, ROADMAP i dokumentację dotyczącą zmiany.
-2. Implementuj wyłącznie zatwierdzony zakres bieżącego zadania. Etap 00 obejmuje tylko fundament lokalny.
+2. Implementuj wyłącznie zatwierdzony zakres bieżącego zadania. Aktualny etap 01A.1 dopracowuje istniejący system wizualny i galerię; etap 01B wymaga osobnego zlecenia.
 3. Nie zmieniaj zasad biznesowych bez zgody właściciela.
 4. Sprzeczności wymagające istotnej decyzji przedstaw właścicielowi; nie rozstrzygaj ich po cichu.
 5. Oddzielaj logikę biznesową od UI; wspólne kontrakty umieszczaj w shared.
@@ -16,7 +16,7 @@
 14. Operacje punktowe muszą być atomowe, audytowalne i odporne na ponowienie tego samego żądania.
 15. Nie przechowuj sekretów w repozytorium ani w VITE_*. Nie loguj tokenów, nagłówków autoryzacji lub treści żądań.
 16. Nie wdrażaj produkcji bez wyraźnej zgody. Lokalny wrangler.jsonc nie jest konfiguracją produkcyjną.
-17. Nie wykonuj destrukcyjnych migracji ani operacji na zdalnych zasobach bez zgody. W etapie 00 zakazane są logowanie do Cloudflare, tworzenie chmury, zdalne bindingi i wrangler deploy.
+17. Nie wykonuj destrukcyjnych migracji ani operacji na zdalnych zasobach bez zgody. Konfiguracja pozostaje lokalna; bez osobnej zgody zakazane są logowanie do Cloudflare, tworzenie chmury, zdalne bindingi i wrangler deploy.
 18. Aktualizuj dokumentację wraz ze zmianami; oddzielaj wdrożone funkcje od propozycji.
 19. Uruchom npm run check (typecheck, lint, format:check, testy, build) i odpowiednie E2E.
 20. Nie ukrywaj błędów, nie pomijaj nieudanych testów dla zielonego wyniku i nie deklaruj testów niewykonanych.

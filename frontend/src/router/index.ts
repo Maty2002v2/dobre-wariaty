@@ -7,6 +7,11 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: HomeView, meta: { title: 'W budowie' } },
+    {
+      path: '/design-system',
+      component: () => import('../views/DesignSystemView.vue'),
+      meta: { title: 'Galeria systemu wizualnego' },
+    },
     { path: '/:pathMatch(.*)*', component: NotFoundView, meta: { title: 'Nie znaleziono strony' } },
   ],
   scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },

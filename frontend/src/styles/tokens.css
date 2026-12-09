@@ -1,43 +1,289 @@
-:root {
-  --cream: #f5efe3;
-  --sand: #e3d3b7;
-  --brown: #34271f;
-  --olive: #587535;
-  --amber: #d88b23;
-  --dark: #191c19;
-  --background: var(--cream);
-  --surface: #fffcf6;
-  --surface-elevated: #ede3d2;
-  --text-primary: var(--brown);
-  --text-secondary: #695b4d;
-  --border: #b5a58b;
-  --primary: #476329;
-  --on-primary: #ffffff;
-  --accent: #85500f;
+/* One semantic vocabulary; the same components consume every skin/theme combination. */
+:root,
+[data-skin] {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-on-gold: #34220a;
   --gold: #ffcf40;
+  --gold-hover: #f5bf29;
+  --text-inverse: #ffffff;
+  --on-primary: var(--text-on-primary);
+  --surface-interactive: var(--surface-elevated);
+  --surface-muted: var(--background);
+  --sidebar-background: var(--surface);
+  --header-background: var(--surface);
+  --border-active: var(--primary);
+  --focus: var(--focus-ring);
+  --shadow-card: var(--shadow-small);
+  --shadow-small: 0 3px 12px var(--shadow-color);
+  --shadow-medium: 0 10px 32px var(--shadow-color);
+  --shadow-large: 0 20px 60px var(--shadow-color);
+  --glow-gold: 0 0 28px rgb(255 207 64 / 20%);
+  --glow-reward: var(--glow-gold);
+  --gradient-reward: linear-gradient(135deg, var(--surface), var(--surface-elevated));
+  --transition-fast: 160ms;
+  --transition-normal: 240ms;
+  --transition-environment: 480ms;
+  --layer-background: 0;
+  --layer-content: 1;
+  --layer-character: 2;
+  --layer-foreground: 3;
+  --layer-effects: 4;
+  --layer-popover: 5;
+  --decoration-corner-width: clamp(8rem, 32%, 24rem);
+  --decoration-foliage-height: clamp(3rem, 12vw, 8rem);
+  --environment-intensity: 0.8;
+}
+:root,
+[data-skin='adventure'][data-theme='light'] {
+  --background: #f5efe3;
+  --surface: #fff9ec;
+  --surface-elevated: #ede2cc;
+  --overlay: rgb(26 33 23 / 70%);
+  --text-primary: #34271f;
+  --text-secondary: #695844;
+  --text-muted: #70604a;
+  --text-on-primary: #ffffff;
+  --primary: #476329;
+  --primary-hover: #3a5320;
+  --primary-active: #2e4519;
+  --secondary: #795b30;
+  --accent: #85500f;
   --success: #386125;
   --warning: #85500f;
   --error: #a42e25;
-  --focus: #476329;
-  --radius-control: 0.625rem;
-  --radius-card: 1rem;
-  --shadow-card: 0 4px 18px rgb(52 39 31 / 5%);
+  --info: #285d78;
+  --border: #b6a080;
+  --border-strong: #8e7858;
+  --border-decorative: #c5a065;
+  --focus-ring: #476329;
+  --shadow-color: rgb(75 50 16 / 10%);
+  --glow-primary: 0 0 24px rgb(88 117 53 / 16%);
+  --gradient-primary: linear-gradient(145deg, #587535, #3e5b25);
+  --gradient-accent: linear-gradient(140deg, #f8e9ba, #e3d3b7);
 }
-
-:root[data-theme='dark'] {
-  --background: var(--dark);
-  --surface: #222820;
-  --surface-elevated: #2e3529;
+[data-skin='adventure'][data-theme='dark'] {
+  --background: #101f17;
+  --surface: #20372a;
+  --surface-elevated: #2c4433;
+  --overlay: rgb(4 13 9 / 80%);
   --text-primary: #f5efe3;
-  --text-secondary: #c6c3b4;
-  --border: #727765;
-  --primary: #b0cf88;
-  --on-primary: #1b2913;
+  --text-secondary: #c8caba;
+  --text-muted: #b7c1aa;
+  --text-on-primary: #13230e;
+  --primary: #b2d588;
+  --primary-hover: #c3e69a;
+  --primary-active: #9dc372;
+  --secondary: #d3bb90;
   --accent: #edb769;
-  --gold: #ffcf40;
   --success: #afd58b;
   --warning: #edb769;
   --error: #ffaaa0;
-  --focus: #ffcf40;
-  --shadow-card: 0 4px 18px rgb(0 0 0 / 14%);
+  --info: #9ad4eb;
+  --border: #6b826b;
+  --border-strong: #a3b28e;
+  --border-decorative: #927440;
+  --focus-ring: #ffcf40;
+  --shadow-color: rgb(0 0 0 / 24%);
+  --glow-primary: 0 0 24px rgb(114 155 60 / 20%);
+  --gradient-primary: linear-gradient(145deg, #c0dc9d, #9bc06f);
+  --gradient-accent: linear-gradient(140deg, #34482d, #454326);
+}
+[data-skin='gaming'][data-theme='light'] {
+  --background: #f1edfc;
+  --surface: #ffffff;
+  --surface-elevated: #e8defa;
+  --overlay: rgb(20 12 49 / 74%);
+  --text-primary: #241942;
+  --text-secondary: #5e4d7b;
+  --text-muted: #6d5b87;
+  --text-on-primary: #ffffff;
+  --primary: #792ac8;
+  --primary-hover: #6720b0;
+  --primary-active: #54178f;
+  --secondary: #36526e;
+  --accent: #08667b;
+  --success: #176745;
+  --warning: #82500a;
+  --error: #b0224c;
+  --info: #235d98;
+  --border: #aa91c6;
+  --border-strong: #8561ad;
+  --border-decorative: #d6b8f5;
+  --focus-ring: #6a20ac;
+  --shadow-color: rgb(70 33 121 / 13%);
+  --glow-primary: 0 0 28px rgb(135 53 219 / 26%);
+  --gradient-primary: linear-gradient(120deg, #8735db, #6331bf);
+  --gradient-accent: linear-gradient(120deg, #e5d0ff, #d6f5f8);
+}
+[data-skin='gaming'][data-theme='dark'] {
+  --background: #100e26;
+  --surface: #211b3c;
+  --surface-elevated: #30274f;
+  --overlay: rgb(5 4 20 / 84%);
+  --text-primary: #ffffff;
+  --text-secondary: #d0c4e7;
+  --text-muted: #b7a9cd;
+  --text-on-primary: #ffffff;
+  --primary: #cba7ff;
+  --primary-hover: #dec7ff;
+  --primary-active: #b993f0;
+  --secondary: #b7c8f4;
+  --accent: #72e6f4;
+  --success: #8be4b7;
+  --warning: #ffce75;
+  --error: #ff9fbb;
+  --info: #9bc8ff;
+  --border: #8054c4;
+  --border-strong: #b68ce9;
+  --border-decorative: #7242a5;
+  --focus-ring: #72e6f4;
+  --shadow-color: rgb(0 0 0 / 30%);
+  --glow-primary: 0 0 32px rgb(138 66 239 / 38%);
+  --gradient-primary: linear-gradient(120deg, #7a32d3, #6032b5);
+  --gradient-accent: linear-gradient(120deg, #382353, #163d49);
+}
+[data-skin='adventure'] {
+  --font-heading: 'Trebuchet MS', Verdana, var(--font-body);
+  --heading-spacing: -0.035em;
+  --heading-emphasis: 800;
+  --banner-tint-opacity: 0;
+  --card-emphasis-border-width: 1px;
+  --card-highlight-border: var(--primary);
+  --card-reward-border: var(--border-decorative);
+  --radius-control: 0.8rem;
+  --radius-card: 1.4rem;
+  --animation-intensity: 1;
+  --button-lift: -1px;
+  --card-border-width: 1px;
+  --decorative-texture: radial-gradient(var(--border-decorative) 0.55px, transparent 0.55px);
+  --texture-opacity: 0.075;
+}
+[data-skin='gaming'] {
+  --font-heading: 'Arial Black', var(--font-body);
+  --heading-spacing: -0.045em;
+  --heading-emphasis: 900;
+  --banner-tint-opacity: 0.3;
+  --card-emphasis-border-width: 3px;
+  --card-highlight-border: var(--accent);
+  --card-reward-border: var(--gold);
+  --radius-control: 0.45rem;
+  --radius-card: 0.75rem;
+  --animation-intensity: 1.4;
+  --button-lift: -2px;
+  --card-border-width: 1px;
+  --decorative-texture: linear-gradient(120deg, transparent 60%, var(--border-decorative));
+  --texture-opacity: 0.12;
+  --glow-gold: 0 0 34px rgb(255 207 64 / 30%);
+  --glow-reward: 0 0 34px rgb(138 66 239 / 30%);
+}
+
+/* Stage 01A.1: material, relief and lighting, scoped to every preview as well as root. */
+:root,
+[data-skin] {
+  --gradient-gold: linear-gradient(165deg, #ffe9a1 0%, #ffcf40 48%, #eaaa24 100%);
+  --gold-edge: #986018;
+  --gold-relief: #81501a;
+  --coin-edge: #bf7a16;
+  --coin-edge-light: #ffe599;
+  --coin-edge-shadow: #70400d;
+  --streak-light: rgb(244 145 32 / 15%);
+  --art-shadow: 0 6px 5px var(--shadow-color);
+  --progress-track: var(--background);
+  --progress-gradient: linear-gradient(90deg, var(--primary), var(--primary-hover));
+  --control-inset: inset 0 2px 4px var(--shadow-color);
+  --card-light: radial-gradient(ellipse at 100% 0%, var(--material-light), transparent 58%);
+}
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+[data-skin='adventure'] {
+  --radius-control: 0.85rem;
+  --radius-card: 1.5rem 1.5rem 1.15rem 1.15rem;
+  --button-depth: 4px;
+  --button-relief: #304720;
+  --button-edge: #355322;
+  --button-gloss: inset 0 2px 0 rgb(255 255 255 / 22%);
+  --material-light: rgb(246 188 77 / 8%);
+  --decorative-texture: radial-gradient(var(--border-decorative) 0.6px, transparent 0.7px);
+  --texture-size: 4px 4px;
+  --texture-opacity: 0.055;
+  --card-inset: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--border-decorative);
+  --reward-border: var(--gold-edge);
+  --reward-light: radial-gradient(ellipse at 50% 0%, rgb(255 207 64 / 12%), transparent 58%);
+  --ornament-size: 1.4rem;
+  --ornament-angle: 0deg;
+  --ornament-border-width: 2px 2px 0 0;
+  --ornament-radius: 0 0.5rem 0 0;
+  --stat-border: var(--border-decorative);
+  --stat-radius: 0.9rem;
+  --stat-shadow: inset 0 2px 4px var(--shadow-color);
+  --art-halo: radial-gradient(ellipse, rgb(255 207 64 / 21%), transparent 67%);
+}
+[data-skin='adventure'][data-theme='light'] {
+  --gradient-primary: linear-gradient(175deg, #587535 0%, #476329 55%, #304c20 100%);
+}
+[data-skin='adventure'][data-theme='dark'] {
+  --material-light: rgb(246 188 77 / 7%);
+  --button-edge: #94b667;
+  --button-relief: #526e35;
+  --reward-border: #b2904e;
+  --shadow-medium: 0 12px 24px rgb(0 0 0 / 35%), 0 2px 3px rgb(0 0 0 / 25%);
+  --reward-light: radial-gradient(ellipse at 50% 0%, rgb(250 167 37 / 13%), transparent 58%);
+  --gradient-primary: linear-gradient(175deg, #c0dc9d 0%, #acd180 55%, #9bc06f 100%);
+}
+[data-skin='gaming'] {
+  --radius-control: 0.4rem 1rem 0.4rem 0.4rem;
+  --radius-card: 0.55rem 1.65rem 0.55rem 0.55rem;
+  --button-depth: 5px;
+  --button-relief: #391570;
+  --button-edge: #59329a;
+  --button-gloss: inset 0 2px 0 rgb(255 255 255 / 30%);
+  --material-light: rgb(120 77 236 / 6%);
+  --decorative-texture: repeating-linear-gradient(
+    125deg,
+    transparent 0 18px,
+    var(--border-decorative) 19px 20px,
+    transparent 21px 38px
+  );
+  --texture-size: 100% 100%;
+  --texture-opacity: 0.09;
+  --card-inset: inset 0 1px 0 var(--border-decorative);
+  --reward-border: #986018;
+  --reward-light:
+    radial-gradient(ellipse at 100% 0%, rgb(128 69 227 / 10%), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgb(29 198 220 / 7%), transparent 50%);
+  --ornament-size: 1rem;
+  --ornament-angle: 45deg;
+  --ornament-border-width: 1px;
+  --ornament-radius: 0;
+  --stat-border: var(--accent);
+  --stat-radius: 0.25rem 0.8rem 0.25rem 0.25rem;
+  --stat-shadow: inset 3px 0 0 var(--accent);
+  --art-halo: radial-gradient(ellipse, rgb(137 68 236 / 20%), transparent 68%);
+  --transition-fast: 130ms;
+}
+[data-skin='gaming'][data-theme='light'] {
+  --gradient-primary: linear-gradient(125deg, #8735db 0%, #6d27c5 50%, #43248d 100%);
+}
+[data-skin='gaming'][data-theme='dark'] {
+  --material-light: rgb(110 79 246 / 9%);
+  --button-edge: #aa7deb;
+  --reward-border: #e7bd60;
+  --card-inset: inset 0 1px 0 rgb(175 129 255 / 35%);
+  --shadow-medium: 0 14px 28px rgb(0 0 0 / 45%);
+  --glow-primary: 0 0 18px rgb(138 66 239 / 27%), 0 0 2px var(--accent);
+  --glow-reward: 0 8px 26px rgb(138 66 239 / 24%), 0 0 2px var(--gold);
+  --reward-light:
+    radial-gradient(ellipse at 100% 0%, rgb(154 78 244 / 13%), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgb(34 213 233 / 9%), transparent 50%);
+  --gradient-primary: linear-gradient(125deg, #7a32d3 0%, #6827c0 50%, #4030a2 100%);
 }

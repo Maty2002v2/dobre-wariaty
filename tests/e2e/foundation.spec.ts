@@ -16,7 +16,7 @@ test('theme choice survives reload, including system preference', async ({ page 
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const choice = page.getByLabel('Motyw');
-  await expect(choice).toHaveValue('system');
+  await expect(choice).toHaveValue('solar');
   await choice.selectOption('dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();

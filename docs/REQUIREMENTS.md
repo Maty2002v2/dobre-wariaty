@@ -1,12 +1,12 @@
 # Wymagania i ich status
 
-Aktualizacja: 2026-12-08. Statusy opisują osobno zatwierdzenie i wykonanie.
+Aktualizacja: 2026-12-09. Statusy opisują osobno zatwierdzenie i wykonanie.
 
 ## ZATWIERDZONE
 
 - Nazwy robocze: Dobre Wariaty oraz TJM — To Ja Mati; centralna konfiguracja marki.
-- Polski interfejs, mobile-first, dostępność, jasny/ciemny/systemowy motyw.
-- Kierunek naturalny, przygodowy i gamingowy; kapucynka w przyszłej identyfikacji.
+- Polski interfejs, mobile-first, dostępność, niezależne skórki adventure/gaming i preferencje solar/light/dark/system.
+- Kierunek naturalny, przygodowy i gamingowy; zatwierdzone grafiki logo, kapucynki, PS, nagród i otoczenia dostarczone do etapu 01A.
 - Vue 3, Composition API, SFC ze script setup i TypeScript strict, Vite, Pinia, Router, Tailwind, SCSS i Lucide.
 - Backend Workers/Hono, D1, R2, Zod, Wrangler; monorepo npm workspaces.
 - Publiczne podstawowe informacje, konta wymagane dla przyszłych aktywności i nagród.
@@ -34,23 +34,30 @@ Dokumentacja i zasady agentów, Git bez commit/push, jeden lockfile, aplikacja d
 
 ## DO USTALENIA
 
-Ostateczna nazwa i identyfikacja, harmonogram wyzwania, punktacja, reset i odnowienie serii, strefa czasowa dni aktywności, limity, rankingi, ceny i zasady nagród, model antynadużyciowy, metoda kont/autoryzacji, dostępność i uprawnienia oficjalnych API, hosting frontendu oraz konfiguracja produkcyjna. Nie zakładamy dostępności API platform charytatywnych.
+Ocena szczegółów wdrożonego systemu wizualnego, docelowy layout i nawigacja etapu 01B, harmonogram wyzwania, punktacja, reset i odnowienie serii, strefa czasowa dni aktywności, limity, rankingi, ceny i zasady nagród, model antynadużyciowy, metoda kont/autoryzacji, dostępność i uprawnienia oficjalnych API, hosting frontendu oraz konfiguracja produkcyjna. Nie zakładamy dostępności API platform charytatywnych.
 
 Propozycje PS: 1–99 dni → 1 PS/dzień; 100–999 → 2; od 1000 → 3. Nie zatwierdzono zasad granicznych ani algorytmu; patrz POINTS_ECONOMY.md.
 
-## WDROŻONE — ewidencja
+## WDROŻONE — etap 00 (zaakceptowany przez właściciela)
 
-- Monorepo frontend/backend/shared, Git na gałęzi main bez commit, jeden lockfile i wszystkie wymagane skrypty.
-- Vue Router, Pinia, AppLayout, AppHeader, HomeView, NotFoundView; BaseButton, BaseCard, ThemeSwitcher.
-- Centralna marka, semantyczne tokeny jasnego/ciemnego motywu, preferencja systemowa i localStorage.
-- Serwis health z walidacją odpowiedzi, timeoutem, stanami ładowania/błędu i ponowieniem.
-- Hono GET /api/v1/health, bezpieczne błędy JSON, requestId, logowanie i lokalne proxy Vite.
-- Lokalne DB/D1 i STORAGE/R2 bez tabel biznesowych i bez zasobów zdalnych.
-- Dokumentacja oraz testy: 11 frontendowych, 5 API, 2 integracyjne D1/R2, 14 E2E.
-- Czysta instalacja npm ci, check i Playwright zaliczone; npm audit: 0 podatności.
+Monorepo, dokumentacja, Git i jeden lockfile, Vue Router/Pinia, strona demonstracyjna i 404, health z ładowaniem/błędem/retry, Hono z błędami i logowaniem, lokalne DB/D1 i STORAGE/R2, proxy, narzędzia i testy. Historyczne wyniki: 18 testów Vitest i 14 E2E, opisane w [raporcie etapu 00](ETAP_00_REPORT.md). Właściciel zatwierdził etap, wykonał commit i skonfigurował GitHub przed etapem 01A.
 
-Szczegóły: [raport etapu 00](ETAP_00_REPORT.md). Pozycje przyszłe z powyższej tabeli nie są wdrożone. Etap jest gotowy do weryfikacji właściciela, nie oznacza zatwierdzenia produkcji ani rozpoczęcia etapu 01.
+## ZATWIERDZONE i WDROŻONE — etap 01A, do weryfikacji
 
-## Poza etapem 00
+- Dwie niezależnie wybierane skórki i cztery kombinacje jasnego/ciemnego wyglądu, wspólne komponenty i semantyczne tokeny.
+- Nowy domyślny solar dla Warszawy; lokalna astronomia, CET/CEST, timer, obsługa uśpienia, fallback do systemu; symulacja bez wpływu na preferencje i biznes.
+- Wersjonowany storage, migracja dawnych preferencji, wczesny bootstrap.
+- Audyt 37 zatwierdzonych oryginałów, optymalizacja WebP, typowany katalog, zachowana przezroczystość i geometria par.
+- Komponenty bazowe i prezentacyjne, dwustronna moneta CSS, lokalne warstwy otoczenia i demonstracyjne wychylenie maskotki.
+- Galeria `/design-system` z jedenastoma sekcjami, link na zachowanej stronie startowej. Siedem kart zawiera wyłącznie oznaczone dane przykładowe.
+- Rozszerzone testy i dokumentacja; faktyczne wyniki oraz zrzuty w [raporcie etapu 01A](ETAP_01A_REPORT.md).
 
-Konta, logowanie, administratorzy, PS, serie, rankingi, targowisko, zbiórki, misje, odznaki, TikTok, powiadomienia, PWA/service worker, panel administratora, dashboard, finalne grafiki, płatności i infrastruktura produkcyjna. Nie przygotowujemy ich implementacji ani tabel na zapas.
+## Poza etapem 01A
+
+Docelowy dashboard/layout/nawigacja etapu 01B, konta, logowanie, administratorzy, operacje PS i serii, rankingi, targowisko, zbiórki, misje, zdobywanie odznak, TikTok, powiadomienia, PWA, płatności i infrastruktura produkcyjna. Nie powstały tabele biznesowe. Ilustracje nagród i stanu serii nie oznaczają wdrożenia ich mechaniki. Brak finalnej animacji kompas/latarnia, nowych klatek, sezonów, ukrytych kodów, silnika animacji lub modeli 3D.
+
+Godziny Warszawy służą wyłącznie wyglądowi; strefa czasowa przyszłych dni aktywności pozostaje osobną decyzją biznesową. Gotowość do weryfikacji nie jest automatycznym zatwierdzeniem projektu wizualnego lub wdrożenia produkcyjnego.
+
+## WDROŻONE — dopracowanie 01A.1, do akceptacji właściciela
+
+W ramach zatwierdzonego zlecenia 01A.1 dopracowano materiały, geometrię, głębię i światło dwóch skórek, warianty przycisków/kart, paski postępu i kontrolki. Dodano przykładową aktywną serię, duże grafiki nagród oraz porównanie czterech wariantów wspólnych komponentów. Moneta ma rant CSS z rowkowaniem, bez zmian ilustracji. Podglądy i komunikaty przycisków są lokalne i nie wykonują operacji biznesowych. Testy i zrzuty: [raport 01A.1](ETAP_01A_1_REPORT.md). Gotowość techniczna nie oznacza zatwierdzenia wizualnego.
