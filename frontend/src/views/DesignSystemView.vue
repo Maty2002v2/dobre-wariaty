@@ -35,6 +35,7 @@ import PortalExamples from '../components/gallery/PortalExamples.vue';
 import AppearanceComparison from '../components/gallery/AppearanceComparison.vue';
 import SolarDemo from '../components/gallery/SolarDemo.vue';
 import EnvironmentShowcase from '../components/gallery/EnvironmentShowcase.vue';
+import NavigationShowcase from '../components/gallery/NavigationShowcase.vue';
 const appearance = useThemeStore();
 const modal = ref(false);
 const progress = ref(64);
@@ -52,6 +53,7 @@ const sections = [
   ['solar', 'Cykl dnia i nocy'],
   ['environment', 'Otoczenie'],
   ['comparison', 'Porównanie skórek'],
+  ['navigation', 'Layout i nawigacja'],
 ] as const;
 const colors = [
   ['background', 'Tło'],
@@ -415,8 +417,15 @@ const cardVariants = ['default', 'elevated', 'highlighted', 'reward'] as const;
     >
       <AppearanceComparison />
     </GallerySection>
+    <GallerySection
+      id="navigation"
+      number="12"
+      title="Drogi przez nasz świat"
+      description="Komponenty nawigacji etapu 01B. Widok gościa i fikcyjnego użytkownika, bez prawdziwego logowania."
+      ><NavigationShowcase
+    /></GallerySection>
     <p class="text-sm text-secondary">
-      Warsztat etapu 01A. Układ i docelowa nawigacja portalu pozostają zakresem etapu 01B.
+      Warsztat systemu wizualnego i layoutu. Docelowa strona główna pozostaje zakresem etapu 01C.
     </p>
   </div>
   <BaseModal v-model="modal" title="Przykładowe okno"

@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 import { X } from '@lucide/vue';
-const props = defineProps<{ modelValue: boolean; title: string }>();
+const props = withDefaults(
+  defineProps<{
+    modelValue: boolean;
+    title: string;
+    placement?: 'center' | 'drawer' | 'panel';
+    dismissOnBackdrop?: boolean;
+  }>(),
+  { placement: 'center', dismissOnBackdrop: false },
+);
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
 const dialog = ref<HTMLDialogElement>();
 const closeButton = ref<HTMLButtonElement>();
@@ -13,7 +21,23 @@ function restore() {
   if (!locked) return;
   document.body.style.overflow = previousOverflow;
   locked = false;
-  if (previousFocus?.isConnected) previousFocus.focus();
+  if (previousFocus?.isConnected && previousFocus.getClientRects().length) previousFocus.focus();
+  else document.querySelector<HTMLElement>('#main-content')?.focus({ preventScroll: true });
+}
+let startedOutside = false;
+function outside(event: MouseEvent | PointerEvent) {
+  const box = dialog.value?.getBoundingClientRect();
+  return (
+    !!box &&
+    (event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom)
+  );
+}
+function onBackdrop(event: MouseEvent) {
+  if (props.dismissOnBackdrop && startedOutside && outside(event)) close();
+  startedOutside = false;
 }
 function close() {
   emit('update:modelValue', false);
@@ -68,8 +92,11 @@ onBeforeUnmount(() => {
   <dialog
     ref="dialog"
     class="base-modal"
+    :class="`base-modal--${placement}`"
     :aria-labelledby="titleId"
     aria-modal="true"
+    @pointerdown="startedOutside = outside($event)"
+    @click="onBackdrop"
     @keydown="containFocus"
     @cancel.prevent="close"
     @close="
@@ -107,6 +134,34 @@ onBeforeUnmount(() => {
   border-top: 3px solid var(--primary);
   &::backdrop {
     background: var(--overlay);
+  }
+}
+.base-modal--drawer {
+  margin: 0;
+  width: min(21rem, calc(100vw - 2.5rem));
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 1.25rem;
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  border-radius: 0 1.5rem 1.5rem 0;
+  overscroll-behavior: contain;
+  &[open] {
+    animation: drawer-arrive 200ms ease-out;
+  }
+}
+.base-modal--panel {
+  width: min(27rem, calc(100vw - 2rem));
+  @media (min-width: 768px) {
+    margin: 6rem 1.5rem auto auto;
+  }
+}
+@keyframes drawer-arrive {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 .modal-close {

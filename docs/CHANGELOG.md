@@ -1,5 +1,13 @@
 # Historia zmian
 
+## 2026-12-10 — Etap 01B
+
+Dodano wspólny PortalLayout, komputerowy panel A2+A3 240/72 px, mobilny drawer i pięć skrótów M3, centralny katalog tras/ikon, szkielety podstron i ustawienia wyglądu. Strona główna jest demonstracją layoutu. Gość ma publiczny dostęp i kontekstowe zaproszenia; dev-only podgląd użytkownika współdzieli fixtures i panele portfela, serii, powiadomień oraz awatara. Faktyczny build pozostaje gościem niezależnie od parametru podglądu.
+
+Globalne otoczenie wykorzystuje zachowane zasoby i slot postaci; gaming ma otoczenie CSS. Nie zmieniono solar, tokenów, 37 PNG/106 WebP, backendu, shared, bindingów, bazy ani zależności. Galeria zachowuje wcześniejsze demonstracje i dodaje sekcję 12 nawigacji. Ekran health przeniesiono pod /design-system/fundament, zachowując jego testy. Mapa świata została odłożona decyzją właściciela; przyszła alternatywa użyje tych samych tras.
+
+Weryfikacja: 79/79 Vitest, 38/38 E2E, lokalny test produkcyjnego buildu PASS, audit 0 podatności. Zapisano 27 rzeczywistych screenshotów i 4 plansze porównawcze, zachowując historię. Szczegóły kontroli i ograniczenia: [raport 01B](ETAP_01B_REPORT.md). Etap czeka na ocenę właściciela; bez commit/push/merge/deploy i bez rozpoczęcia 01C/01E.
+
 ## 2026-12-09 — Etap 01A.1
 
 Dopracowano relief i gradienty przycisków, stany hover/active/focus i wygaszenie disabled/loading; materiały, dekoracyjne obramowania i hierarchię kart; gradientowe paski postępu oraz natywne kontrolki, tooltip i modal. Przygodowa skórka ma papierową fakturę i ciepłe refleksy, gamingowa asymetryczne narożniki, geometryczne akcenty i neonowe wyróżnienia. Refleks przycisku jest uruchamiany wyłącznie interakcją.

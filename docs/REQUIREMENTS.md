@@ -34,7 +34,7 @@ Dokumentacja i zasady agentów, Git bez commit/push, jeden lockfile, aplikacja d
 
 ## DO USTALENIA
 
-Ocena szczegółów wdrożonego systemu wizualnego, docelowy layout i nawigacja etapu 01B, harmonogram wyzwania, punktacja, reset i odnowienie serii, strefa czasowa dni aktywności, limity, rankingi, ceny i zasady nagród, model antynadużyciowy, metoda kont/autoryzacji, dostępność i uprawnienia oficjalnych API, hosting frontendu oraz konfiguracja produkcyjna. Nie zakładamy dostępności API platform charytatywnych.
+Ocena wdrożonego layoutu 01B, docelowa strona główna 01C, animacje 01E, harmonogram wyzwania, punktacja, reset i odnowienie serii, strefa czasowa dni aktywności, limity, rankingi, ceny i zasady nagród, model antynadużyciowy, metoda kont/autoryzacji, dostępność i uprawnienia oficjalnych API, hosting frontendu oraz konfiguracja produkcyjna. Nie zakładamy dostępności API platform charytatywnych.
 
 Propozycje PS: 1–99 dni → 1 PS/dzień; 100–999 → 2; od 1000 → 3. Nie zatwierdzono zasad granicznych ani algorytmu; patrz POINTS_ECONOMY.md.
 
@@ -42,7 +42,7 @@ Propozycje PS: 1–99 dni → 1 PS/dzień; 100–999 → 2; od 1000 → 3. Nie z
 
 Monorepo, dokumentacja, Git i jeden lockfile, Vue Router/Pinia, strona demonstracyjna i 404, health z ładowaniem/błędem/retry, Hono z błędami i logowaniem, lokalne DB/D1 i STORAGE/R2, proxy, narzędzia i testy. Historyczne wyniki: 18 testów Vitest i 14 E2E, opisane w [raporcie etapu 00](ETAP_00_REPORT.md). Właściciel zatwierdził etap, wykonał commit i skonfigurował GitHub przed etapem 01A.
 
-## ZATWIERDZONE i WDROŻONE — etap 01A, do weryfikacji
+## WDROŻONE i ZAAKCEPTOWANE — etap 01A
 
 - Dwie niezależnie wybierane skórki i cztery kombinacje jasnego/ciemnego wyglądu, wspólne komponenty i semantyczne tokeny.
 - Nowy domyślny solar dla Warszawy; lokalna astronomia, CET/CEST, timer, obsługa uśpienia, fallback do systemu; symulacja bez wpływu na preferencje i biznes.
@@ -58,6 +58,14 @@ Docelowy dashboard/layout/nawigacja etapu 01B, konta, logowanie, administratorzy
 
 Godziny Warszawy służą wyłącznie wyglądowi; strefa czasowa przyszłych dni aktywności pozostaje osobną decyzją biznesową. Gotowość do weryfikacji nie jest automatycznym zatwierdzeniem projektu wizualnego lub wdrożenia produkcyjnego.
 
-## WDROŻONE — dopracowanie 01A.1, do akceptacji właściciela
+## WDROŻONE i ZAAKCEPTOWANE — dopracowanie 01A.1
 
 W ramach zatwierdzonego zlecenia 01A.1 dopracowano materiały, geometrię, głębię i światło dwóch skórek, warianty przycisków/kart, paski postępu i kontrolki. Dodano przykładową aktywną serię, duże grafiki nagród oraz porównanie czterech wariantów wspólnych komponentów. Moneta ma rant CSS z rowkowaniem, bez zmian ilustracji. Podglądy i komunikaty przycisków są lokalne i nie wykonują operacji biznesowych. Testy i zrzuty: [raport 01A.1](ETAP_01A_1_REPORT.md). Gotowość techniczna nie oznacza zatwierdzenia wizualnego.
+
+## ZATWIERDZONE i WDROŻONE — zakres 01B, do oceny właściciela
+
+Właściciel potwierdził akceptację i połączenie etapów 00/01A/01A.1 przed zleceniem 01B. Historyczne raporty pozostają niezmienione.
+
+Wspólny layout, menu A2+A3 240/72 px, mobilne M3, centralny katalog tras/ikon, szkielety wszystkich wskazanych podstron, ustawienia wyglądu, panele nagłówka, gość i izolowany dev-only podgląd użytkownika. Globalne otoczenie wykorzystuje zachowane zasoby i solar. Galeria ma dodatkową sekcję nawigacji; techniczny health zachowany pod `/design-system/fundament`. Strona `/` to demonstracja układu, nie finalny dashboard.
+
+Mapa świata jest odłożona jako potencjalne rozszerzenie z tymi samymi trasami. Nie dodano mapy, jej przełącznika, kompasu nawigacyjnego ani analityki. Wszystkie dane użytkownika i aktywności są fikcyjne, bez ekonomii, kont i operacji biznesowych. Etapy 01C/01E nie rozpoczęły się. Szczegóły i rzeczywiste wyniki: [raport 01B](ETAP_01B_REPORT.md).

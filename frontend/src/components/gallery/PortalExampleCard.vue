@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import BaseCard from '../BaseCard.vue';
+import { demoActivity, demoUser } from '../../demo/fixtures';
 import ItemImage from '../portal/ItemImage.vue';
-defineProps<{ kind: 'challenge' | 'streak' | 'reward' }>();
+withDefaults(defineProps<{ kind: 'challenge' | 'streak' | 'reward'; headingTag?: 'h2' | 'h3' }>(), {
+  headingTag: 'h3',
+});
 </script>
 <template>
   <BaseCard
@@ -12,32 +15,34 @@ defineProps<{ kind: 'challenge' | 'streak' | 'reward' }>();
   >
     <template v-if="kind === 'challenge'">
       <p class="eyebrow-label">Wspólna droga · demo</p>
-      <h3 class="example-title">Wyzwanie TJM</h3>
-      <div class="challenge-day"><span>Dzień</span><strong class="number-display">127</strong></div>
+      <component :is="headingTag" class="example-title">Wyzwanie TJM</component>
+      <div class="challenge-day">
+        <span>Dzień</span><strong class="number-display">{{ demoActivity.challengeDay }}</strong>
+      </div>
       <dl class="challenge-stats">
         <div>
           <dt>Pompki</dt>
-          <dd class="number-display">42</dd>
+          <dd class="number-display">{{ demoActivity.pushups }}</dd>
         </div>
         <div>
           <dt>Podciągnięcia</dt>
-          <dd class="number-display">12</dd>
+          <dd class="number-display">{{ demoActivity.pullups }}</dd>
         </div>
       </dl>
       <p class="example-note">Przykładowe dane, bez ustalonego harmonogramu wyzwania.</p>
     </template>
     <template v-else-if="kind === 'streak'">
       <p class="eyebrow-label">Ogień systematyczności · demo</p>
-      <h3 class="example-title">Aktywna seria</h3>
+      <component :is="headingTag" class="example-title">Aktywna seria</component>
       <div class="example-art example-art--flame"><ItemImage variant="flame" :size="128" /></div>
       <p class="streak-count">
-        <strong class="number-display">127</strong><span>dni z rzędu</span>
+        <strong class="number-display">{{ demoUser.streakDays }}</strong><span>dni z rzędu</span>
       </p>
       <p class="example-note">Przykład wyglądu aktywnej serii. Bez naliczania dni.</p>
     </template>
     <template v-else>
       <p class="eyebrow-label">Przykładowa nagroda</p>
-      <h3 class="example-title">Tarcza serii</h3>
+      <component :is="headingTag" class="example-title">Tarcza serii</component>
       <div class="example-art"><ItemImage variant="shield" :size="152" /></div>
       <p class="reward-caption">Przedmiot społeczności</p>
       <p class="example-note">Cena do ustalenia. Prezentacja bez zakupu i ekwipunku.</p>

@@ -1,132 +1,149 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import { ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import { ArrowDown, CheckCircle2, CircleAlert, LoaderCircle, Sprout } from '@lucide/vue';
-import BaseButton from '../components/BaseButton.vue';
-import BaseCard from '../components/BaseCard.vue';
 import { brand } from '../config/brand';
-import { useApiHealth } from '../composables/use-api-health';
-
-const { status, check } = useApiHealth();
-onMounted(check);
+import { demoActivity } from '../demo/fixtures';
+import { useDemoPreviewStore } from '../stores/demo-preview';
+import { usePortalUiStore } from '../stores/portal-ui';
+import BaseCard from '../components/BaseCard.vue';
+import BaseButton from '../components/BaseButton.vue';
+import BaseProgressBar from '../components/BaseProgressBar.vue';
+import LandscapeBanner from '../components/portal/LandscapeBanner.vue';
+import CurrencyIcon from '../components/portal/CurrencyIcon.vue';
+import PointsAmount from '../components/portal/PointsAmount.vue';
+import MascotImage from '../components/portal/MascotImage.vue';
+import TrophyImage from '../components/portal/TrophyImage.vue';
+import PortalExampleCard from '../components/gallery/PortalExampleCard.vue';
+const preview = useDemoPreviewStore();
+const ui = usePortalUiStore();
+const rewardMessage = ref(false);
+function dailyAction() {
+  if (preview.member) rewardMessage.value = true;
+  else ui.invite('odbierania Punktów Stylu');
+}
 </script>
-
 <template>
-  <div class="grid gap-8 sm:gap-12">
-    <section aria-labelledby="page-title" class="hero grid gap-5">
-      <p class="eyebrow flex items-center gap-2">
-        <Sprout :size="18" aria-hidden="true" /> Tu zaczyna się wspólna droga
+  <div class="portal-home grid gap-6">
+    <LandscapeBanner eager class="home-welcome">
+      <p class="eyebrow-label">
+        {{ preview.member ? `Hej, ${preview.user.name}!` : 'Dobrze Cię widzieć na szlaku' }}
       </p>
-      <h1 id="page-title" class="text-4xl font-extrabold tracking-tight sm:text-6xl">
-        {{ brand.tagline }}
-      </h1>
-      <p class="max-w-2xl text-lg text-secondary">{{ brand.description }}</p>
-      <p class="construction-note">{{ brand.name }} — projekt jest w trakcie budowy.</p>
-      <a href="#foundation" class="inline-flex w-fit items-center gap-2 font-semibold"
-        >Poznaj fundament <ArrowDown :size="18" aria-hidden="true"
-      /></a>
-    </section>
-
-    <RouterLink to="/design-system" class="gallery-entry"
-      >Otwórz galerię systemu wizualnego →</RouterLink
-    >
-
-    <div id="foundation" class="grid scroll-mt-6 gap-5 md:grid-cols-2">
-      <BaseCard aria-labelledby="api-title">
-        <p class="eyebrow mb-3">Połączenie</p>
-        <h2 id="api-title" class="mb-4 text-xl font-bold">Status backendu</h2>
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          class="mb-5"
-          :aria-busy="status === 'loading'"
-        >
-          <p
-            v-if="status === 'loading' || status === 'idle'"
-            class="flex items-center gap-2 text-secondary"
-          >
-            <LoaderCircle :size="20" class="loading-icon" aria-hidden="true" /> Sprawdzanie
-            połączenia…
-          </p>
-          <p v-else-if="status === 'success'" class="status-success flex items-center gap-2">
-            <CheckCircle2 :size="20" aria-hidden="true" /> Backend działa poprawnie
-          </p>
-          <p v-else class="status-error flex items-start gap-2">
-            <CircleAlert :size="20" class="shrink-0" aria-hidden="true" /> Nie udało się połączyć z
-            backendem. Spróbuj ponownie.
-          </p>
-        </div>
-        <BaseButton :disabled="status === 'loading'" @click="check">{{
-          status === 'error' ? 'Spróbuj ponownie' : 'Sprawdź połączenie'
-        }}</BaseButton>
-      </BaseCard>
-      <BaseCard aria-labelledby="demo-title">
-        <p class="eyebrow mb-3">Warsztat</p>
-        <h2 id="demo-title" class="mb-4 text-xl font-bold">Pierwsze elementy</h2>
-        <p class="mb-5 text-secondary">
-          Ta karta i przyciski pokazują roboczy styl. Zmień motyw, by zobaczyć jego jasną i ciemną
-          odsłonę.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <BaseButton variant="secondary" :disabled="status === 'loading'" @click="check"
-            >Ponów test API</BaseButton
-          >
-          <BaseButton disabled>Niedostępny</BaseButton>
-        </div>
-      </BaseCard>
-    </div>
-    <p class="max-w-2xl text-sm text-secondary">
-      To techniczna strona demonstracyjna. Wygląd i elementy interfejsu będą rozwijane w kolejnym
-      etapie.
+      <h1 tabindex="-1" class="mt-3 text-3xl font-extrabold sm:text-4xl">{{ brand.tagline }}</h1>
+      <p class="my-4 text-secondary">
+        Wspólne wyzwanie. Dobre uczynki. Ludzie, z którymi chce się zrobić następny krok.
+      </p>
+      <RouterLink :to="{ name: 'challenge' }" class="welcome-link"
+        >Poznaj wyzwanie TJM →</RouterLink
+      >
+    </LandscapeBanner>
+    <p class="home-notice">
+      Podgląd portalu · wszystkie liczby i aktywności poniżej są demonstracyjne.
     </p>
+    <div class="home-cards grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <PortalExampleCard heading-tag="h2" kind="challenge" />
+      <BaseCard variant="reward" class="daily-card">
+        <p class="eyebrow-label">Dobry nawyk · przykład</p>
+        <h2 class="mt-3 text-xl font-bold">Codzienna aktywność</h2>
+        <div class="reward-art my-3"><CurrencyIcon :size="96" /></div>
+        <p class="number-display mb-4 text-3xl">+{{ demoActivity.dailyPoints }} PS</p>
+        <BaseButton variant="gold" @click="dailyAction">{{
+          preview.member ? 'Odbierz — demonstracja' : 'Odbierz Punkty Stylu'
+        }}</BaseButton>
+        <p v-if="rewardMessage && preview.member" class="mt-4 text-xs text-secondary" role="status">
+          To tylko podgląd. Żadne punkty nie zostały przyznane.
+        </p>
+        <p v-else class="mt-4 text-xs text-secondary">
+          Przykładowa nagroda. System punktów jest w przygotowaniu.
+        </p>
+      </BaseCard>
+      <BaseCard variant="elevated">
+        <p class="eyebrow-label">Razem na szczyt · demo</p>
+        <h2 class="my-3 text-xl font-bold">Ludzie z charakterem</h2>
+        <div class="reward-art"><TrophyImage variant="gold" :size="96" /></div>
+        <div class="ranking-preview">
+          <span class="number-display text-2xl">01</span>
+          <div>
+            <p class="font-bold">{{ preview.user.name }}</p>
+            <PointsAmount :amount="preview.user.points" :size="24" />
+          </div>
+        </div>
+        <RouterLink class="home-card-link" :to="{ name: 'ranking' }"
+          >Zobacz miejsce na ranking →</RouterLink
+        >
+      </BaseCard>
+      <PortalExampleCard heading-tag="h2" kind="streak" />
+      <BaseCard>
+        <p class="eyebrow-label">Dobro wraca · przykład</p>
+        <h2 class="my-3 text-xl font-bold">Razem możemy więcej</h2>
+        <div class="reward-art"><MascotImage variant="heart" :size="112" /></div>
+        <BaseProgressBar :value="demoActivity.helpingProgress" label="Przykładowy wspólny postęp" />
+        <p class="mt-3 text-xs text-secondary">
+          To nie jest rzeczywista zbiórka. Portal nie przyjmuje wpłat.
+        </p>
+        <RouterLink class="home-card-link" :to="{ name: 'help' }"
+          >Poznaj ideę pomagania →</RouterLink
+        >
+      </BaseCard>
+      <BaseCard
+        ><p class="eyebrow-label">Z życia społeczności · demo</p>
+        <h2 class="my-4 text-xl font-bold">Małe kroki. Wspólna droga.</h2>
+        <p class="text-secondary">
+          Każdy dzień to okazja, by zrobić coś dobrego — dla siebie i dla innych.
+        </p>
+        <p class="my-4 text-sm text-secondary">
+          Ta przestrzeń czeka na pierwsze wieści z wyzwania i naszej społeczności.
+        </p>
+        <RouterLink class="home-card-link" :to="{ name: 'news' }"
+          >Przejdź do aktualności →</RouterLink
+        ></BaseCard
+      >
+    </div>
   </div>
 </template>
-
 <style scoped lang="scss">
-.gallery-entry {
-  display: block;
-  width: fit-content;
-  padding: 0.9rem 1.2rem;
-  border: 1px solid var(--border-decorative);
-  border-radius: var(--radius-control);
+.home-welcome {
+  min-height: 19rem;
+}
+.welcome-link,
+.home-card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+.home-notice {
+  padding: 0.7rem 1rem;
+  border-left: 3px solid var(--border-decorative);
   background: var(--surface);
-  font-weight: 750;
-}
-.hero {
-  max-width: 52rem;
-  h1 {
-    max-width: 12ch;
-    line-height: 1.08;
-  }
-}
-.eyebrow {
-  color: var(--primary);
+  border-radius: var(--radius-control);
   font-size: 0.75rem;
-  font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  color: var(--text-secondary);
 }
-.construction-note {
-  width: fit-content;
-  padding: 0.6rem 0.9rem;
-  border-left: 3px solid var(--gold);
-  background: var(--surface-elevated);
-  border-radius: 0 var(--radius-control) var(--radius-control) 0;
-  font-size: 0.875rem;
+.daily-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
-.status-success {
-  color: var(--success);
+.reward-art {
+  display: grid;
+  place-items: center;
+  background: var(--art-halo);
+  padding: 0.5rem;
 }
-.status-error {
-  color: var(--error);
+.ranking-preview {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem;
+  margin-top: 0.8rem;
+  border: 1px solid var(--stat-border);
+  background: var(--surface);
+  border-radius: var(--stat-radius);
+  box-shadow: var(--stat-shadow);
 }
-.loading-icon {
-  animation: spin 1.2s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.home-card-link {
+  margin-top: 0.75rem;
 }
 </style>

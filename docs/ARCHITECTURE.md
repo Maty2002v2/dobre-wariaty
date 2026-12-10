@@ -4,7 +4,7 @@
 
 Monorepo npm workspaces: frontend, backend, shared. Jeden package-lock.json w katalogu głównym. Pakiety są prywatne. shared eksportuje źródła TypeScript konsumowane przez bundlery; nie wymaga osobnego wydania. Nie zawiera sekretów ani implementacji backendowej.
 
-Frontend: Vue 3 Composition API/SFC, Router dla strony startowej i 404, Pinia dla preferencji motywu. TypeScript strict. Centralna marka w frontend/src/config/brand.ts. API jest odpytywane przez wydzielony serwis, a odpowiedź walidowana kontraktem Zod ze shared.
+Frontend: Vue 3 Composition API/SFC, Router z trwałym PortalLayout i oddzielnym warsztatem, Pinia dla preferencji wyglądu, nawigacji i izolowanego podglądu demo. TypeScript strict. Centralna marka w frontend/src/config/brand.ts. API jest odpytywane przez wydzielony serwis, a odpowiedź walidowana kontraktem Zod ze shared.
 
 Backend: Hono w Cloudflare Workers, wersjonowane /api/v1, centralne błędy i logi strukturalne. Health potwierdza dostępność procesu API, nie stan wszystkich zasobów. D1 i R2 są typowanymi bindingami; ich dostępność weryfikują testy lokalne bez publicznych tras diagnostycznych.
 
@@ -32,7 +32,7 @@ Tailwind 4 jest kompilowany z osobnego pliku CSS przez plugin Vite. SCSS kompone
 
 ## Warstwa wizualna etapu 01A
 
-Router udostępnia dodatkowy, leniwie importowany widok `/design-system`. Strona startowa nadal sprawdza health i prowadzi do galerii; nie powstała docelowa nawigacja ani dashboard. Backend, shared, bindingi oraz kontrakt health pozostają bez zmian. Punkty i aktywności galerii są wyłącznie lokalnymi przykładami prezentacji.
+Router udostępnia dodatkowy, leniwie importowany widok `/design-system`. Historyczna strona techniczna sprawdzająca health jest od etapu 01B zachowana jako `/design-system/fundament`. W etapie 01A nie powstała docelowa nawigacja. Backend, shared, bindingi oraz kontrakt health pozostają bez zmian. Punkty i aktywności galerii są wyłącznie lokalnymi przykładami prezentacji.
 
 Moduły `theme/preferences.ts` i `theme/solar.ts` są niezależne od Vue. Pierwszy odpowiada za walidację i migrację ustawień, drugi za obliczenia Warszawy i konwersję dat. Są używane zarówno przez wczesny bootstrap HTML (bundlowany esbuild w pluginie Vite), jak i przez store Pinia. Store jest jedynym właścicielem zegara 30 s i listenerów focus/visibility/system theme; zwalnia je przy dispose. Galeria trzyma symulację w stanie lokalnego komponentu, bez mutacji zegara store i localStorage.
 
@@ -45,3 +45,28 @@ SunCalc 2.1.4 działa lokalnie i nie wymaga API ani geolokalizacji. Zapisane odp
 ## Dopracowanie wizualne 01A.1
 
 Zmiany dotyczą warstwy prezentacyjnej. Materiały, głębia, kształty i refleksy są tokenami CSS; istniejące kontrakty BaseButton/BaseCard/BaseProgressBar pozostają zachowane. Galeria współdzieli PortalExampleCard pomiędzy siedmioma przykładami i AppearanceComparison. Lokalne wrappery data-skin/data-theme nie korzystają ze store ani API. Rant CSS monety składa się z 48 powierzchni wokół zachowanych bitmap. Nie dodano zależności, zasobów graficznych ani zmian backendu, shared, storage czy algorytmu solar. Dokumentacja wyglądu: DESIGN_SYSTEM; wynik wdrożenia: ETAP_01A_1_REPORT.
+
+## Layout i nawigacja 01B
+
+`App` zawiera wyłącznie RouterView. Trasy portalu są dziećmi `PortalLayout`; ich przełączanie podmienia wewnętrzny RouterView, zachowując nagłówek, menu, otoczenie i stan store. Galeria `/design-system` i fundament mają osobny `AppLayout` warsztatowy. Szkielety podstron są leniwie ładowane; wiele opisowych tras współdzieli `PortalPageView`.
+
+```text
+App / RouterView
+├── PortalLayout
+│   ├── PortalEnvironment (z-index 0; lokalna postać za skałami)
+│   ├── DesktopSidebar (20)
+│   ├── portal-shell (1): PortalHeader / main / RouterView / footer
+│   ├── MobileNavigation (30)
+│   └── PortalPanels / BaseModal (natywny top layer)
+└── AppLayout: galeria i fundament
+```
+
+Centralne `config/navigation.ts` opisuje identyfikatory (jednocześnie nazwy Vue Router), ścieżki, etykiety, ikony, grupy, kolejność i prezentacyjny charakter publiczny/osobisty. Router i wszystkie menu czytają ten katalog. `config/navigation-icons.ts` mapuje 16 identyfikatorów na cztery istniejące ilustracje i 12 ikon Lucide. Pole access służy wyłącznie widoczności UI, nie zabezpiecza danych.
+
+`portal-ui` posiada wersjonowaną preferencję `dw-sidebar-v1`, szerokość okna oraz jeden stan panelu dla obu przycisków mobilnych i kontrolek nagłówka. Wymuszone zwinięcie 768–1099 px nie zapisuje storage. Zmiana trasy zamyka panel i przenosi fokus na h1; przejście na desktop zamyka drawer. `BaseModal` zachowuje dotychczasowe domyślne zachowanie, dodając opcjonalne placement i dismissOnBackdrop. Natywny dialog zapewnia modalność, dodatkowy cykl Tab i body lock zachowują kontrolę nad fokusem i przewijaniem.
+
+`demo/fixtures.ts` jest jedynym źródłem przykładowego użytkownika i aktywności. Store `demo-preview` inicjalizuje podgląd z parametru URL wyłącznie przy `import.meta.env.DEV`; również setMode sprawdza ten warunek. Brak zapisu stanu do storage, sesji, tokenów i mutacji API. Odświeżenie zwykłej ścieżki przywraca gościa. To narzędzie oceny UI, nigdy autoryzacja.
+
+Globalne otoczenie jest fixed, poza przepływem, aria-hidden i pointer-events:none. Korzysta z dotychczasowych EnvironmentCorner/Foliage i PairedArtwork; pary dzień/noc i algorytm solar są zachowane. Mobilne dekoracje kończą się nad paskiem i safe area. Gaming montuje tylko CSS. Slot postaci ma kotwicę za lewą skałą; nie zawiera nowej animacji. Nie dodano nowych globalnych tokenów ani zależności.
+
+Klasyczna nawigacja A2+A3/M3 jest jedyną wdrażaną na premierę. Potencjalna mapa ma w przyszłości czytać ten sam katalog i prowadzić do tych samych widoków, bez osobnych store, API i logiki. Nie ma nieużywanego interfejsu mapy, routera mapy ani przełącznika. Decyzja: DW-015.

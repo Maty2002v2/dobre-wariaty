@@ -111,3 +111,27 @@
 - Decyzja: dodatkowe tokeny materiałów i reliefu, pseudoelementy CSS, refleks 520 ms na interakcję, wspólny PortalExampleCard w galerii i lokalnych wrapperach porównania. Rant monety: 48 segmentów, średnica około 174 px, grubość 12 px, przy oryginalnych stronach 180 px. Niezmienione API bazowych komponentów.
 - Uzasadnienie: różny charakter przy wspólnej implementacji, bez nowych bibliotek/bitmap, bez zapisu preferencji przez podglądy. Rant pozostaje widoczny również przy 90° obrotu.
 - Konsekwencje: moneta to przybliżenie CSS, oświetlenie jest stylizowane i związane z segmentami, bez fizycznego renderowania. Drobne różnice obrysu wynikają z oryginalnych grafik. Progress używa aktualizacji szerokości bez animacji, zachowując zaokrąglenia. Przycisk odbioru pokazuje tylko lokalny komunikat, a nie operację punktową. Zrzuty 01A.1 trafiają do osobnego podkatalogu, zachowując historię 01A.
+
+## DW-015 — klasyczna nawigacja na premierę, mapa odłożona
+
+- Data: 2026-12-09.
+- Status: ZATWIERDZONA PRZEZ WŁAŚCICIELA w zleceniu 01B, po akceptacji i połączeniu 00/01A/01A.1.
+- Decyzja: realizujemy A2+A3 na komputerze i M3 na telefonie. Mapa świata jest potencjalnym późniejszym rozszerzeniem. Na premierę brak mapy, jej podstrony, kompasu nawigacyjnego, przełącznika i analityki popularności nawigacji.
+- Uzasadnienie: właściciel wybrał czytelną, codzienną nawigację przy zachowaniu indywidualnego charakteru portalu.
+- Konsekwencje: centralny katalog tras i ikon zasila obecne menu; przyszła mapa powinna korzystać z tych samych identyfikatorów, tras, podstron, store i API. Nie tworzymy nieużywanych abstrakcji ani alternatywnej logiki biznesowej. Gotowość 01B do oceny nie oznacza akceptacji ani rozpoczęcia 01C.
+
+## DW-016 — trwały layout i preferencja menu
+
+- Data: 2026-12-09.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym zakresie 01B.
+- Decyzja: wspólny rodzic PortalLayout z zagnieżdżonym RouterView; galeria ma osobny layout warsztatowy, zachowany fundament trafia pod /design-system/fundament. Jedna konfiguracja definiuje 17 tras i ich prezentacyjne właściwości, identyfikator jest nazwą trasy. Breakpointy 768/1100 px; szerokości 240/72 px; przejście 200 ms.
+- Uzasadnienie: zachowanie stanu layoutu, galerii i testów health, bez duplikowania całej listy tras. Dziewięć szerokości i cztery wyglądy mieszczą się bez poziomego przewijania.
+- Konsekwencje: osobny klucz dw-sidebar-v1 ma wersję 1 i boolean collapsed; uszkodzony/niedostępny storage daje bezpieczny stan domyślny. Automatyczny kompakt nie zmienia preferencji. Pole access nie jest rzeczywistym zabezpieczeniem. Historyczne testy fundamentu zmieniają adres; asercje działania API i dostępności pozostają.
+
+## DW-017 — izolowany podgląd i wspólne nakładki
+
+- Data: 2026-12-09.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym zakresie 01B.
+- Decyzja: fixtures.ts jest wspólnym źródłem demo; import.meta.env.DEV ogranicza inicjalizację z ?podglad=uzytkownik i zmianę trybu. Przełącznik jest tylko w dev w ustawieniach/galerii. Jeden stan panelu obsługuje nagłówek i oba wejścia mobilne. Nakładki korzystają z rozszerzonego natywnego BaseModal; menu awatara jest listą linków w dialogu, bez sztucznego role=menu.
+- Uzasadnienie: ocena obu stanów bez tworzenia pozornego systemu logowania; wspólne zachowanie fokusu, Escape, tła i body lock, bez nowej biblioteki UI.
+- Konsekwencje: demo nie zapisuje sesji ani tokenów i nie wywołuje mutacji API. Zwykłe odświeżenie przywraca gościa. Faktyczny build ignoruje parametr podglądu. Globalne otoczenie używa starego PairedArtwork i slotu za skałą; przyszła animacja pozostaje poza zakresem. Brak zmian backendu i zależności.

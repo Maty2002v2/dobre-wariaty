@@ -3,7 +3,7 @@ import { createRouter, createMemoryHistory } from 'vue-router';
 import { describe, expect, it, vi } from 'vitest';
 import { API_SERVICE, HEALTH_PATH } from '@dobre-wariaty/shared';
 import { mountComponent } from '../test-helpers';
-import HomeView from './HomeView.vue';
+import HomeView from './FoundationView.vue';
 
 const healthy = () => Response.json({ status: 'ok', service: API_SERVICE });
 const statusText = (element: HTMLElement) => element.querySelector('[role="status"]')?.textContent;

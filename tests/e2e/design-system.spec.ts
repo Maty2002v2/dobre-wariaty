@@ -32,7 +32,7 @@ async function readyImages(page: Page) {
     )
     .toBe(true);
 }
-const screenshots = 'docs/assets/screenshots/etap-01a-1';
+const screenshots = 'test-results/stage-01a-regression';
 async function loadSectionImages(section: Locator) {
   for (const img of await section.locator('img').all()) {
     await img.scrollIntoViewIfNeeded();
@@ -124,7 +124,7 @@ test('skin and theme persist independently; early bootstrap works without Vue', 
 
 test('legacy preference migrates and survives reload', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('dw-theme', 'dark'));
-  await page.goto('/');
+  await page.goto('/design-system/fundament');
   await expect(page.getByLabel('Motyw')).toHaveValue('dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

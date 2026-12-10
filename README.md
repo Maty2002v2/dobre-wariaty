@@ -1,6 +1,6 @@
 # Dobre Wariaty
 
-Portal społeczności TJM — Dobre Wariaty. Etap 00 jest zaakceptowany. Etap 01A dodaje galerię systemu wizualnego, dwie skórki, naturalny cykl dnia i nocy dla Warszawy oraz warstwowe otoczenie. Funkcje społecznościowe, konta oraz operacje Punktów Stylu nie są jeszcze wdrożone.
+Portal społeczności TJM — Dobre Wariaty. Etapy 00, 01A i 01A.1 są zaakceptowane. Etap 01B dostarcza wspólny layout, nawigację, szkielety podstron i ustawienia wyglądu; czeka na ocenę właściciela. Zachowuje galerię, dwie skórki, naturalny cykl Warszawy i warstwowe otoczenie. Funkcje społecznościowe, konta oraz operacje Punktów Stylu nie są jeszcze wdrożone.
 
 ## Wymagania
 
@@ -59,7 +59,10 @@ npm run dev
 ```
 
 - Frontend: http://127.0.0.1:5173
-- Galeria etapu 01A: http://127.0.0.1:5173/design-system
+- Ustawienia: http://127.0.0.1:5173/ustawienia
+- Galeria: http://127.0.0.1:5173/design-system
+- Zachowany ekran techniczny i stan API: http://127.0.0.1:5173/design-system/fundament
+- Podgląd użytkownika, wyłącznie w dev: http://127.0.0.1:5173/?podglad=uzytkownik
 - Backend: http://127.0.0.1:8787/api/v1/health
 - API przez proxy: http://127.0.0.1:5173/api/v1/health
 
@@ -96,17 +99,29 @@ Jeśli brakuje bibliotek systemowych Chromium, administrator może jednorazowo w
 
 E2E samodzielnie uruchamia npm run dev; wcześniej zatrzymaj własny serwer. Konfiguracja nie używa istniejącego serwera, aby nie pomylić wersji aplikacji. Raport: playwright-report/index.html, ślady i zrzuty: test-results. Playwright nie jest uruchamiany przez check ze względu na wymagania przeglądarkowe. Testy D1/R2 potrzebują lokalnego workerd i możliwości utworzenia lokalnego serwera; nie wymagają internetu ani konta Cloudflare.
 
+## Portal etapu 01B
+
+Domyślnie portal otwiera się jako gość. Podstrony publiczne są dostępne bez konta; osobiste pokazują zaproszenie. Logowanie i rejestracja są opisowymi szkieletami bez formularzy. Strona główna zawiera sześć kart do oceny układu, wyłącznie z danymi demo; docelowa strona jest przedmiotem 01C.
+
+Menu komputerowe ma szerokość 240/72 px i zapisuje wybór osobno jako `dw-sidebar-v1`. Przy 768–1099 px zwija się automatycznie, zachowując preferencję. Poniżej 768 px działają wysuwane menu oraz Start / Ranking / Targ / Profil / Więcej. Escape, przycisk zamknięcia i kliknięcie poza panelem zamykają nakładkę; nawigacja przenosi fokus do tytułu podstrony.
+
+W dev wejdź na adres z `?podglad=uzytkownik` lub użyj pola „Podgląd deweloperski — fikcyjne dane” w ustawieniach albo sekcji 12 galerii. Wariat01, 1 420 PS i 127 dni są statycznym przykładem. Podgląd trwa w pamięci podczas nawigacji; odświeżenie adresu bez tego parametru przywraca gościa. Nie powstają konta, tokeny ani operacje API. Produkcyjny build ignoruje ten parametr i nie pokazuje przełącznika. Saldo, seria, dzwonek i awatar otwierają demonstracyjne panele.
+
+Ustawienia zmieniają niezależnie skórkę i tryb motywu oraz pokazują rzeczywisty wariant dnia/nocy i godziny Warszawy. Nie wymagają konta. Mapa świata jest odłożona; przyszła alternatywa ma korzystać z tych samych tras i centralnego katalogu nawigacji.
+
+Pełna lista tras, decyzje i instrukcja odbioru: [raport 01B](docs/ETAP_01B_REPORT.md). Zrzuty portalu: `docs/assets/screenshots/etap-01b/`. Regresyjne zrzuty galerii trafiają do ignorowanego `test-results/stage-01a-regression`, zachowując historyczne materiały.
+
 ## Galeria etapu 01A
 
 Otwórz `/design-system`. Wybierz niezależnie skórkę przygodową/gamingową i motyw naturalny/jasny/ciemny/urządzenia. Nowy użytkownik otrzymuje adventure + solar. Dawne ręczne ustawienie motywu jest zachowane przy migracji. Preferencje zapisują się lokalnie i są stosowane przed startem Vue.
 
-Jedenaście sekcji prezentuje komponenty, zatwierdzone logo i kapucynki, awers/rewers PS, przedmioty, puchary, odznaki, przykładowe karty, solar, otoczenie oraz porównanie czterech wariantów obok siebie. W 01A.1 dodano głębię przycisków, odmienne materiały kart, aktywną serię i złoty rant monety. Wszystkie liczby są demonstracyjne. W sekcji solar wybierz lato/zimę, datę Warszawy lub granicę wschodu/zachodu; zmienia się wyłącznie podgląd. Opuszczenie galerii kończy symulację. Moneta zaczyna obrót dopiero po kliknięciu; ograniczony ruch pozwala nadal ręcznie przełączyć jej stronę. W otoczeniu sprawdź dzień/noc, maskotkę za skałą, wyłączenie dekoracji i modal.
+Pierwsze jedenaście sekcji prezentuje komponenty, zatwierdzone logo i kapucynki, awers/rewers PS, przedmioty, puchary, odznaki, przykładowe karty, solar, otoczenie oraz porównanie czterech wariantów obok siebie. W 01A.1 dodano głębię przycisków, odmienne materiały kart, aktywną serię i złoty rant monety. Wszystkie liczby są demonstracyjne. W sekcji solar wybierz lato/zimę, datę Warszawy lub granicę wschodu/zachodu; zmienia się wyłącznie podgląd. Opuszczenie galerii kończy symulację. Moneta zaczyna obrót dopiero po kliknięciu; ograniczony ruch pozwala nadal ręcznie przełączyć jej stronę. W otoczeniu sprawdź dzień/noc, maskotkę za skałą, wyłączenie dekoracji i modal. Sekcja 12 współdzieli nowe menu, nagłówek, dolny pasek oraz panele z portalem. Galeria zachowuje osobny layout warsztatowy.
 
 Obliczenia SunCalc są lokalne — aplikacja nie pobiera geolokalizacji i nie łączy się z serwisem pogodowym. Ręczny motyw ma pierwszeństwo. Polskie godziny są niezależne od strefy urządzenia; dokładny opis i ograniczenia: [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md).
 
 37 oryginałów pozostaje bez zmian. Warianty WebP są dołączone do repozytorium i zwykłe `npm ci` nie wymaga ich ponownej generacji. Po zatwierdzonej zmianie grafik uruchom `npm run assets:optimize`, sprawdź [audyt](docs/ASSET_AUDIT.md) i wykonaj check. Szczegóły dodawania materiałów i skórek opisuje DESIGN_SYSTEM.
 
-Rozszerzone E2E obejmuje cztery kombinacje w szerokościach 320/390/768/1024/1440, dotyk, klawiaturę, kontrolowany zegar i strefy Los Angeles/Tokio. Aktualne zrzuty są w `docs/assets/screenshots/etap-01a-1/`; testy galerii odtwarzają je. Dawne zrzuty w katalogu nadrzędnym pozostają zachowane. Raport techniczny i stan akceptacji: [ETAP_01A_1_REPORT](docs/ETAP_01A_1_REPORT.md).
+Rozszerzone E2E obejmuje cztery kombinacje w szerokościach 320/390/768/1024/1440, dotyk, klawiaturę, kontrolowany zegar i strefy Los Angeles/Tokio. Zrzuty zaakceptowanego wyglądu są w `docs/assets/screenshots/etap-01a-1/`; testy galerii zapisują teraz osobne artefakty regresji. Dawne zrzuty w katalogu nadrzędnym pozostają zachowane. Raport techniczny i stan akceptacji: [ETAP_01A_1_REPORT](docs/ETAP_01A_1_REPORT.md).
 
 ## Struktura
 
@@ -134,4 +149,4 @@ Health informuje o dostępności API; nie jest kompletnym monitoringiem D1/R2. B
 
 Nie rozpoczynaj kolejnego etapu ani nie wykonuj commit, push lub wdrożenia bez wyraźnej zgody właściciela.
 
-Historyczny fundament: [raport etapu 00](docs/ETAP_00_REPORT.md). Historia systemu: [raport etapu 01A](docs/ETAP_01A_REPORT.md). Aktualne dopracowanie: [raport 01A.1](docs/ETAP_01A_1_REPORT.md). Etap 01B nie został rozpoczęty.
+Historyczny fundament: [raport etapu 00](docs/ETAP_00_REPORT.md). Historia systemu: [raport etapu 01A](docs/ETAP_01A_REPORT.md). Zaakceptowane dopracowanie: [raport 01A.1](docs/ETAP_01A_1_REPORT.md). Aktualny szkielet portalu: [raport 01B](docs/ETAP_01B_REPORT.md).
