@@ -12,6 +12,7 @@ const props = withDefaults(
   }>(),
   { sizes: '100vw', eager: false },
 );
+const emit = defineEmits<{ unavailable: [] }>();
 const visible = ref(props.theme);
 const layers = ref<ResolvedTheme[]>([props.theme]);
 const graphics = computed(() => ({ light: getAsset(props.day), dark: getAsset(props.night) }));
@@ -60,6 +61,7 @@ onBeforeUnmount(() => {
       decoding="async"
       :data-artwork="layer"
       :class="{ 'is-visible': visible === layer }"
+      @error="emit('unavailable')"
     />
   </div>
 </template>

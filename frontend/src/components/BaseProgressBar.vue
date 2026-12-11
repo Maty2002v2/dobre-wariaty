@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 const props = withDefaults(
-  defineProps<{ value: number; label?: string; variant?: 'standard' | 'gold' | 'reward' }>(),
-  { label: 'Postęp', variant: 'standard' },
+  defineProps<{
+    value: number;
+    label?: string;
+    valueText?: string | undefined;
+    variant?: 'standard' | 'gold' | 'reward';
+  }>(),
+  { label: 'Postęp', valueText: undefined, variant: 'standard' },
 );
 const normalized = computed(() =>
   Number.isFinite(props.value) ? Math.min(100, Math.max(0, props.value)) : 0,
@@ -11,13 +16,16 @@ const normalized = computed(() =>
 <template>
   <div class="progress-block">
     <div class="mb-2 flex justify-between gap-2 text-sm">
-      <span>{{ label }}</span><span class="number-display">{{ normalized }}%</span>
+      <span>{{ label }}</span><span class="number-display">{{
+        valueText ?? `${normalized}%`
+      }}</span>
     </div>
     <div
       class="progress-track"
       role="progressbar"
       :aria-label="label"
       :aria-valuenow="normalized"
+      :aria-valuetext="valueText"
       :aria-valuemin="0"
       :aria-valuemax="100"
     >

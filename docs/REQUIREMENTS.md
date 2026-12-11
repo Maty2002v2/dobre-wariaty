@@ -1,6 +1,6 @@
 # Wymagania i ich status
 
-Aktualizacja: 2026-12-09. Statusy opisują osobno zatwierdzenie i wykonanie.
+Aktualizacja: 2026-12-10. Statusy opisują osobno zatwierdzenie i wykonanie.
 
 ## ZATWIERDZONE
 
@@ -34,7 +34,7 @@ Dokumentacja i zasady agentów, Git bez commit/push, jeden lockfile, aplikacja d
 
 ## DO USTALENIA
 
-Ocena wdrożonego layoutu 01B, docelowa strona główna 01C, animacje 01E, harmonogram wyzwania, punktacja, reset i odnowienie serii, strefa czasowa dni aktywności, limity, rankingi, ceny i zasady nagród, model antynadużyciowy, metoda kont/autoryzacji, dostępność i uprawnienia oficjalnych API, hosting frontendu oraz konfiguracja produkcyjna. Nie zakładamy dostępności API platform charytatywnych.
+Ręczna akceptacja strony głównej 01C, zakres podstron 01D, animacje 01E, harmonogram wyzwania, punktacja, reset i odnowienie serii, strefa czasowa dni aktywności, limity, rankingi, ceny i zasady nagród, model antynadużyciowy, metoda kont/autoryzacji, dostępność i uprawnienia oficjalnych API, hosting frontendu oraz konfiguracja produkcyjna. Nie zakładamy dostępności API platform charytatywnych.
 
 Propozycje PS: 1–99 dni → 1 PS/dzień; 100–999 → 2; od 1000 → 3. Nie zatwierdzono zasad granicznych ani algorytmu; patrz POINTS_ECONOMY.md.
 
@@ -62,10 +62,22 @@ Godziny Warszawy służą wyłącznie wyglądowi; strefa czasowa przyszłych dni
 
 W ramach zatwierdzonego zlecenia 01A.1 dopracowano materiały, geometrię, głębię i światło dwóch skórek, warianty przycisków/kart, paski postępu i kontrolki. Dodano przykładową aktywną serię, duże grafiki nagród oraz porównanie czterech wariantów wspólnych komponentów. Moneta ma rant CSS z rowkowaniem, bez zmian ilustracji. Podglądy i komunikaty przycisków są lokalne i nie wykonują operacji biznesowych. Testy i zrzuty: [raport 01A.1](ETAP_01A_1_REPORT.md). Gotowość techniczna nie oznacza zatwierdzenia wizualnego.
 
-## ZATWIERDZONE i WDROŻONE — zakres 01B, do oceny właściciela
+## WDROŻONE i ZAAKCEPTOWANE — zakres 01B
 
 Właściciel potwierdził akceptację i połączenie etapów 00/01A/01A.1 przed zleceniem 01B. Historyczne raporty pozostają niezmienione.
 
-Wspólny layout, menu A2+A3 240/72 px, mobilne M3, centralny katalog tras/ikon, szkielety wszystkich wskazanych podstron, ustawienia wyglądu, panele nagłówka, gość i izolowany dev-only podgląd użytkownika. Globalne otoczenie wykorzystuje zachowane zasoby i solar. Galeria ma dodatkową sekcję nawigacji; techniczny health zachowany pod `/design-system/fundament`. Strona `/` to demonstracja układu, nie finalny dashboard.
+Wspólny layout, menu A2+A3 240/72 px, mobilne M3, centralny katalog tras/ikon, szkielety wszystkich wskazanych podstron, ustawienia wyglądu, panele nagłówka, gość i izolowany dev-only podgląd użytkownika. Globalne otoczenie wykorzystuje zachowane zasoby i solar. Galeria ma dodatkową sekcję nawigacji; techniczny health zachowany pod `/design-system/fundament`. Ówczesna strona `/` była demonstracją układu; etap 01C zastępuje ją opisaną poniżej stroną modułową.
 
-Mapa świata jest odłożona jako potencjalne rozszerzenie z tymi samymi trasami. Nie dodano mapy, jej przełącznika, kompasu nawigacyjnego ani analityki. Wszystkie dane użytkownika i aktywności są fikcyjne, bez ekonomii, kont i operacji biznesowych. Etapy 01C/01E nie rozpoczęły się. Szczegóły i rzeczywiste wyniki: [raport 01B](ETAP_01B_REPORT.md).
+Mapa świata jest odłożona jako potencjalne rozszerzenie z tymi samymi trasami. Nie dodano mapy, jej przełącznika, kompasu nawigacyjnego ani analityki. Wszystkie dane użytkownika i aktywności są fikcyjne, bez ekonomii, kont i operacji biznesowych. Etap 01B zaakceptowano przed zleceniem 01C. Animacje 01E pozostają odłożone. Szczegóły i rzeczywiste wyniki: [raport 01B](ETAP_01B_REPORT.md).
+
+## ZATWIERDZONE i WDROŻONE — 01C, do ręcznej akceptacji
+
+Dokładnie 11 obszarów: hero, odbiór PS, seria, wyzwanie TJM, ranking, pomaganie, film, aktywności, aktualności, targowisko i pomysły. Oddzielne komponenty nagrody/serii tworzą jeden moduł wizualny. Desktop: 2/3 moduł + 1/3 wyzwanie, pary ranking/pomaganie i film/aktywności, trójka aktualności/targ/pomysły. Mobile: hero → PS → seria → ranking → wyzwanie → pomaganie → film → aktywności → aktualności → targ → pomysły.
+
+Jawne typy i niezależne stany gotowości, ładowania, błędu, pustych i częściowych danych. DEV: jednorazowa demonstracja 1420/126 → 1422/127, własna pozycja bez duplikacji TOP 3, rozróżnienie planu i wykonania treningu twórcy, prawidłowe procenty pomagania, bezpieczne linki wideo bez playerów. Gość nie ma danych osobistych. Build produkcyjny nie aktywuje demo; osiem sekcji publicznych pozostaje pustych do podłączenia API.
+
+Dwa nowe zatwierdzone krajobrazy gamingowe, zachowane wcześniejsze 37 oryginałów. Bez nowych bibliotek, API, tabel, autoryzacji lub produkcyjnych operacji punktowych. Wyniki i ograniczenia: [raport 01C](ETAP_01C_REPORT.md).
+
+## ODŁOŻONE — uzgodnienia przyszłych etapów
+
+01D: właściwe podstrony, bez rozpoczęcia w 01C. 01E: animacje kapucynki, kompasu/latarenki i odbioru PS. 01F lub rozwój po premierze: własne ikony, estetyka menu, graficzne awatary, pełnoekranowy krajobraz, przezroczysty sidebar/nagłówek, indywidualne ilustracje kart, twórca na drążku, podium rankingu, dłonie z sercem, dopracowanie narożników i roślinności. Mapa świata nadal odłożona. To kandydaci do osobnego zatwierdzenia, nie zobowiązanie do automatycznego wdrożenia.

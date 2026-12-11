@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { navigation } from '../../frontend/src/config/navigation';
-const shots = 'docs/assets/screenshots/etap-01b';
+const shots = 'test-results/stage-01b-regression';
 const skins = ['adventure', 'gaming'] as const;
 const themes = ['light', 'dark'] as const;
 async function seed(page: Page, skin = 'adventure', theme = 'light') {
@@ -196,7 +196,7 @@ test('wallet, streak, notifications and avatar use the same demo data and close 
   await page.goto('/?podglad=uzytkownik');
   const header = page.getByTestId('portal-header');
   await expect(header).toContainText('1 420');
-  await expect(header).toContainText('127');
+  await expect(header).toContainText('126');
   const wallet = header.getByRole('button', { name: 'Otwórz portfel Punktów Stylu' });
   await wallet.click();
   let panel = page.getByRole('dialog', { name: 'Twój portfel · demo', exact: true });
@@ -210,9 +210,9 @@ test('wallet, streak, notifications and avatar use the same demo data and close 
   await expect(page.locator('main')).toContainText('1 420');
   await header.getByRole('button', { name: 'Otwórz panel serii' }).click();
   panel = page.getByRole('dialog', { name: 'Twoja seria · demo' });
-  await expect(panel).toContainText('127');
+  await expect(panel).toContainText('126');
   await panel.getByRole('link', { name: 'Szczegóły serii', exact: true }).click();
-  await expect(page.locator('main')).toContainText('127');
+  await expect(page.locator('main')).toContainText('126');
   await header.getByRole('button', { name: 'Otwórz powiadomienia' }).click();
   panel = page.getByRole('dialog', { name: 'Powiadomienia · demo' });
   await expect(panel).toContainText('pusty podgląd');
@@ -225,7 +225,7 @@ test('wallet, streak, notifications and avatar use the same demo data and close 
   await panel.getByRole('link', { name: 'Mój profil', exact: true }).click();
   await expect(page.locator('main')).toContainText('Wariat01');
   await expect(page.locator('main')).toContainText('1 420');
-  await expect(page.locator('main')).toContainText('127');
+  await expect(page.locator('main')).toContainText('126');
   await header.getByRole('button', { name: /Menu użytkownika/ }).click();
   await page.getByRole('button', { name: 'Wyloguj — zakończ podgląd' }).click();
   await expect(header.getByRole('link', { name: 'Zaloguj', exact: true })).toBeVisible();
@@ -238,7 +238,7 @@ test('guest invitations are contextual and preview never stores credentials or s
   await page.goto('/');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(page.getByTestId('portal-header')).not.toContainText('1 420');
-  await page.getByRole('button', { name: 'Odbierz Punkty Stylu', exact: true }).click();
+  await page.getByRole('button', { name: 'Dołącz po swoje PS', exact: true }).click();
   const join = page.getByRole('dialog', { name: 'Dobre rzeczy robimy razem' });
   await expect(join).toContainText('odbierania Punktów Stylu');
   await join.getByRole('button', { name: 'Wróć do przeglądania' }).click();
@@ -353,7 +353,7 @@ test('long demo names, large balances and long streaks remain readable without o
     const source = (await response.text())
       .replaceAll('Wariat01', 'BardzoDlugaNazwaUzytkownikaSprawdzajacaUklad')
       .replace('points: 1420', 'points: 999999999')
-      .replace('streakDays: 127', 'streakDays: 100000');
+      .replace('streakDays: 126', 'streakDays: 100000');
     await route.fulfill({ response, body: source });
   });
   await page.goto('/?podglad=uzytkownik');
@@ -466,7 +466,7 @@ test('record the portal, navigation, guest view and panels as real screenshots',
   await page.screenshot({ animations: 'disabled', path: `${shots}/guest-desktop.png` });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ animations: 'disabled', path: `${shots}/guest-mobile.png` });
-  await page.getByRole('button', { name: 'Odbierz Punkty Stylu', exact: true }).click();
+  await page.getByRole('button', { name: 'Dołącz po swoje PS', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await ready(page);
   await page.screenshot({ animations: 'disabled', path: `${shots}/join-invitation.png` });

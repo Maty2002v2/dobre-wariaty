@@ -1,6 +1,6 @@
 # System wizualny — etap 01A po dopracowaniu 01A.1
 
-Status: wdrożony warsztat do weryfikacji właściciela. Kierunek i dostarczone grafiki są zatwierdzone; szczegóły tokenów, rozmiarów i odstępów pozostają techniczną realizacją do oceny. Galeria: `/design-system`. Układ docelowego portalu jest zakresem etapu 01B.
+Status: system 01A/01A.1 i layout 01B są zaakceptowane. Strona główna 01C czeka na ręczną akceptację. Galeria: `/design-system`; poniżej opisano również historyczne etapy. Palety, materiały i dekoracje pozostają zachowane.
 
 ## Skórka i motyw
 
@@ -147,10 +147,31 @@ Warstwa portalu korzysta z istniejących tokenów czterech kombinacji, bez zmian
 - Poniżej 768 px: nagłówek, wspólny drawer i dolne Start / Ranking / Targ / Profil / Więcej. Elementy kluczowe mają minimum 44 px, safe area w pasku i drawerze. Podgląd użytkownika ma na telefonie drugi wiersz PS/serii.
 - Dialogi: natywny top layer. Drawer z lewej, szerokość min(21rem, viewport − 2.5rem); panele konta maksymalnie 27rem, desktop przy prawej krawędzi, mobile wyśrodkowane. Wszystkie zamykane przez Escape i poza panelem, z powrotem fokusu. Preferencja ograniczonego ruchu wyłącza przejścia.
 
-PortalEnvironment jest poza przepływem treści; używa zatwierdzonej roślinności i narożników. Na telefonie kończy się nad dolnym paskiem, na niskich ekranach zmniejsza dekoracje. Postać ma pusty slot w przestrzeni za lewą skałą. Istniejące przenikanie po decode pozostaje; nie deformujemy różnej geometrii ilustracji. Gaming ma wyłącznie otoczenie CSS, bez leśnych narożników i roślinności. Krajobraz w karcie powitalnej jest wspólną, zatwierdzoną ilustracją treści, nie dekoracją gamingowego otoczenia.
+PortalEnvironment jest poza przepływem treści; używa zatwierdzonej roślinności i narożników. Na telefonie kończy się nad dolnym paskiem, na niskich ekranach zmniejsza dekoracje. Postać ma pusty slot w przestrzeni za lewą skałą. Istniejące przenikanie po decode pozostaje; nie deformujemy różnej geometrii ilustracji. Gaming ma wyłącznie otoczenie CSS, bez leśnych narożników i roślinności. W 01B krajobraz karty powitalnej był wspólną ilustracją treści. Od 01C gaming ma własną zatwierdzoną parę, zgodnie z opisem poniżej.
 
-Strona główna jest tylko podglądem układu: powitanie, krajobraz, sześć przykładowych kart. Używa BaseCard, BaseButton, BaseProgressBar, PortalExampleCard oraz komponentów grafik/PS. PortalExampleCard otrzymał opcjonalny headingTag (domyślnie h3 jak dotychczas), aby sekcje strony mogły używać h2. BaseModal dodał opcjonalne placement i dismissOnBackdrop, zachowując dotychczasowe wartości domyślne.
+Historyczna strona główna 01B była tylko podglądem układu: powitanie, krajobraz, sześć przykładowych kart. Używa BaseCard, BaseButton, BaseProgressBar, PortalExampleCard oraz komponentów grafik/PS. PortalExampleCard otrzymał opcjonalny headingTag (domyślnie h3 jak dotychczas), aby sekcje strony mogły używać h2. BaseModal dodał opcjonalne placement i dismissOnBackdrop, zachowując dotychczasowe wartości domyślne.
 
 Galeria zachowuje 11 wcześniejszych sekcji i dodaje sekcję 12 nawigacji z tymi samymi komponentami. Podgląd demo dostępny wyłącznie w dev. Panel ustawień korzysta z istniejącego ThemeSwitcher i store; zmiana skórki, pory dnia lub ręcznego motywu nie odtwarza layoutu. Naturalny solar i jego symulator nie zostały zmienione.
 
-Aktualne obrazy porównawcze i warunki weryfikacji są w [raporcie 01B](ETAP_01B_REPORT.md). Własne ikony, strona główna 01C i animacje 01E wymagają kolejnych uzgodnień.
+Historyczne obrazy i warunki weryfikacji 01B są w [raporcie 01B](ETAP_01B_REPORT.md). Poniższe uzupełnienie opisuje aktualną stronę 01C; animacje 01E nadal wymagają osobnego zlecenia.
+
+## Strona główna 01C i punkty podmiany prezentacji
+
+Kompaktowy hero, wspólny moduł PS/serii i spokojne BaseCard sekcji publicznych korzystają z zaakceptowanych tokenów bez zmiany palet lub typografii. Złoto skupione jest na przycisku nagrody i monecie. Tydzień rozróżnia stany ikoną, opisem i obramowaniem, nie samym kolorem. Loading/błąd mają status tekstowy; wynik odbioru korzysta z `aria-live=polite`. Graficzne fallbacki zachowują treść, miniatura rezerwuje proporcje. Nie dodano globalnych tokenów ani animacji. BaseProgressBar ma opcjonalny tekst `valueText` i `aria-valuetext`, dzięki czemu wynik powyżej 100% jest opisany rzeczywistą liczbą, mimo ograniczenia szerokości wypełnienia. Dotychczasowy kontrakt i domyślne zachowanie pozostają zgodne.
+
+| Co można zmienić później                                | Obecne miejsce konfiguracji                                                                               |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Palety, powierzchnie, gradienty, ramki, przezroczystość | `styles/tokens.css`; sekcje używają `surface`, `surface-elevated`, `border`, `primary`, `gradient-accent` |
+| Tło portalu i dekoracje                                 | `PortalEnvironment`, `EnvironmentDecorations`, katalog `config/assets.ts`                                 |
+| Krajobraz hero                                          | `landscapePair(skin)` w `config/assets.ts`, manifest; tryb `compact` w `LandscapeBanner`                  |
+| Tło/dekoracje menu                                      | Istniejący `sidebar-background`, `DesktopSidebar`, `PortalEnvironment`                                    |
+| Ilustracja wyzwania i pomagania                         | Opcjonalne `illustration: AssetId` w modelach prezentacyjnych                                             |
+| Miniatura filmu i przedmioty                            | `thumbnail` / `image: AssetId`, katalog zatwierdzonych zasobów                                            |
+| Ułożenie sekcji                                         | Kluczowana lista i CSS grid w `HomeView`; pojedyncze instancje                                            |
+| Odstępy i wygląd karty                                  | `HomeSection`, istniejący `BaseCard`, scoped style konkretnej sekcji                                      |
+
+Gamingowy hero korzysta z dwóch nowych krajobrazów, ale nadal nie otrzymuje leśnych narożników. Przygodowy zachowuje wcześniejszą parę. Hero dobiera **rozwiązany** motyw (również solar/system), bez zmiany algorytmu Warszawy. Galeria otrzymuje sekcję 13 krajobrazów oraz rozszerzony istniejący panel demonstracji.
+
+Kierunek przyszły zaakceptowano jako inspirację, nie zmianę 01C: krajobraz całej strony, półprzezroczyste menu i nagłówek, własne ikony/awatary, ilustracja twórcy na drążku, podium i dłonie z sercem, dalsza roślinność. Wszystkie pozostają na 01F lub później. Opcjonalny plik `future-visual-direction.webp` nie został dostarczony; nie dodano zastępczej grafiki. Animacje kapucynki/kompasu/PS: 01E. Mapa i produkcyjne mechaniki wymagają osobnych uzgodnień.
+
+Aktualne pełne zrzuty i plansze: [raport 01C](ETAP_01C_REPORT.md).

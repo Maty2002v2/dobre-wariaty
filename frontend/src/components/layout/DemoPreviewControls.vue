@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import HomePreviewControls from './HomePreviewControls.vue';
 import { useDemoPreviewStore } from '../../stores/demo-preview';
 const preview = useDemoPreviewStore();
 </script>
@@ -21,6 +22,7 @@ const preview = useDemoPreviewStore();
       To narzędzie oceny wyglądu, nie logowanie. Po odświeżeniu zwykłego adresu wrócisz do widoku
       gościa.
     </p>
+    <HomePreviewControls />
   </div>
 </template>
 <style scoped>

@@ -153,7 +153,7 @@ describe('preview is presentation, not authentication', () => {
     expect(preview.user).toEqual(demoUser);
     expect(Object.isFrozen(demoUser)).toBe(true);
     expect(preview.user.points).toBe(1420);
-    expect(preview.user.streakDays).toBe(127);
+    expect(preview.user.streakDays).toBe(126);
     expect(localStorage.length).toBe(0);
     expect(fetch).not.toHaveBeenCalled();
     preview.setMode('guest');

@@ -57,9 +57,9 @@ it('keeps front and reverse sources distinct and correctly labelled', () => {
   expect(element.querySelector('img')?.alt).toContain('TJM');
 });
 
-it('catalogue covers all 37 originals with responsive WebP dimensions', () => {
+it('catalogue covers all 39 originals with responsive WebP dimensions', () => {
   const entries = Object.entries(manifest);
-  expect(entries).toHaveLength(37);
+  expect(entries).toHaveLength(39);
   for (const [id, entry] of entries) {
     const asset = getAsset(id as keyof typeof manifest);
     expect(asset.src).toContain('.webp');

@@ -44,6 +44,7 @@ export const assetGroups = {
     flame: 'capuchin-with-flame',
   },
   backgrounds: { light: 'landscape-day', dark: 'landscape-night' },
+  gamingBackgrounds: { light: 'gaming-landscape-light', dark: 'gaming-landscape-dark' },
   items: { shield: 'streak-shield', potion: 'streak-restoration-potion', flame: 'streak-flame' },
   trophies: {
     bronze: 'trophy-bronze',
@@ -80,3 +81,6 @@ export type CoinFace = keyof typeof assetGroups.currency;
 export const mascotVariants = Object.keys(assetGroups.mascot) as MascotVariant[];
 export const trophyVariants = Object.keys(assetGroups.trophies) as TrophyVariant[];
 export const achievementVariants = Object.keys(assetGroups.badges) as AchievementVariant[];
+export function landscapePair(skin: 'adventure' | 'gaming') {
+  return skin === 'gaming' ? assetGroups.gamingBackgrounds : assetGroups.backgrounds;
+}

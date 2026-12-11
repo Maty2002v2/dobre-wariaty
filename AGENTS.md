@@ -1,7 +1,7 @@
 # Zasady pracy nad projektem
 
 1. Przed zadaniem przeczytaj README, REQUIREMENTS, ROADMAP i dokumentację dotyczącą zmiany.
-2. Implementuj wyłącznie zatwierdzony zakres bieżącego zadania. Aktualny etap 01B obejmuje wspólny layout, nawigację i demonstracyjne szkielety podstron. Etapy 00, 01A i 01A.1 są zaakceptowane przez właściciela. Nie rozpoczynaj 01C ani animacji 01E bez osobnego zlecenia.
+2. Implementuj wyłącznie zatwierdzony zakres bieżącego zadania. Aktualny etap 01C obejmuje modułową stronę główną, jej stany demonstracyjne i zatwierdzone krajobrazy gamingowe. Etapy 00, 01A, 01A.1 i 01B są zaakceptowane. Zachowaj layout 01B; nie rozpoczynaj 01D, animacji 01E ani przebudowy 01F bez osobnego zlecenia.
 3. Nie zmieniaj zasad biznesowych bez zgody właściciela.
 4. Sprzeczności wymagające istotnej decyzji przedstaw właścicielowi; nie rozstrzygaj ich po cichu.
 5. Oddzielaj logikę biznesową od UI; wspólne kontrakty umieszczaj w shared.

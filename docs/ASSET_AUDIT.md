@@ -1,6 +1,6 @@
-# Audyt materiałów graficznych — etap 01A
+# Audyt materiałów graficznych — etapy 01A i 01C
 
-Audyt z 2026-12-08 obejmuje wszystkie 37 zatwierdzonych oryginałów w frontend/src/assets. Nie zmieniono oryginałów, nie usuwano czarnych pikseli, nie wycinano tła i nie generowano nowych ilustracji. Szczegóły maszynowe wraz z SHA-256, wariantami i granicami widocznego obszaru: [audit.json](assets/audit.json). Podgląd wszystkich materiałów: [arkusz kontaktowy](assets/contact-sheet.jpg).
+Audyt z 2026-12-08 obejmuje wszystkie 37 zatwierdzonych oryginałów w frontend/src/assets. Nie zmieniono oryginałów, nie usuwano czarnych pikseli, nie wycinano tła i nie generowano nowych ilustracji. Aktualne szczegóły maszynowe (rozszerzone do 39 w 01C) wraz z SHA-256, wariantami i granicami widocznego obszaru: [audit.json](assets/audit.json). Historyczny podgląd 37 materiałów: [arkusz kontaktowy](assets/contact-sheet.jpg).
 
 ## Format, alfa i geometria
 
@@ -78,3 +78,16 @@ Skrypt regeneruje WebP, manifest i audit.json, zachowując oryginały. Przypięt
 | decorations/corner-bottom-right-night.png | 1536×1024 |  1922.9 | tak / 907726  |    190.9 |
 | decorations/foliage-top-day.png           | 2149×366  |   728.1 | tak / 427228  |    301.6 |
 | decorations/foliage-top-night.png         | 2149×366  |   932.2 | tak / 302541  |    321.5 |
+
+## Rozszerzenie 01C — 2026-12-10
+
+Dostarczono oba zatwierdzone PNG. Oryginały przeniesiono z `docs/assets/incoming/etap-01c/` do `frontend/src/assets/backgrounds/`; przed usunięciem duplikatów wejściowych porównano SHA-256. Pliki nie zostały przeskalowane ani przerysowane. Brak opcjonalnego pliku referencji przyszłego wyglądu; nie jest częścią biblioteki użytkowej.
+
+| Oryginał                   | Wymiary  |   PNG (B) | WebP razem (B) | Alfa |
+| -------------------------- | -------- | --------: | -------------: | ---- |
+| gaming-landscape-light.png | 1404×440 | 1 098 944 |        336 548 | nie  |
+| gaming-landscape-dark.png  | 1404×442 |   986 551 |        224 108 | nie  |
+
+Każdy krajobraz ma warianty szerokości 768, 1280 i 1404 px. Nazwy i manifest opisują faktyczne rozmiary; żaden wariant nie przekracza oryginału. Nie ujednolicano różnicy wysokości 2 px; `object-fit: cover` w banerze zachowuje proporcje. Parametry kompresji istniejącego pipeline pozostały takie same.
+
+Łącznie: **39 PNG, 41 037 156 B** i **112 WebP, 5 542 390 B**. Poprzednie 37 PNG i 106 WebP są identyczne bajtowo z zastanym stanem. Galeria ma oba nowe obrazy w sekcji 13, a test dekodowania sprawdza komplet 39 grafik. Krajobrazy używane są tylko dla gaming; istniejąca para nadal obsługuje adventure. Zrzuty obu motywów: [raport 01C](ETAP_01C_REPORT.md).

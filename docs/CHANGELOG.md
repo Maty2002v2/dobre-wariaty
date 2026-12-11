@@ -1,12 +1,20 @@
 # Historia zmian
 
+## 2026-12-10 — Etap 01C
+
+Zastąpiono demonstracyjną stronę główną układem 11 obszarów, wspólnym modułem nagrody/serii i komponentami publicznych sekcji. Dodano deterministyczne stany danych, jednokrotny odbiór demonstracyjny 1420/126 → 1422/127 oraz synchronizację nagłówka, paneli, profilu i własnego rankingu. Retry jest lokalne i niezależne; build produkcyjny ignoruje demo, pokazując gościa i puste dane. Nie powstały operacje biznesowe ani nowe API.
+
+Przeniesiono dwa zatwierdzone krajobrazy gamingowe z weryfikacją SHA-256, wygenerowano sześć WebP bez powiększania i rozszerzono bibliotekę do 39 oryginałów/112 wariantów. Dodano sekcję 13 galerii. Zachowano layout 01B, stare grafiki, historię screenshotów, motywy/solar, backend, shared, zależności i lockfile. BaseProgressBar ma opcjonalny opis procentu rzeczywistego powyżej 100%.
+
+Dodano 41 testów jednostkowych i 19 E2E; zachowano wcześniejsze scenariusze. Końcowy check PASS, Vitest 120/120, E2E 57/57, rzeczywisty build lokalny PASS, audit 0 podatności. Zapisano 36 screenshotów i 6 plansz. Raport, końcowe wyniki, ograniczenia i rzeczywiste zrzuty/plansze: [ETAP_01C_REPORT](ETAP_01C_REPORT.md). Właściciel zaakceptował 01B przed zleceniem 01C; obecny etap jest do ręcznej akceptacji. Nie wykonano commit/push/merge/deploy ani prac nad 01D/01E/01F.
+
 ## 2026-12-10 — Etap 01B
 
 Dodano wspólny PortalLayout, komputerowy panel A2+A3 240/72 px, mobilny drawer i pięć skrótów M3, centralny katalog tras/ikon, szkielety podstron i ustawienia wyglądu. Strona główna jest demonstracją layoutu. Gość ma publiczny dostęp i kontekstowe zaproszenia; dev-only podgląd użytkownika współdzieli fixtures i panele portfela, serii, powiadomień oraz awatara. Faktyczny build pozostaje gościem niezależnie od parametru podglądu.
 
 Globalne otoczenie wykorzystuje zachowane zasoby i slot postaci; gaming ma otoczenie CSS. Nie zmieniono solar, tokenów, 37 PNG/106 WebP, backendu, shared, bindingów, bazy ani zależności. Galeria zachowuje wcześniejsze demonstracje i dodaje sekcję 12 nawigacji. Ekran health przeniesiono pod /design-system/fundament, zachowując jego testy. Mapa świata została odłożona decyzją właściciela; przyszła alternatywa użyje tych samych tras.
 
-Weryfikacja: 79/79 Vitest, 38/38 E2E, lokalny test produkcyjnego buildu PASS, audit 0 podatności. Zapisano 27 rzeczywistych screenshotów i 4 plansze porównawcze, zachowując historię. Szczegóły kontroli i ograniczenia: [raport 01B](ETAP_01B_REPORT.md). Etap czeka na ocenę właściciela; bez commit/push/merge/deploy i bez rozpoczęcia 01C/01E.
+Weryfikacja: końcowy npm run check PASS, 79/79 Vitest, 38/38 E2E, lokalny test produkcyjnego buildu PASS, audit 0 podatności. Zapisano 27 rzeczywistych screenshotów i 4 plansze porównawcze, zachowując historię. Szczegóły kontroli i ograniczenia: [raport 01B](ETAP_01B_REPORT.md). Etap czeka na ocenę właściciela; bez commit/push/merge/deploy i bez rozpoczęcia 01C/01E.
 
 ## 2026-12-09 — Etap 01A.1
 

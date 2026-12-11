@@ -248,6 +248,60 @@
       }
     ]
   },
+  "gaming-landscape-dark": {
+    "group": "backgrounds",
+    "alt": "Nocny krajobraz skórki gamingowej",
+    "width": 1404,
+    "height": 442,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "gaming-landscape-dark-768.webp",
+        "width": 768,
+        "height": 242,
+        "bytes": 40554
+      },
+      {
+        "file": "gaming-landscape-dark-1280.webp",
+        "width": 1280,
+        "height": 403,
+        "bytes": 85762
+      },
+      {
+        "file": "gaming-landscape-dark-1404.webp",
+        "width": 1404,
+        "height": 442,
+        "bytes": 97792
+      }
+    ]
+  },
+  "gaming-landscape-light": {
+    "group": "backgrounds",
+    "alt": "Jasny krajobraz skórki gamingowej",
+    "width": 1404,
+    "height": 440,
+    "anchor": "center",
+    "variants": [
+      {
+        "file": "gaming-landscape-light-768.webp",
+        "width": 768,
+        "height": 241,
+        "bytes": 60914
+      },
+      {
+        "file": "gaming-landscape-light-1280.webp",
+        "width": 1280,
+        "height": 401,
+        "bytes": 128370
+      },
+      {
+        "file": "gaming-landscape-light-1404.webp",
+        "width": 1404,
+        "height": 440,
+        "bytes": 147264
+      }
+    ]
+  },
   "landscape-day": {
     "group": "backgrounds",
     "alt": "Słoneczny krajobraz gór i lasu",

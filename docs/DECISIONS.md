@@ -135,3 +135,27 @@
 - Decyzja: fixtures.ts jest wspólnym źródłem demo; import.meta.env.DEV ogranicza inicjalizację z ?podglad=uzytkownik i zmianę trybu. Przełącznik jest tylko w dev w ustawieniach/galerii. Jeden stan panelu obsługuje nagłówek i oba wejścia mobilne. Nakładki korzystają z rozszerzonego natywnego BaseModal; menu awatara jest listą linków w dialogu, bez sztucznego role=menu.
 - Uzasadnienie: ocena obu stanów bez tworzenia pozornego systemu logowania; wspólne zachowanie fokusu, Escape, tła i body lock, bez nowej biblioteki UI.
 - Konsekwencje: demo nie zapisuje sesji ani tokenów i nie wywołuje mutacji API. Zwykłe odświeżenie przywraca gościa. Faktyczny build ignoruje parametr podglądu. Globalne otoczenie używa starego PairedArtwork i slotu za skałą; przyszła animacja pozostaje poza zakresem. Brak zmian backendu i zależności.
+
+## DW-018 — zakres 01C i odłożona przebudowa wyglądu
+
+- Data: 2026-12-10.
+- Status: ZATWIERDZONA PRZEZ WŁAŚCICIELA (zlecenie 01C, akceptacja 01B).
+- Decyzja: 11 obszarów strony głównej, wspólny moduł nagrody/serii, kolejność mobilna z rankingiem przed wyzwaniem, dwa nowe krajobrazy gamingowe. Zachowanie layoutu 01B i dotychczasowego systemu wizualnego.
+- Uzasadnienie: priorytetem jest funkcjonalny interfejs i jego stany, bez przedłużania prac eksperymentami wizualnymi.
+- Konsekwencje: bez nowych mechanik, API, podstron 01D. Animacje 01E oraz własne ikony, awatary, przezroczystości, pełnoekranowy krajobraz i nowe ilustracje/roślinność 01F lub po premierze pozostają odłożone. Mapa wymaga osobnego uzgodnienia.
+
+## DW-019 — jeden stan demonstracji i jawne dane prezentacyjne
+
+- Data: 2026-12-10.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym zakresie 01C.
+- Decyzja: rozszerzenie `demo-preview` o fabryki danych `demo/home.ts`, prezentacyjne typy `home/types.ts`, gotowe snapshoty odbioru i niezależne stany ośmiu sekcji publicznych. Deterministyczne scenariusze i tydzień 7–13 grudnia 2026.
+- Uzasadnienie: spójne wartości we wszystkich istniejących widokach bez tworzenia produkcyjnej ekonomii lub kontraktów API.
+- Konsekwencje: saldo/seria są wyłącznie w pamięci, sukces jest jednorazowy, błąd nie zwiększa liczb, reset i odświeżenie odtwarzają scenariusz. Build ignoruje demo i pokazuje gościa/puste sekcje. Nie zmieniono backendu/shared.
+
+## DW-020 — jedna lista komponentów i rozszerzenie zasobów
+
+- Data: 2026-12-10.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym zakresie 01C.
+- Decyzja: kluczowana lista przestawia te same sekcje przy 1280 px, siatka ma 1/2/6 jednostek. Krajobrazy wybiera centralne `landscapePair`; tylko para ilustracji jest przemontowywana przy zmianie skórki. `BaseProgressBar` otrzymuje opcjonalny `valueText` dla rzeczywistego wyniku przekraczającego 100%.
+- Uzasadnienie: zgodna kolejność DOM/klawiatury, brak podwójnych instancji, czytelne stany i zachowanie istniejących komponentów.
+- Konsekwencje: menu pozostaje przy progach 01B. Nowe WebP 768/1280/1404 bez powiększania PNG, fallback krajobrazu i miniatury. Procent paska jest ograniczony tylko wizualnie; tekst i aria-valuetext pokazują wynik rzeczywisty. Link wideo musi mieć HTTP(S), dozwolony host i ścieżkę materiału; brak URL nie tworzy fałszywej akcji.

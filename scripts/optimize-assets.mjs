@@ -29,6 +29,8 @@ const labels = {
   'capuchin-with-flame': 'Kapucynka z płomieniem',
   'landscape-day': 'Słoneczny krajobraz gór i lasu',
   'landscape-night': 'Nocny krajobraz gór i lasu',
+  'gaming-landscape-light': 'Jasny krajobraz skórki gamingowej',
+  'gaming-landscape-dark': 'Nocny krajobraz skórki gamingowej',
   'streak-shield': 'Tarcza ochrony serii',
   'streak-restoration-potion': 'Mikstura odnowienia serii',
   'streak-flame': 'Płomień serii',
@@ -91,7 +93,11 @@ for (const [group, defaultWidths] of Object.entries(groups)) {
         }
       }
     }
-    const widths = id.startsWith('foliage-') ? [1024, 2149] : defaultWidths;
+    const widths = id.startsWith('foliage-')
+      ? [1024, 2149]
+      : id.startsWith('gaming-landscape-')
+        ? [768, 1280, metadata.width]
+        : defaultWidths;
     const variants = [];
     for (const width of widths) {
       const target = `${id}-${width}.webp`;
@@ -139,7 +145,7 @@ for (const [group, defaultWidths] of Object.entries(groups)) {
     });
   }
 }
-if (audit.length !== 37) throw new Error(`Expected 37 original assets; found ${audit.length}`);
+if (audit.length !== 39) throw new Error(`Expected 39 original assets; found ${audit.length}`);
 await writeFile(
   `${root}frontend/src/config/asset-manifest.json`,
   await format(JSON.stringify(manifest), { parser: 'json' }),

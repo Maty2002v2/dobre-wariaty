@@ -59,7 +59,8 @@ watch(
       <p class="eyebrow-label mb-4">Przykładowe saldo</p>
       <div class="text-3xl"><PointsAmount :amount="preview.user.points" :size="52" /></div>
       <p class="my-5 text-sm text-secondary">
-        To fikcyjne dane podglądu. Punkty nie są naliczane ani wydawane.
+        To fikcyjne dane podglądu. Odbiór na stronie głównej zmienia tylko demonstrację; nie
+        przyznaje prawdziwych punktów.
       </p>
       <div class="panel-links">
         <RouterLink :to="{ name: 'points' }" @click="ui.closePanel"

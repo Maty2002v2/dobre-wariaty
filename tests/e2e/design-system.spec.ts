@@ -254,7 +254,7 @@ test('gaming does not download forest decorations and initial night has no day t
   await expect(scene.locator('img.is-visible[data-artwork="dark"]')).toHaveCount(4);
 });
 
-test('all 37 graphics decode; gallery has no runtime or failed image requests', async ({
+test('all 39 graphics decode; gallery has no runtime or failed image requests', async ({
   page,
 }) => {
   test.setTimeout(60000);
@@ -276,6 +276,7 @@ test('all 37 graphics decode; gallery has no runtime or failed image requests', 
       'examples',
       'solar',
       'environment',
+      'home-landscapes',
     ]) {
       await page.locator(`#${section}`).scrollIntoViewIfNeeded();
       await page.locator(`#${section} img`).evaluateAll(async (images) => {
@@ -310,7 +311,7 @@ test('all 37 graphics decode; gallery has no runtime or failed image requests', 
       ),
     );
   }
-  expect([...sources].filter(Boolean).length).toBe(37);
+  expect([...sources].filter(Boolean).length).toBe(39);
   expect(errors).toEqual([]);
 });
 

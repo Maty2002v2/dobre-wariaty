@@ -13,6 +13,7 @@ import {
   mascotVariants,
   trophyVariants,
 } from '../config/assets';
+import AssetImage from '../components/portal/AssetImage.vue';
 import BaseButton from '../components/BaseButton.vue';
 import BaseCard from '../components/BaseCard.vue';
 import BaseBadge from '../components/BaseBadge.vue';
@@ -54,6 +55,7 @@ const sections = [
   ['environment', 'Otoczenie'],
   ['comparison', 'Porównanie skórek'],
   ['navigation', 'Layout i nawigacja'],
+  ['home-landscapes', 'Krajobrazy strony głównej'],
 ] as const;
 const colors = [
   ['background', 'Tło'],
@@ -424,8 +426,22 @@ const cardVariants = ['default', 'elevated', 'highlighted', 'reward'] as const;
       description="Komponenty nawigacji etapu 01B. Widok gościa i fikcyjnego użytkownika, bez prawdziwego logowania."
       ><NavigationShowcase
     /></GallerySection>
+    <GallerySection
+      id="home-landscapes"
+      number="13"
+      title="Krajobrazy gamingowe"
+      description="Dwa zatwierdzone oryginały etapu 01C. Baner dobiera je do skórki i rozwiązanego motywu; stare krajobrazy pozostają w skórce przygodowej."
+    >
+      <div class="grid gap-5 md:grid-cols-2">
+        <figure v-for="asset in assetGroups.gamingBackgrounds" :key="asset">
+          <AssetImage :asset="asset" :size="1404" sizes="(min-width: 768px) 50vw, 100vw" />
+          <figcaption class="mt-3 text-sm">{{ getAsset(asset).alt }}</figcaption>
+        </figure>
+      </div>
+    </GallerySection>
     <p class="text-sm text-secondary">
-      Warsztat systemu wizualnego i layoutu. Docelowa strona główna pozostaje zakresem etapu 01C.
+      Warsztat systemu wizualnego, layoutu i strony głównej. Stany strony głównej są dostępne w
+      narzędziach deweloperskich powyżej oraz w Ustawieniach.
     </p>
   </div>
   <BaseModal v-model="modal" title="Przykładowe okno"

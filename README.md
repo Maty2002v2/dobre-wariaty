@@ -1,6 +1,6 @@
 # Dobre Wariaty
 
-Portal społeczności TJM — Dobre Wariaty. Etapy 00, 01A i 01A.1 są zaakceptowane. Etap 01B dostarcza wspólny layout, nawigację, szkielety podstron i ustawienia wyglądu; czeka na ocenę właściciela. Zachowuje galerię, dwie skórki, naturalny cykl Warszawy i warstwowe otoczenie. Funkcje społecznościowe, konta oraz operacje Punktów Stylu nie są jeszcze wdrożone.
+Portal społeczności TJM — Dobre Wariaty. Etapy 00, 01A, 01A.1 i 01B są zaakceptowane. Etap 01C dostarcza modułową stronę główną z 11 obszarami, stanami danych i odbiorem PS wyłącznie w demonstracji. Zachowuje layout 01B, galerię, dwie skórki, naturalny cykl Warszawy i otoczenie. Produkcyjne konta, punkty i mechaniki społecznościowe nie są wdrożone. Raport do ręcznej akceptacji: [ETAP_01C_REPORT](docs/ETAP_01C_REPORT.md).
 
 ## Wymagania
 
@@ -99,17 +99,17 @@ Jeśli brakuje bibliotek systemowych Chromium, administrator może jednorazowo w
 
 E2E samodzielnie uruchamia npm run dev; wcześniej zatrzymaj własny serwer. Konfiguracja nie używa istniejącego serwera, aby nie pomylić wersji aplikacji. Raport: playwright-report/index.html, ślady i zrzuty: test-results. Playwright nie jest uruchamiany przez check ze względu na wymagania przeglądarkowe. Testy D1/R2 potrzebują lokalnego workerd i możliwości utworzenia lokalnego serwera; nie wymagają internetu ani konta Cloudflare.
 
-## Portal etapu 01B
+## Portal po etapie 01C
 
-Domyślnie portal otwiera się jako gość. Podstrony publiczne są dostępne bez konta; osobiste pokazują zaproszenie. Logowanie i rejestracja są opisowymi szkieletami bez formularzy. Strona główna zawiera sześć kart do oceny układu, wyłącznie z danymi demo; docelowa strona jest przedmiotem 01C.
+Domyślnie portal otwiera się jako gość. Podstrony publiczne są dostępne bez konta; osobiste pokazują zaproszenie. Logowanie i rejestracja są opisowymi szkieletami bez formularzy. Strona główna zawiera 11 zatwierdzonych obszarów. Nagroda i seria tworzą wspólny moduł; na telefonie ranking znajduje się przed wyzwaniem TJM. Produkcyjny build pokazuje gościa i uczciwe stany pustych danych.
 
 Menu komputerowe ma szerokość 240/72 px i zapisuje wybór osobno jako `dw-sidebar-v1`. Przy 768–1099 px zwija się automatycznie, zachowując preferencję. Poniżej 768 px działają wysuwane menu oraz Start / Ranking / Targ / Profil / Więcej. Escape, przycisk zamknięcia i kliknięcie poza panelem zamykają nakładkę; nawigacja przenosi fokus do tytułu podstrony.
 
-W dev wejdź na adres z `?podglad=uzytkownik` lub użyj pola „Podgląd deweloperski — fikcyjne dane” w ustawieniach albo sekcji 12 galerii. Wariat01, 1 420 PS i 127 dni są statycznym przykładem. Podgląd trwa w pamięci podczas nawigacji; odświeżenie adresu bez tego parametru przywraca gościa. Nie powstają konta, tokeny ani operacje API. Produkcyjny build ignoruje ten parametr i nie pokazuje przełącznika. Saldo, seria, dzwonek i awatar otwierają demonstracyjne panele.
+W dev wejdź na adres z `?podglad=uzytkownik` lub użyj pola „Podgląd deweloperski — fikcyjne dane” w ustawieniach albo sekcji 12 galerii. Wariat01 zaczyna z 1 420 PS i 126 dniami serii. Jednorazowy odbiór +2 PS zmienia demonstrację na 1 422 PS i 127 dni we wszystkich powiązanych widokach. Podgląd trwa w pamięci podczas nawigacji; odświeżenie adresu bez tego parametru przywraca gościa. Nie powstają konta, tokeny ani operacje API. Produkcyjny build ignoruje parametry podglądu/scenariusza, nie pokazuje przełączników ani fikcyjnych danych społeczności. Saldo, seria, dzwonek i awatar otwierają demonstracyjne panele.
 
 Ustawienia zmieniają niezależnie skórkę i tryb motywu oraz pokazują rzeczywisty wariant dnia/nocy i godziny Warszawy. Nie wymagają konta. Mapa świata jest odłożona; przyszła alternatywa ma korzystać z tych samych tras i centralnego katalogu nawigacji.
 
-Pełna lista tras, decyzje i instrukcja odbioru: [raport 01B](docs/ETAP_01B_REPORT.md). Zrzuty portalu: `docs/assets/screenshots/etap-01b/`. Regresyjne zrzuty galerii trafiają do ignorowanego `test-results/stage-01a-regression`, zachowując historyczne materiały.
+Pełna lista tras, decyzje i instrukcja odbioru: [raport 01B](docs/ETAP_01B_REPORT.md). Zrzuty portalu: `docs/assets/screenshots/etap-01b/`. Regresyjne zrzuty galerii i layoutu trafiają do ignorowanych `test-results/stage-01a-regression` oraz `test-results/stage-01b-regression`, zachowując historyczne materiały.
 
 ## Galeria etapu 01A
 
@@ -119,7 +119,7 @@ Pierwsze jedenaście sekcji prezentuje komponenty, zatwierdzone logo i kapucynki
 
 Obliczenia SunCalc są lokalne — aplikacja nie pobiera geolokalizacji i nie łączy się z serwisem pogodowym. Ręczny motyw ma pierwszeństwo. Polskie godziny są niezależne od strefy urządzenia; dokładny opis i ograniczenia: [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md).
 
-37 oryginałów pozostaje bez zmian. Warianty WebP są dołączone do repozytorium i zwykłe `npm ci` nie wymaga ich ponownej generacji. Po zatwierdzonej zmianie grafik uruchom `npm run assets:optimize`, sprawdź [audyt](docs/ASSET_AUDIT.md) i wykonaj check. Szczegóły dodawania materiałów i skórek opisuje DESIGN_SYSTEM.
+Pierwotne 37 oryginałów pozostaje bez zmian; z dwoma krajobrazami 01C biblioteka liczy 39. Warianty WebP są dołączone do repozytorium i zwykłe `npm ci` nie wymaga ich ponownej generacji. Po zatwierdzonej zmianie grafik uruchom `npm run assets:optimize`, sprawdź [audyt](docs/ASSET_AUDIT.md) i wykonaj check. Szczegóły dodawania materiałów i skórek opisuje DESIGN_SYSTEM.
 
 Rozszerzone E2E obejmuje cztery kombinacje w szerokościach 320/390/768/1024/1440, dotyk, klawiaturę, kontrolowany zegar i strefy Los Angeles/Tokio. Zrzuty zaakceptowanego wyglądu są w `docs/assets/screenshots/etap-01a-1/`; testy galerii zapisują teraz osobne artefakty regresji. Dawne zrzuty w katalogu nadrzędnym pozostają zachowane. Raport techniczny i stan akceptacji: [ETAP_01A_1_REPORT](docs/ETAP_01A_1_REPORT.md).
 
@@ -150,3 +150,37 @@ Health informuje o dostępności API; nie jest kompletnym monitoringiem D1/R2. B
 Nie rozpoczynaj kolejnego etapu ani nie wykonuj commit, push lub wdrożenia bez wyraźnej zgody właściciela.
 
 Historyczny fundament: [raport etapu 00](docs/ETAP_00_REPORT.md). Historia systemu: [raport etapu 01A](docs/ETAP_01A_REPORT.md). Zaakceptowane dopracowanie: [raport 01A.1](docs/ETAP_01A_1_REPORT.md). Aktualny szkielet portalu: [raport 01B](docs/ETAP_01B_REPORT.md).
+
+## Sprawdzenie strony głównej 01C
+
+Przełączniki znajdują się w Ustawieniach lub sekcji 12 galerii: wybierz użytkownika, rozwiń „Scenariusze strony głównej”, wybierz stan i wróć na Start linkiem portalu. Przełączniki sekcji pozwalają niezależnie odtworzyć loading/error/empty/ready oraz warianty rankingu, wyzwania, pomagania i filmu. Retry odtwarza dane tylko danej sekcji. Reset scenariusza przywraca jego początek; zmiana skórki i nawigacja SPA zachowują odbiór.
+
+Bezpośrednie adresy demonstracji:
+
+```text
+/?podglad=uzytkownik
+/?podglad=uzytkownik&scenariusz=claimed
+/?podglad=uzytkownik&scenariusz=new
+/?podglad=uzytkownik&scenariusz=broken
+/?podglad=uzytkownik&scenariusz=protected
+/?podglad=uzytkownik&scenariusz=claim-error
+/?podglad=uzytkownik&scenariusz=reward-loading
+/?podglad=uzytkownik&scenariusz=empty
+/?podglad=uzytkownik&scenariusz=partial
+/?podglad=uzytkownik&scenariusz=section-error
+/?podglad=uzytkownik&scenariusz=section-loading
+/?podglad=uzytkownik&scenariusz=long
+```
+
+Błąd odbioru pojawia się po pierwszym kliknięciu w `claim-error`; drugie kliknięcie odzyskuje demonstrację bez podwójnego przyznania. Daty tygodnia i wydarzeń są stałymi przykładami z 7–13 grudnia 2026, niezależnymi od zegara solar. Warianty nie ustalają ekonomii ani zasad utrzymywania serii.
+
+Galeria ma sekcję 13 z dwoma nowymi krajobrazami gamingowymi. Biblioteka obejmuje 39 oryginałów i 112 wariantów WebP; stare pliki pozostają zachowane. Zrzuty pełnych stron, pierwszych ekranów i plansze: `docs/assets/screenshots/etap-01c/`.
+
+Test rzeczywistego buildu (wolny port 4173; bez wdrożenia):
+
+```bash
+npm run build
+node scripts/verify-portal-build.mjs
+```
+
+Jeżeli Chromium zainstalowano w niestandardowym katalogu, ustaw także `PLAYWRIGHT_BROWSERS_PATH`. Plansze po E2E: `node scripts/compose-home-screenshots.mjs`. Zależności i wersje narzędzi nie zmieniły się w 01C.

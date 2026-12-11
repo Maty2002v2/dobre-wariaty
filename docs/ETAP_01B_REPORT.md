@@ -6,7 +6,7 @@ Implementacja: 2026-12-09. Końcowa weryfikacja: 2026-12-10. Gałąź: `feature/
 
 Zaimplementowano wspólny szkielet portalu: layout, nawigację A2+A3/M3, routing, publiczny widok gościa, izolowany podgląd użytkownika, panele nagłówka i ustawienia wyglądu. Strona główna pozwala ocenić układ na przykładowych kartach. Nie jest finalną stroną etapu 01C.
 
-Etapy 00, 01A i 01A.1 są zaakceptowane i połączone przez właściciela, zgodnie ze zleceniem. Raporty historyczne pozostają niezmienione. Etap 01B jest zaimplementowany i przygotowany do ręcznej oceny, **nie jest zaakceptowany**. Końcowa kontrola zbiorcza jest odnotowana w tabeli poniżej.
+Etapy 00, 01A i 01A.1 są zaakceptowane i połączone przez właściciela, zgodnie ze zleceniem. Raporty historyczne pozostają niezmienione. Etap 01B jest zaimplementowany i przygotowany do ręcznej oceny, **nie jest zaakceptowany**. Wszystkie wymagane kontrole techniczne przeszły; zakres i ograniczenia są odnotowane poniżej.
 
 Nie wykonano commit, push, merge, rebase, reset, clean ani deploy. Nie rozpoczęto 01C/01E, nie zmieniono backendu, shared, bazy, bindingów i zależności. Nie tworzono zasobów Cloudflare.
 
@@ -142,7 +142,7 @@ Zachowano wszystkie **37 PNG i 106 WebP**, katalog, manifest, monetę CSS i popr
 | login         | Logowanie i rejestracja / LogIn |
 | palette       | Galeria / Palette               |
 
-Kontrolki techniczne menu, zamknięcia i zwijania używają Lucide Menu/MoreHorizontal/X/PanelLeftClose/PanelLeftOpen; nie potrzebują nowych ilustracji do działania. Awatar demo jest inicjałem W. Kompaktowe logo jest skalowanym zatwierdzonym logo, a nie nowym sygnetem; własny mały znak można ustalić osobno.
+Kontrolki techniczne menu, zamknięcia i zwijania używają Lucide Menu/Ellipsis/X/PanelLeftClose/PanelLeftOpen; nie potrzebują nowych ilustracji do działania. Awatar demo jest inicjałem W. Kompaktowe logo jest skalowanym zatwierdzonym logo, a nie nowym sygnetem; własny mały znak można ustalić osobno.
 
 ## 11. Mapa świata i decyzje techniczne
 
@@ -166,14 +166,14 @@ Samodzielne decyzje techniczne, w granicach zlecenia (DW-016/017):
 | Bazowy npm run check                                  | PASS    | 58/58                       | Przed zmianami, również lokalne D1/R2                                     |
 | npm run typecheck                                     | PASS    | —                           | Frontend, backend, shared, konfiguracja i testy                           |
 | npm run lint                                          | PASS    | —                           | Bez ostrzeżeń i wyłączania reguł                                          |
-| npm run format:check                                  | NOT RUN | —                           | Końcowy wynik zostanie uzupełniony po kontroli dokumentacji               |
+| npm run format:check                                  | PASS    | —                           | Wszystkie pliki zgodne z Prettier; ponowione po uzupełnieniu raportu      |
 | npm run test — frontend                               | PASS    | 72/72                       | 51 zachowanych i 21 nowych przypadków                                     |
 | npm run test — API                                    | PASS    | 5/5                         | Niezmienione testy backendu                                               |
 | npm run test — D1/R2                                  | PASS    | 2/2                         | Lokalne SELECT 1 oraz zapis/odczyt/usunięcie obiektu                      |
 | npm run test — łącznie                                | PASS    | 79/79                       | 7 plików testowych                                                        |
 | npm run test:e2e                                      | PASS    | 38/38                       | 28 wcześniejszych i 10 nowych; Chromium                                   |
 | npm run build                                         | PASS    | —                           | Frontend i lokalny bundle Workera; bez deploy                             |
-| npm run check — końcowy                               | NOT RUN | —                           | Oczekuje na końcową kontrolę dokumentacji                                 |
+| npm run check — końcowy                               | PASS    | 79/79                       | typecheck, lint, format:check, test i build; 2026-12-10                   |
 | npm audit --json --cache /tmp/dobre-wariaty-npm-cache | PASS    | 0 podatności                | Wszystkie poziomy, bez aktualizacji pakietów                              |
 | node scripts/verify-portal-build.mjs                  | PASS    | 1 scenariusz, 4 trasy       | Faktyczny build ignoruje podgląd demo; wygląd zachowany po reload         |
 | node scripts/compose-portal-screenshots.mjs           | PASS    | 4 plansze                   | Złożone wyłącznie z 27 rzeczywistych screenshotów                         |

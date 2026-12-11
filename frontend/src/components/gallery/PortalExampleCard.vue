@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import BaseCard from '../BaseCard.vue';
-import { demoActivity, demoUser } from '../../demo/fixtures';
+import { demoActivity } from '../../demo/fixtures';
 import ItemImage from '../portal/ItemImage.vue';
 withDefaults(defineProps<{ kind: 'challenge' | 'streak' | 'reward'; headingTag?: 'h2' | 'h3' }>(), {
   headingTag: 'h3',
@@ -36,7 +36,9 @@ withDefaults(defineProps<{ kind: 'challenge' | 'streak' | 'reward'; headingTag?:
       <component :is="headingTag" class="example-title">Aktywna seria</component>
       <div class="example-art example-art--flame"><ItemImage variant="flame" :size="128" /></div>
       <p class="streak-count">
-        <strong class="number-display">{{ demoUser.streakDays }}</strong><span>dni z rzędu</span>
+        <strong class="number-display">{{ demoActivity.streakDays }}</strong><span
+          >dni z rzędu</span
+        >
       </p>
       <p class="example-note">Przykład wyglądu aktywnej serii. Bez naliczania dni.</p>
     </template>
