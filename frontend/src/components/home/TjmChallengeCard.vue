@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { dateLabel } from '../../community/calendar';
 import HomeSection from './HomeSection.vue';
 import AssetImage from '../portal/AssetImage.vue';
 import { formatNumber } from '../../home/presentation';
@@ -10,6 +11,8 @@ const labels = {
   before: 'Przed dzisiejszym treningiem',
   partial: 'Trening częściowo wykonany',
   complete: 'Dzisiejszy trening wykonany',
+  pending: 'Oczekuje na potwierdzenie wyników',
+  ended: 'Wyzwanie zakończone',
 };
 </script>
 <template>
@@ -32,7 +35,8 @@ const labels = {
       <p class="challenge-status">{{ labels[section.data.status] }}</p>
       <template v-if="section.data.status !== 'not-started'">
         <p v-if="section.data.day !== undefined" class="challenge-day">
-          Dzień <strong>{{ formatNumber(section.data.day) }}</strong>
+          {{ section.data.status === 'ended' ? 'Zakończone w dniu' : 'Dzień' }}
+          <strong>{{ formatNumber(section.data.day) }}</strong>
         </p>
         <dl class="challenge-numbers">
           <div>
@@ -58,7 +62,16 @@ const labels = {
             </dd>
           </div>
         </dl>
-        <p class="challenge-caption">Wykonano / cel dzisiejszego treningu twórcy</p>
+        <p class="challenge-caption">
+          {{
+            section.data.status === 'ended'
+              ? 'Wykonano / ostatni obowiązujący cel'
+              : 'Wykonano / cel dzisiejszego treningu twórcy'
+          }}<span v-if="section.data.endDate"> · {{ dateLabel(section.data.endDate) }}</span>
+        </p>
+        <p v-if="section.data.incomplete" class="challenge-caption">
+          Historia wymaga potwierdzenia. Sumy obejmują tylko znane wyniki.
+        </p>
         <p class="challenge-totals">
           Łącznie wykonano:
           <strong>{{

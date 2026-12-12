@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PrivacySettings from '../components/community/PrivacySettings.vue';
 import BaseCard from '../components/BaseCard.vue';
 import ThemeSwitcher from '../components/ThemeSwitcher.vue';
 import DemoPreviewControls from '../components/layout/DemoPreviewControls.vue';
@@ -48,6 +49,7 @@ const development = import.meta.env.DEV;
         lokalizacji.
       </p></BaseCard
     >
+    <PrivacySettings />
     <DemoPreviewControls v-if="development" />
   </div>
 </template>

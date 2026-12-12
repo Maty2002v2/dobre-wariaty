@@ -1,5 +1,22 @@
 # Historia zmian
 
+## 2026-12-12 — etap 01D.1.2
+
+- Cztery oznaczenia kalendarza, kompaktowa legenda i powód zakończenia w szczegółach.
+- Centralny katalog 28 progów, niezależne obliczenia ćwiczeń i ciągłości, jawna niepewność historyczna.
+- Trzy sekcje postępu i zwinięta pełna ścieżka, daty przeliczane po korektach, brak limitu wyników po końcu katalogu.
+- Odizolowane scenariusze wysokich progów, testy granic/matematyki/korekt oraz E2E czterech wyglądów i dziewięciu szerokości.
+- Zachowane wcześniejsze pliki, screenshoty i reguły 01D.1.1; nowe materiały oraz raport ETAP_01D1_2_REPORT.md. Bez commit/push/merge/deploy.
+
+## 2026-12-12 — 01D.1.1, do ręcznej akceptacji
+
+- Adventure dark „Górska noc” przez tokeny; pozostałe palety i wszystkie ilustracje zachowane.
+- Trzy kompaktowe puchary z grupowaniem remisów, oknem pełnej listy i pustymi miejscami; przewijana tabela/sticky header, paginacja 25 i wewnętrzne „Znajdź mnie”.
+- Kompaktowy widok TJM: dwa ćwiczenia, trzy sumy, kalendarz/ścieżka, zwinięty symulator i zasady; usunięcie osobnej historii i czterech wykresów publicznych.
+- Nowe zatwierdzone zakończenie na najwcześniejszym potwierdzonym niepełnym dniu; braki wymagają potwierdzenia. Wyłączenie późniejszych wyników bez kasowania źródeł, spójność home, audytowane korekty z osobnym potwierdzeniem.
+- Naprawiony status przyjęcia konfliktu; izolowane regresje sumowania i importów. Testy, pomiary przed/po i screenshoty w odrębnym katalogu. Szczegóły: ETAP_01D1_1_REPORT.md.
+- Bez zmian backendu, zależności, migracji, commit/push/merge/deploy i kolejnych etapów.
+
 ## 2026-12-10 — Etap 01C
 
 Zastąpiono demonstracyjną stronę główną układem 11 obszarów, wspólnym modułem nagrody/serii i komponentami publicznych sekcji. Dodano deterministyczne stany danych, jednokrotny odbiór demonstracyjny 1420/126 → 1422/127 oraz synchronizację nagłówka, paneli, profilu i własnego rankingu. Retry jest lokalne i niezależne; build produkcyjny ignoruje demo, pokazując gościa i puste dane. Nie powstały operacje biznesowe ani nowe API.
@@ -47,3 +64,13 @@ Backend Hono udostępnia GET /api/v1/health, centralne bezpieczne błędy i logi
 Weryfikacja: npm ci PASS; npm run check PASS (18 testów: 11 frontend, 5 API, 2 bindingi); npm run test:e2e PASS (14 testów: 7 desktop + 7 mobile 390 px); npm audit PASS (0 podatności). Sprawdzono rzeczywisty npm run dev, health bezpośrednio i przez proxy, zatrzymanie obu procesów, brak poziomego przewijania i zrzuty obu motywów. Kontrast podstawowych par tekst/tło przekracza 4,5:1. Raport: ETAP_00_REPORT.md.
 
 Instalacja i lokalny nasłuch wymagały zgód sandboxa. Nie zmieniono globalnych narzędzi, nie zainstalowano pakietów systemowych i nie utworzono chmury. Nie wykonano deploy, commit ani push. Funkcje etapów 01–11 nie są wdrożone.
+
+## 2026-12-11 — etap 01D.1
+
+- Rozwinięto ranking ogólny/miesięczny: competition ranking, wszystkie remisy, wyszukiwanie, strony po 25, własna pozycja, archiwum i trofea zamkniętych miesięcy.
+- Dodano publiczne profile i pięć niezależnych ustawień prywatności DEV z allowlistą projekcji.
+- Dodano kalendarzowe obliczenia TJM, statystyki rzeczywistych zapisów, statusy, pokrycie danych, serie, SVG/tabele, kalendarz, paginowaną historię, kamienie i symulator.
+- Dodano warsztat DEV, ręczne korekty, parser znaczników, lokalną synchronizację, idempotencję, konflikty i audyt. Bez API platform i produkcyjnego administratora.
+- Połączono wyniki rankingowe i treningowe z home. Saldo 1420→1422, suma zdobytych 1650→1652, miesiąc 20→22; kwoty i seria 01C zachowane. Cel dnia 127 to 10/10.
+- Rozszerzono testy, weryfikację rzeczywistego buildu i dokumentację integracyjną. Nowe zrzuty/raport w osobnym katalogu. Zachowano historię, grafiki, motywy, backend, zależności i lockfile.
+- Szczegółowe faktyczne wyniki: ETAP_01D1_REPORT.md. Bez commit/push/merge/deploy i bez rozpoczęcia następnego etapu.

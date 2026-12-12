@@ -25,7 +25,9 @@ export interface RankingData {
 }
 export interface ChallengeData {
   id: string;
-  status: 'not-started' | 'before' | 'partial' | 'complete';
+  status: 'not-started' | 'before' | 'partial' | 'complete' | 'pending' | 'ended';
+  endDate?: string;
+  incomplete?: boolean;
   day?: number;
   pushupGoal?: number;
   pullupGoal?: number;

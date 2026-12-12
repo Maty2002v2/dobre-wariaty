@@ -1,6 +1,6 @@
 # Wymagania i ich status
 
-Aktualizacja: 2026-12-10. Statusy opisują osobno zatwierdzenie i wykonanie.
+Aktualizacja: 2026-12-12. Statusy opisują osobno zatwierdzenie i wykonanie.
 
 ## ZATWIERDZONE
 
@@ -34,7 +34,7 @@ Dokumentacja i zasady agentów, Git bez commit/push, jeden lockfile, aplikacja d
 
 ## DO USTALENIA
 
-Ręczna akceptacja strony głównej 01C, zakres podstron 01D, animacje 01E, harmonogram wyzwania, punktacja, reset i odnowienie serii, strefa czasowa dni aktywności, limity, rankingi, ceny i zasady nagród, model antynadużyciowy, metoda kont/autoryzacji, dostępność i uprawnienia oficjalnych API, hosting frontendu oraz konfiguracja produkcyjna. Nie zakładamy dostępności API platform charytatywnych.
+Ręczna akceptacja dopracowania 01D.1.1, zakres kolejnych podstron 01D.2–01D.4, animacje 01E, rzeczywista data startu TJM, punktacja, reset i odnowienie serii odbioru PS, strefa czasowa dni odbioru PS, limity, korekty zamkniętych rankingów, ceny i zasady nagród, model antynadużyciowy, metoda kont/autoryzacji, dostępność i uprawnienia oficjalnych API, hosting frontendu oraz konfiguracja produkcyjna. Nie zakładamy dostępności API platform charytatywnych.
 
 Propozycje PS: 1–99 dni → 1 PS/dzień; 100–999 → 2; od 1000 → 3. Nie zatwierdzono zasad granicznych ani algorytmu; patrz POINTS_ECONOMY.md.
 
@@ -70,7 +70,7 @@ Wspólny layout, menu A2+A3 240/72 px, mobilne M3, centralny katalog tras/ikon, 
 
 Mapa świata jest odłożona jako potencjalne rozszerzenie z tymi samymi trasami. Nie dodano mapy, jej przełącznika, kompasu nawigacyjnego ani analityki. Wszystkie dane użytkownika i aktywności są fikcyjne, bez ekonomii, kont i operacji biznesowych. Etap 01B zaakceptowano przed zleceniem 01C. Animacje 01E pozostają odłożone. Szczegóły i rzeczywiste wyniki: [raport 01B](ETAP_01B_REPORT.md).
 
-## ZATWIERDZONE i WDROŻONE — 01C, do ręcznej akceptacji
+## WDROŻONE i ZAAKCEPTOWANE — 01C
 
 Dokładnie 11 obszarów: hero, odbiór PS, seria, wyzwanie TJM, ranking, pomaganie, film, aktywności, aktualności, targowisko i pomysły. Oddzielne komponenty nagrody/serii tworzą jeden moduł wizualny. Desktop: 2/3 moduł + 1/3 wyzwanie, pary ranking/pomaganie i film/aktywności, trójka aktualności/targ/pomysły. Mobile: hero → PS → seria → ranking → wyzwanie → pomaganie → film → aktywności → aktualności → targ → pomysły.
 
@@ -81,3 +81,31 @@ Dwa nowe zatwierdzone krajobrazy gamingowe, zachowane wcześniejsze 37 oryginał
 ## ODŁOŻONE — uzgodnienia przyszłych etapów
 
 01D: właściwe podstrony, bez rozpoczęcia w 01C. 01E: animacje kapucynki, kompasu/latarenki i odbioru PS. 01F lub rozwój po premierze: własne ikony, estetyka menu, graficzne awatary, pełnoekranowy krajobraz, przezroczysty sidebar/nagłówek, indywidualne ilustracje kart, twórca na drążku, podium rankingu, dłonie z sercem, dopracowanie narożników i roślinności. Mapa świata nadal odłożona. To kandydaci do osobnego zatwierdzenia, nie zobowiązanie do automatycznego wdrożenia.
+
+## ZATWIERDZONE i WDROŻONE — 01D.1, do ręcznej akceptacji
+
+Ranking ogólny/miesięczny według zdobytych PS, competition ranking, brak klasyfikacji zera, wszystkie remisy na podium, wyszukiwanie bez przeliczania miejsc, 25 wpisów/stronę, własna pozycja i „Znajdź mnie”. Archiwum zamkniętych miesięcy i spójne trwałe trofea bez dodatkowych PS.
+
+Publiczne profile po ID, bez danych prywatnych; pięć niezależnych preferencji domyślnie ukrytych. Warsztat prywatności wyłącznie w DEV, z publiczną projekcją zamiast całego konta.
+
+Wyzwanie TJM: +1 co 14 dni kalendarzowych Warszawy, od 1/1, bez oficjalnych przerw, zamrożeń i nadrabiania. Statystyki rzeczywistych zapisów, siedem statusów, pokrycie danych i definicja skuteczności, niezależna seria treningowa, wykresy SVG i tabele, kalendarz, paginowana historia, kamienie milowe i symulator O(1). Znaczniki publikacji, zaufane ID kanałów, idempotencja, konflikty i ochrona korekt ręcznych. Oddzielny warsztat administratora DEV i audyt pamięciowy. Wspólne wyniki z home, trzy miary PS, niezmienność archiwum.
+
+Pełne zatwierdzone reguły i techniczne definicje: [COMMUNITY_CHALLENGE](COMMUNITY_CHALLENGE.md). Zastępują wcześniejszy brak ustaleń o harmonogramie/rankingu; ewentualne wcześniejsze koncepcje przerw, zamrażania progresji i nadrabiania TJM są nieaktualne. Nie dotyczą zasad ochrony serii PS. Rzeczywista data startu pozostaje niezatwierdzona.
+
+Produkcja uczciwie pokazuje brak danych. Nie istnieje produkcyjna administracja, przyznawanie PS/trofeów, API platform, migracje ani nowe endpointy. Pozostałe etapy nie są rozpoczęte. Szczegóły dalszej pracy: [BACKEND_INTEGRATION_01D1](BACKEND_INTEGRATION_01D1.md).
+
+## ZATWIERDZONE i WDROŻONE — 01D.1.1, do ręcznej akceptacji
+
+Nadrzędna zmiana właściciela: jedno Wyzwanie TJM kończy się w najwcześniejszym zakończonym dniu z potwierdzonym niepełnym celem dowolnego ćwiczenia. Bieżący dzień pozostaje w trakcie, niewystarczające dane wymagają potwierdzenia. Po końcu cel/czas/sumy nie rosną; historia i źródła zostają. Świadoma audytowana korekta pomyłki pozwala ponownie obliczyć tę samą historię. Bez przerw, restartu, wznowienia i kolejnych edycji. Szczegóły zastępujące 01D.1: COMMUNITY_CHALLENGE, DW-026/027.
+
+Paleta C „Górska noc” wyłącznie dla adventure dark. Ranking ma trzy stałe puchary 2/1/3 z remisami i pustymi miejscami oraz przewijaną tabelę z nagłówkiem i zachowaną paginacją 25. Zasady rankingów/profili/PS pozostają.
+
+Kompaktowe TJM: hero, dwa ćwiczenia, trzy sumy, kalendarz i ścieżka, zwinięty symulator i zasady. Publiczne cztery wykresy, 25-wierszowa historia i nadmiar kafelków z 01D.1 zostały świadomie usunięte; dane i odczyt przez kalendarz zachowane. Home/warsztat/synchronizacja używają tego samego cyklu życia. Koniec i korekty dotyczą wyłącznie demonstracji, bez backendu lub produkcyjnego zamykania dni.
+
+DO USTALENIA: akceptacja widoków, rzeczywisty start, produkcyjny proces korekt/dowodów/retencji/konkurencji zapisów. Brak zmian w trzech pozostałych paletach, ilustracjach, solar, ekonomii PS i następnych etapach.
+
+## ZATWIERDZONE i WDROŻONE — 01D.1.2, do ręcznej akceptacji
+
+Publiczny kalendarz ma cztery oznaczenia bez usuwania stanów domeny i szczegółów. Centralny katalog 28 progów (10 czasu, po 9 ćwiczeń), trzy paski potwierdzonego/znanego postępu, zwinięta pełna ścieżka, stany niepewności, niezależne daty osiągnięcia i aktualizacja po audytowanych korektach. Ostatni próg nie ogranicza rzeczywistych wyników.
+
+Reguły końca, granica Warszawy, synchronizacja/idempotencja, ranking, PS, publiczne profile i backend nie zmieniają się. Wysokie wartości należą wyłącznie do odizolowanych fixture DEV. Cztery palety i solar pozostają. Wyniki, materiały i ograniczenia: [ETAP_01D1_2_REPORT](ETAP_01D1_2_REPORT.md).

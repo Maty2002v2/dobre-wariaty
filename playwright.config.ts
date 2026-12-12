@@ -16,7 +16,14 @@ export default defineConfig({
     { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
     {
       name: 'mobile-chromium',
-      testIgnore: ['**/design-system.spec.ts', '**/portal.spec.ts', '**/home.spec.ts'],
+      testIgnore: [
+        '**/design-system.spec.ts',
+        '**/portal.spec.ts',
+        '**/home.spec.ts',
+        '**/community.spec.ts',
+        '**/community-refinement.spec.ts',
+        '**/challenge-path.spec.ts',
+      ],
       use: { ...devices['Pixel 5'], viewport: { width: 390, height: 844 } },
     },
   ],

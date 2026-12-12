@@ -63,7 +63,9 @@ test('all planned routes support direct entry and reload without runtime or asse
         ? 'Każdego dnia o krok dalej'
         : route.id === 'design-system'
           ? 'Galeria systemu wizualnego'
-          : route.label,
+          : route.id === 'ranking'
+            ? 'Ranking społeczności'
+            : route.label,
     );
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

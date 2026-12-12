@@ -1,0 +1,50 @@
+[
+  {
+    "phase": "before",
+    "route": "ranking",
+    "width": 390,
+    "height": 4591,
+    "main": 4135.296875,
+    "overflow": 0
+  },
+  {
+    "phase": "before",
+    "route": "wyzwanie",
+    "width": 390,
+    "height": 13502,
+    "main": 13046.484375,
+    "overflow": 0
+  },
+  {
+    "phase": "before",
+    "route": "home",
+    "width": 390,
+    "height": 3748,
+    "main": 3292.140625,
+    "overflow": 0
+  },
+  {
+    "phase": "before",
+    "route": "ranking",
+    "width": 1440,
+    "height": 3563,
+    "main": 3082.890625,
+    "overflow": 0
+  },
+  {
+    "phase": "before",
+    "route": "wyzwanie",
+    "width": 1440,
+    "height": 10488,
+    "main": 10008,
+    "overflow": 0
+  },
+  {
+    "phase": "before",
+    "route": "home",
+    "width": 1440,
+    "height": 2082,
+    "main": 1602.46875,
+    "overflow": 0
+  }
+]

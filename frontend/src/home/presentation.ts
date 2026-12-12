@@ -1,16 +1,16 @@
-import type { CharityData, PreviewUser, RankingData, RankingEntry, VideoData } from './types';
+import type { CharityData, PreviewUser, RankingData, VideoData } from './types';
 export function rankingPreview(data: RankingData, user?: PreviewUser) {
-  const top = data.entries
-    .slice(0, 3)
-    .map((entry) =>
-      entry.id === user?.id ? { ...entry, name: user.name, points: user.points } : entry,
-    );
-  const own: RankingEntry | undefined =
-    user && !top.some((entry) => entry.id === user.id) && data.personalPosition !== undefined
-      ? { id: user.id, name: user.name, position: data.personalPosition, points: user.points }
-      : undefined;
-  return { top, own, unranked: !!user && !own && !top.some((entry) => entry.id === user.id) };
+  const top = data.entries.slice(0, 3);
+  const found = user ? data.entries.find((row) => row.id === user.id) : undefined;
+  const own = found && !top.some((entry) => entry.id === found.id) ? found : undefined;
+  return {
+    top,
+    own,
+    remaining: data.entries.filter((row) => row.position <= 3).length - top.length,
+    unranked: !!user && !found,
+  };
 }
+
 export function charityProgress(data: Pick<CharityData, 'collected' | 'goal'>) {
   if (
     data.goal === undefined ||
@@ -62,7 +62,7 @@ export function displayDate(value: string) {
         timeZone: 'Europe/Warsaw',
       }).format(date);
 }
-export const formatNumber = (value: number) => value.toLocaleString('pl-PL');
+export const formatNumber = (value: number) => value.toLocaleString('pl-PL', { useGrouping: true });
 export const formatMoney = (value: number) =>
   new Intl.NumberFormat('pl-PL', {
     style: 'currency',

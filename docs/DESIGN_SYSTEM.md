@@ -1,13 +1,13 @@
 # System wizualny — etap 01A po dopracowaniu 01A.1
 
-Status: system 01A/01A.1 i layout 01B są zaakceptowane. Strona główna 01C czeka na ręczną akceptację. Galeria: `/design-system`; poniżej opisano również historyczne etapy. Palety, materiały i dekoracje pozostają zachowane.
+Status: system 01A/01A.1 i layout 01B są zaakceptowane. Strona główna 01C jest zaakceptowana. Dopracowanie 01D.1.1 czeka na ręczną akceptację. Galeria: `/design-system`; poniżej opisano również historyczne etapy. Trzy palety i wszystkie grafiki pozostają zachowane; adventure dark otrzymuje zatwierdzoną paletę C.
 
 ## Skórka i motyw
 
 | Skórka / wynikowy motyw | Charakter                                                                                                         |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | adventure / light       | Kremowe i piaskowe powierzchnie, brązowy tekst, oliwka, miękkie narożniki, dzienny krajobraz                      |
-| adventure / dark        | Głęboka zieleń, kremowy tekst, jaśniejsza oliwka, ciepłe złoto, nocny krajobraz                                   |
+| adventure / dark        | Górska noc: chłodny grafit, stalowy błękit, jasny tekst, stonowane złoto, zachowany nocny krajobraz               |
 | gaming / light          | Jasne lawendowe powierzchnie, fioletowe gradienty, turkusowy akcent, mniejsze promienie, wyraźniejsze obramowania |
 | gaming / dark           | Granatowo-fioletowe powierzchnie, biel, neonowy turkus i fiolet, poświaty oraz pasy wyróżnionych kart             |
 
@@ -122,7 +122,7 @@ Zatwierdzony cel: obie skórki mają różnić się również materiałem, kszta
 | Primary      | Zielony gradient, krawędź i podstawa 4 px, górny refleks | Mocniejszy fioletowy gradient, podstawa 5 px, szybsza reakcja |
 | Statystyki   | Miękkie zagłębione pola                                  | Wyraźne bloki z cyjanowym paskiem i mniejszym promieniem      |
 | Reward       | Złota podwójna ramka, narożniki i ciepłe oświetlenie     | Złota ramka, fioletowa poświata i chłodny refleks             |
-| Ciemny motyw | Zieleń lasu i ciepły blask latarni                       | Głęboki granat/fiolet i kontrast neonowych akcentów           |
+| Ciemny motyw | Górska noc (od 01D.1.1), złote akcenty                   | Głęboki granat/fiolet i kontrast neonowych akcentów           |
 
 Hierarchia: default ma delikatną fakturę i niewielki cień; elevated mocniejszy cień; highlighted akcent skórki; reward złote obramowanie, lokalne światło i ramkę wewnętrzną. Zwykłe karty nie podnoszą się na hover i nie udają przycisków. Grafiki mają niewielkie, statyczne cienie/poświaty tylko w kontekście prezentacyjnym; oryginalne pliki i wrappery katalogu pozostają niezmienione.
 
@@ -175,3 +175,29 @@ Gamingowy hero korzysta z dwóch nowych krajobrazów, ale nadal nie otrzymuje le
 Kierunek przyszły zaakceptowano jako inspirację, nie zmianę 01C: krajobraz całej strony, półprzezroczyste menu i nagłówek, własne ikony/awatary, ilustracja twórcy na drążku, podium i dłonie z sercem, dalsza roślinność. Wszystkie pozostają na 01F lub później. Opcjonalny plik `future-visual-direction.webp` nie został dostarczony; nie dodano zastępczej grafiki. Animacje kapucynki/kompasu/PS: 01E. Mapa i produkcyjne mechaniki wymagają osobnych uzgodnień.
 
 Aktualne pełne zrzuty i plansze: [raport 01C](ETAP_01C_REPORT.md).
+
+## Podstrony 01D.1
+
+Zachowano wszystkie tokeny, ilustracje, cztery warianty i otoczenie. Nowy `styles/community.scss` składa istniejące BaseCard, BaseButton, AssetImage i BaseProgressBar w podium, listę wyników, statystyki, publiczny profil, kalendarz i warsztat. Nie wprowadzono nowych awatarów ani ilustracji; inicjały są fallbackiem, trofea pochodzą z zatwierdzonego katalogu.
+
+Podium grupuje remisujących według miejsca i nie ukrywa dodatkowych zwycięzców. Lista mobilna przenosi wynik pod nazwę w tym samym wierszu DOM. Długie nazwy/liczby zawijają się. Spokojne sekcje mają standardowe powierzchnie; podium i istotne cele używają obecnych akcentów. SVG korzysta z primary/text/border, bez zewnętrznej biblioteki i ciągłych animacji; dane są dostępne także tabelarycznie.
+
+Status kalendarza ma tekst w nazwie dostępnej i symbol na przycisku, nie tylko kolor. Strzałki/Home/End są uzupełnieniem natywnego Tab/Enter; legenda opisuje znaczenia. Wybrany i bieżący dzień mają oddzielne obramowania. „Znajdź mnie” przewija i ustawia fokus wiersza. Formularze mają etykiety, natywne kontrolki i dotychczasowe widoczne fokusy. Unknown nie jest formatowany jako zero; pasek powyżej celu jest ograniczony tylko wizualnie. Skuteczność zawsze towarzyszy pokryciu danych. Reduced motion zachowuje istniejące globalne reguły.
+
+Screenshoty tego etapu trafiają do `assets/screenshots/etap-01d1`, bez nadpisywania zaakceptowanych etapów. Dalsza przebudowa wizualna 01F jest poza zakresem.
+
+## Dopracowanie 01D.1.1
+
+Adventure dark: `background #12161C`, `surface #20262F`, `surface-elevated #343E4B`, `accent/gold #CFAB65`, `text-primary #E8EBEF`. Tekst pomocniczy #C4CBD5/#B4BECB, primary #AAC4DD (ciemny tekst na jasnym przycisku), hover #C5D8E9, aktywny #98B3CF, border #63748A/#94A6BB, focus #E4BF79. Gradienty przycisków, relief, światło materiału/nagród i akcenty są stalowo-złote. Zielony success pozostaje semantyczny. Zmiany tylko w dwóch istniejących blokach adventure dark; aliasy zasilają sidebar, header, mobilne menu, formularze, listy, dialogi i kontrolki. Bez lokalnych palet w komponentach i bez zmiany ilustracji/solar/preferencji.
+
+Podium: trzy kolumny 2/1/3 również na telefonie, puchary 40–72 px, dwie nazwy maksymalnie, pełny tytuł/link oraz dostępny dialog remisów. Puste miejsce ma przygaszony puchar i tekst. Tabela: kompaktowe natywne wiersze z awatarem-inicjałami, sticky nagłówki, własne przewijanie (desktop 20–36 rem według wysokości, mobile 25 rem), scrollbar-gutter. Brak overscroll containment: można przejść gestem na przewijanie strony. Paginacja po 25 pozostaje poza tabelą. Wiersz własny otrzymuje fokus bez zmiany scrolla dokumentu.
+
+Wyzwanie ma duży numer dnia, subtelne linie szlaku CSS, dwa symbole ćwiczeń SVG inline, trzy większe sumy i ścieżkę kamieni z istniejącym trofeum. Desktop od 1100 px: kalendarz i kamienie obok siebie. Szczegóły są pod miesiącem. Symulator i zasady domyślnie zwinięte. Stan zakończenia używa istniejącego złotego pucharu i pamiątkowego podsumowania; nie pokazuje aktywnego treningu. Brak nowych bitmap, fontów i bibliotek.
+
+Historyczne opisy rozbudowanych statystyk, listy treningów oraz zielonego adventure dark powyżej odnoszą się do wcześniejszych etapów i są zastąpione tym uzupełnieniem. Zrzuty/porównania: `assets/screenshots/etap-01d1-1`. Raport: [ETAP_01D1_1_REPORT](ETAP_01D1_1_REPORT.md).
+
+## Kalendarz i ścieżka TJM — 01D.1.2
+
+Cztery oznaczenia: ✓ sukces, ? oczekiwanie, × zakończenie, neutralne pole bez statusu. Status nie zastępuje cyfry dnia, zaznaczenia ani niezależnego obramowania dzisiaj. Legenda w dwóch kolumnach jest krótsza na telefonie. Dzień końca używa semantycznego error, ukończone dni success; symbole i etykiety są dostępne bez rozróżniania barw.
+
+Trzy kompaktowe sekcje mają ostatni etap, następny próg, liczby i BaseProgressBar. Pełna ścieżka w natywnym details jest domyślnie zwinięta i używa małej responsywnej siatki. Zdobyte kamienie mają złotą krawędź/znak ✓, najbliższy próg obrys primary, oczekujące ?. Daty i nazwy łamią się w komórce. Brak nowych animacji/bitmap, bez zmian tokenów, Górskiej nocy, pozostałych palet, solar i ilustracji.

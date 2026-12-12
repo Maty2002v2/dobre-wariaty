@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CommunityPreviewControls from '../community/CommunityPreviewControls.vue';
 import HomePreviewControls from './HomePreviewControls.vue';
 import { useDemoPreviewStore } from '../../stores/demo-preview';
 const preview = useDemoPreviewStore();
@@ -23,6 +24,7 @@ const preview = useDemoPreviewStore();
       gościa.
     </p>
     <HomePreviewControls />
+    <CommunityPreviewControls />
   </div>
 </template>
 <style scoped>

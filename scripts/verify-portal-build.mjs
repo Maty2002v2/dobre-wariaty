@@ -26,7 +26,16 @@ try {
     if (request.method() !== 'GET' || request.headers()['authorization'])
       mutations.push(request.url());
   });
-  for (const path of ['/', '/ustawienia', '/profil', '/design-system']) {
+  for (const path of [
+    '/',
+    '/ustawienia',
+    '/profil',
+    '/design-system',
+    '/ranking',
+    '/wyzwanie',
+    '/spolecznosc/demo-user',
+    '/dev/wyzwanie',
+  ]) {
     await page.goto(`http://127.0.0.1:4173${path}?podglad=uzytkownik&scenariusz=claimed`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(
@@ -51,6 +60,25 @@ try {
       await expect(page.getByRole('dialog')).toContainText('Konta nie są jeszcze dostępne');
       await page.keyboard.press('Escape');
     }
+    await expect(page.getByTestId('challenge-admin')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Symuluj synchronizację' })).toHaveCount(0);
+    await expect(
+      page.locator('.community-preview, #prywatnosc, .trophy-grid li, .ranking-list li'),
+    ).toHaveCount(0);
+    if (['/ranking', '/wyzwanie', '/spolecznosc/demo-user'].includes(path)) {
+      await expect(page.locator('main')).toContainText('Brak danych');
+      await expect(page.locator('main')).not.toContainText('Wariat01');
+      await expect(page.locator('main')).not.toContainText('AniaNaSzlaku');
+    }
+    if (path === '/wyzwanie') {
+      await expect(page.getByTestId('today-training')).toHaveCount(0);
+      await expect(page.getByTestId('simulator-disclosure')).not.toHaveAttribute('open');
+      await page.getByTestId('simulator-disclosure').locator('summary').first().click();
+      await expect(page.locator('#symulator')).toContainText('4 941');
+      await page.getByRole('button', { name: '2 lata', exact: true }).click();
+      await expect(page.locator('#symulator')).toContainText('53 + 53');
+    }
+    if (path === '/dev/wyzwanie') await expect(page.locator('main')).toContainText('404');
     if (path === '/profil')
       await expect(
         page.getByRole('heading', { name: 'Twoje miejsce w społeczności' }),
@@ -91,7 +119,7 @@ try {
   expect(errors).toEqual([]);
   expect(mutations).toEqual([]);
   log(
-    'PASS: production preview stays guest on four routes; no demo controls, credentials or mutations; appearance survives reload; 11 home areas, 8 honest public empty sections and decoded landscapes in all four appearances; no demo claim even with URL parameters.',
+    'PASS: production preview stays guest on eight routes, excludes admin route/mutations and fake rankings/profiles, retains the mathematical simulator; no demo controls, credentials or mutations; appearance survives reload; 11 home areas, 8 honest public empty sections and decoded landscapes in all four appearances; no demo claim even with URL parameters.',
   );
 } finally {
   await browser?.close();
