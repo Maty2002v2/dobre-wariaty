@@ -37,7 +37,7 @@ const route = useRoute();
       /></RouterLink>
       <div class="desktop-page-label">
         <p class="eyebrow-label">{{ brand.name }}</p>
-        <p>{{ getPage(route.name)?.label ?? 'Nieznana ścieżka' }}</p>
+        <p>{{ getPage(route.name)?.label ?? route.meta.title ?? 'Nieznana ścieżka' }}</p>
       </div>
     </div>
     <div v-if="preview.member" class="header-stats">

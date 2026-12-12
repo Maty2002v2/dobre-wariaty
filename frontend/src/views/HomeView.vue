@@ -48,13 +48,13 @@ const sections = computed(() => [
       <DailyActivityModule v-else-if="section === 'daily'" />
       <CommunityRankingCard
         v-else-if="section === 'ranking'"
-        :section="preview.home.ranking"
+        :section="preview.publicHome.ranking"
         :user="preview.member ? preview.user : undefined"
         @retry="preview.retrySection('ranking')"
       />
       <TjmChallengeCard
         v-else-if="section === 'challenge'"
-        :section="preview.home.challenge"
+        :section="preview.publicHome.challenge"
         @retry="preview.retrySection('challenge')"
       />
       <CharityCard

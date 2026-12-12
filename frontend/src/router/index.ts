@@ -14,9 +14,13 @@ export const portalRoutes: RouteRecordRaw[] = navigation
     component:
       page.id === 'home'
         ? HomeView
-        : page.id === 'settings'
-          ? () => import('../views/SettingsView.vue')
-          : () => import('../views/PortalPageView.vue'),
+        : page.id === 'ranking'
+          ? () => import('../views/RankingView.vue')
+          : page.id === 'challenge'
+            ? () => import('../views/ChallengeView.vue')
+            : page.id === 'settings'
+              ? () => import('../views/SettingsView.vue')
+              : () => import('../views/PortalPageView.vue'),
     meta: { title: page.label },
   }));
 export const router = createRouter({
@@ -27,6 +31,22 @@ export const router = createRouter({
       component: PortalLayout,
       children: [
         ...portalRoutes,
+        {
+          path: '/spolecznosc/:id',
+          name: 'public-profile',
+          component: () => import('../views/PublicProfileView.vue'),
+          meta: { title: 'Profil publiczny' },
+        },
+        ...(import.meta.env.DEV
+          ? [
+              {
+                path: '/dev/wyzwanie',
+                name: 'challenge-admin',
+                component: () => import('../views/ChallengeAdminView.vue'),
+                meta: { title: 'Warsztat Wyzwania TJM' },
+              },
+            ]
+          : []),
         {
           path: '/:pathMatch(.*)*',
           name: 'not-found',
@@ -54,7 +74,10 @@ export const router = createRouter({
       ],
     },
   ],
-  scrollBehavior: (to, _from, saved) => saved ?? (to.hash ? { el: to.hash, top: 24 } : { top: 0 }),
+  scrollBehavior: (to, from, saved) =>
+    to.name === 'ranking' && from.name === 'ranking'
+      ? false
+      : (saved ?? (to.hash ? { el: to.hash, top: 24 } : { top: 0 })),
 });
 router.afterEach((to) => {
   document.title = `${String(to.meta.title)} · ${brand.name}`;

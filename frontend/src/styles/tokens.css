@@ -68,31 +68,33 @@
   --gradient-accent: linear-gradient(140deg, #f8e9ba, #e3d3b7);
 }
 [data-skin='adventure'][data-theme='dark'] {
-  --background: #101f17;
-  --surface: #20372a;
-  --surface-elevated: #2c4433;
-  --overlay: rgb(4 13 9 / 80%);
-  --text-primary: #f5efe3;
-  --text-secondary: #c8caba;
-  --text-muted: #b7c1aa;
-  --text-on-primary: #13230e;
-  --primary: #b2d588;
-  --primary-hover: #c3e69a;
-  --primary-active: #9dc372;
-  --secondary: #d3bb90;
-  --accent: #edb769;
+  --background: #12161c;
+  --surface: #20262f;
+  --surface-elevated: #343e4b;
+  --overlay: rgb(8 12 19 / 82%);
+  --text-primary: #e8ebef;
+  --text-secondary: #c4cbd5;
+  --text-muted: #b4becb;
+  --text-on-primary: #121c29;
+  --primary: #aac4dd;
+  --primary-hover: #c5d8e9;
+  --primary-active: #98b3cf;
+  --secondary: #c3cedb;
+  --accent: #cfab65;
+  --gold: #cfab65;
+  --gold-hover: #e3c181;
   --success: #afd58b;
-  --warning: #edb769;
+  --warning: #edbc79;
   --error: #ffaaa0;
-  --info: #9ad4eb;
-  --border: #6b826b;
-  --border-strong: #a3b28e;
-  --border-decorative: #927440;
-  --focus-ring: #ffcf40;
-  --shadow-color: rgb(0 0 0 / 24%);
-  --glow-primary: 0 0 24px rgb(114 155 60 / 20%);
-  --gradient-primary: linear-gradient(145deg, #c0dc9d, #9bc06f);
-  --gradient-accent: linear-gradient(140deg, #34482d, #454326);
+  --info: #a7d2ef;
+  --border: #63748a;
+  --border-strong: #94a6bb;
+  --border-decorative: #90784e;
+  --focus-ring: #e4bf79;
+  --shadow-color: rgb(3 7 13 / 32%);
+  --glow-primary: 0 0 24px rgb(131 168 206 / 14%);
+  --gradient-primary: linear-gradient(145deg, #c0d3e6, #97b2cd);
+  --gradient-accent: linear-gradient(140deg, #283747, #353b45);
 }
 [data-skin='gaming'][data-theme='light'] {
   --background: #f1edfc;
@@ -232,13 +234,18 @@
   --gradient-primary: linear-gradient(175deg, #587535 0%, #476329 55%, #304c20 100%);
 }
 [data-skin='adventure'][data-theme='dark'] {
-  --material-light: rgb(246 188 77 / 7%);
-  --button-edge: #94b667;
-  --button-relief: #526e35;
-  --reward-border: #b2904e;
+  --material-light: rgb(155 187 222 / 5%);
+  --button-edge: #8da7c0;
+  --button-relief: #4a6078;
+  --reward-border: #b3965d;
   --shadow-medium: 0 12px 24px rgb(0 0 0 / 35%), 0 2px 3px rgb(0 0 0 / 25%);
-  --reward-light: radial-gradient(ellipse at 50% 0%, rgb(250 167 37 / 13%), transparent 58%);
-  --gradient-primary: linear-gradient(175deg, #c0dc9d 0%, #acd180 55%, #9bc06f 100%);
+  --reward-light: radial-gradient(ellipse at 50% 0%, rgb(207 171 101 / 11%), transparent 58%);
+  --gradient-primary: linear-gradient(175deg, #c0d3e6 0%, #aac4dd 55%, #97b2cd 100%);
+  --gradient-gold: linear-gradient(165deg, #f1dfb8 0%, #cfab65 48%, #b98f46 100%);
+  --gold-edge: #997844;
+  --gold-relief: #6d5533;
+  --art-halo: radial-gradient(ellipse, rgb(207 171 101 / 16%), transparent 67%);
+  --glow-gold: 0 0 28px rgb(207 171 101 / 16%);
 }
 [data-skin='gaming'] {
   --radius-control: 0.4rem 1rem 0.4rem 0.4rem;

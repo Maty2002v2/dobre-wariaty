@@ -159,3 +159,79 @@
 - Decyzja: kluczowana lista przestawia te same sekcje przy 1280 px, siatka ma 1/2/6 jednostek. Krajobrazy wybiera centralne `landscapePair`; tylko para ilustracji jest przemontowywana przy zmianie skórki. `BaseProgressBar` otrzymuje opcjonalny `valueText` dla rzeczywistego wyniku przekraczającego 100%.
 - Uzasadnienie: zgodna kolejność DOM/klawiatury, brak podwójnych instancji, czytelne stany i zachowanie istniejących komponentów.
 - Konsekwencje: menu pozostaje przy progach 01B. Nowe WebP 768/1280/1404 bez powiększania PNG, fallback krajobrazu i miniatury. Procent paska jest ograniczony tylko wizualnie; tekst i aria-valuetext pokazują wynik rzeczywisty. Link wideo musi mieć HTTP(S), dozwolony host i ścieżkę materiału; brak URL nie tworzy fałszywej akcji.
+
+## DW-021 — ranking i profile
+
+- Data: 2026-12-11.
+- Status: ZATWIERDZONA PRZEZ WŁAŚCICIELA w zleceniu 01D.1.
+- Decyzja: rankingi ogólny i miesięczny używają zdobytych PS, competition ranking i miesięcy Europe/Warsaw. Zero niesklasyfikowane; zamknięte wyniki są snapshotami, trofea trwałe dla wszystkich miejsc 1–3. Publiczna allowlista i pięć niezależnych domyślnie ukrytych pól profilu.
+- Uzasadnienie: porównywalność aktywności niezależna od wydawania i remisów, jasne reguły prywatności.
+- Konsekwencje: demonstracyjny odbiór aktualizuje saldo/sumę/miesiąc bez zmiany archiwum. Produkcja wymaga atomowego backendu, snapshotów, filtracji odpowiedzi i uzgodnienia korekt zamkniętych miesięcy. Pełne zasady: COMMUNITY_CHALLENGE.
+
+## DW-022 — kalendarz i wyniki TJM
+
+**Częściowo zastąpiona przez DW-026 (2026-12-12): kontynuacja po niepełnym dniu i dawny cykl życia są nieaktualne. Progresja i ochrona wyników pozostają.**
+
+- Data: 2026-12-11.
+- Status: ZATWIERDZONA PRZEZ WŁAŚCICIELA w zleceniu 01D.1.
+- Decyzja: po 1 powtórzeniu obu ćwiczeń, wzrost o 1 co 14 dni kalendarza Warszawy. Brak oficjalnych przerw, zamrożeń, resetu i nadrabiania. Jeden wynik dnia, znane nieujemne całkowite wartości, siedem statusów. Znaczniki publikacji opisują sumę, korekta ręczna ma pierwszeństwo, konflikt nie nadpisuje automatycznie.
+- Uzasadnienie: wieloletnia, przewidywalna progresja oraz audytowalne rzeczywiste wykonanie.
+- Konsekwencje: rzeczywisty start pozostaje do ustalenia; demo dnia 127 używa celu 10/10. Braki nie są zerami. Wyniki użytkowników i seria PS są niezależne. Integracje platform pozostają symulatorem.
+
+## DW-023 — lokalne modele, daty i ograniczone renderowanie
+
+**Publiczna historia 25 dni, cztery wykresy i rozbudowane statystyki zastąpione przez DW-025/027. Architektura, daty i izolacja DEV pozostają.**
+
+- Data: 2026-12-11.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym zakresie 01D.1.
+- Decyzja: czyste moduły frontend/community, store community współpracujący z demo-preview, allowlista publicProfile, ordinal dat cywilnych, stały zegar demo 2026-12-10. Historia 25 wpisów, wykresy 60 dni / 120 próbek, prognoza O(1) do miliona dni. DEV-only trasa warsztatu, osobna aktywacja administratora, brak trwałych mutacji.
+- Uzasadnienie: jedna spójna demonstracja bez przedwczesnego kontraktu API, zależności i backendu; kontrolowana wydajność wieloletniej historii oraz możliwość powtarzalnej weryfikacji.
+- Konsekwencje: reset/odświeżenie odtwarza fixture, wygląd i SPA zachowują dane. W produkcji puste strony i działający symulator. Kalendarz nie jest zależny od czasu trwania doby. Statystyki skuteczności/pokrycia i obsługa częściowo znanych wyników są opisane w COMMUNITY_CHALLENGE jako definicje prezentacyjne.
+
+## DW-024 — edycje filmów i audyt
+
+- Data: 2026-12-11.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym zakresie 01D.1.
+- Decyzja: zmiana opisu wpływająca na rozpoznany dzień/wynik wymaga ręcznego rozstrzygnięcia. Identyczny import nie tworzy dodatkowego audytu ani naliczenia; zgodna druga platforma tworzy relację. Usunięcie filmu nie usuwa wyniku. Audyt demonstracji ma deterministyczny czas i osobnego autora; UI pokazuje ostatnie 100 wpisów.
+- Uzasadnienie: ochrona korekt, powtarzalność i uniknięcie cichego nadpisania już znanej historii.
+- Konsekwencje: brak automatycznego rozstrzygania konfliktów i brak realnego pobierania danych. Produkcyjny transport, unikalność, transakcje, autoryzacja, monitoring i retencja audytu wymagają backendu. Bez adresu fixture nie tworzy linku do rzekomo istniejącego filmu.
+
+## DW-025 — Górska noc i kompaktowa prezentacja
+
+- Data: 2026-12-12.
+- Status: ZATWIERDZONA PRZEZ WŁAŚCICIELA, zlecenie 01D.1.1; realizacja do ręcznej oceny.
+- Decyzja: adventure dark używa palety C (#12161C, #20262F, #343E4B, #CFAB65, #E8EBEF); trzy pozostałe palety pozostają. Trzy puchary 2/1/3 grupują remisy, tabela ma scroll/sticky header i strony po 25. Wyzwanie ma sześć kompaktowych obszarów, bez osobnej historii i czterech wykresów.
+- Uzasadnienie: zgłoszone przez właściciela dominacja zieleni, zbyt długie strony i nadmiar statystyk.
+- Konsekwencje: nowe tokeny wyłącznie adventure dark, niezmienione ilustracje/solar/layout; wszystkie informacje historyczne dostępne przez kalendarz. Dotychczasowe asercje usuniętych elementów UI zastępujemy kontrolami nowego układu, nie usuwamy pozostałych scenariuszy.
+
+## DW-026 — jedno niepowtarzalne Wyzwanie TJM
+
+- Data: 2026-12-12.
+- Status: ZATWIERDZONA PRZEZ WŁAŚCICIELA; nadrzędna wobec wcześniejszej kontynuacji po opuszczonym dniu.
+- Decyzja: najwcześniejszy zakończony dzień z potwierdzonym niepełnym celem któregokolwiek ćwiczenia kończy wyzwanie. Brak danych wymaga potwierdzenia, dzień bieżący nie kończy wyzwania. Po końcu cel/czas/sumy są ograniczone; historia pozostaje. Bez restartu, wznowienia i edycji.
+- Uzasadnienie: fundamentalna zmiana zasad przez właściciela.
+- Konsekwencje: wspólne stany przed startem/w trakcie/oczekuje/zakończone na home i podstronie; wyniki po końcu wyłączone bez kasowania źródeł. Świadoma audytowana korekta pomyłki pozwala ponownie wyznaczyć stan tej samej historii. Produkcyjne szczegóły pozostają do ustalenia.
+
+## DW-027 — wyprowadzanie stanu i potwierdzanie korekt demonstracyjnych
+
+- Data: 2026-12-12.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym zakresie 01D.1.1.
+- Decyzja: czysty lifecycle wyprowadzany z deterministycznego zegara i rekordów. Zmiana daty końca przez ręczny zapis wymaga niepustej przyczyny i osobnego potwierdzenia przed/po. Import zmieniający zakończenie kierowany do konfliktu, po końcu zachowuje źródło bez zapisu treningu. Potwierdzony ciąg liczymy od startu do pierwszej luki/niepowodzenia. Progi czasu za luką oczekują weryfikacji.
+- Uzasadnienie: jeden spójny wynik bez duplikacji liczników, ochrona przed przypadkową zmianą końca, brak deklarowania niepotwierdzonych osiągnięć.
+- Konsekwencje: historia może skorygować wcześniejszą datę końca; źródła i audyt zostają. Domyślna fixture zmieniona na pełne dni z luką 85, aby nie przedstawiać dawnej porażki jako aktywnego wyzwania. Istnieją niezależne scenariusze zakończenia. Model nie jest finalnym kontraktem API.
+
+## DW-028 — uproszczony kalendarz i 28 progów
+
+- Data: 2026-12-12.
+- Status: ZATWIERDZONA PRZEZ WŁAŚCICIELA, zlecenie 01D.1.2; realizacja do ręcznej akceptacji.
+- Decyzja: cztery publiczne kategorie kalendarza, zachowane szczegóły i stany domenowe. Katalog 10 progów czasu i po 9 ćwiczeń, trzy kompaktowe sekcje i zwinięta pełna siatka. Ostatni próg nie ogranicza wyzwania.
+- Uzasadnienie: prostsza legenda i czytelna wieloletnia ścieżka bez nadmiaru domyślnie widocznych kart.
+- Konsekwencje: nowe warstwy prezentacji/obliczeń; bez zmian reguł zakończenia, audytu, PS, rankingu i backendu. Identyfikatory wcześniejszych progów zachowane.
+
+## DW-029 — pewność osiągnięć przy niepełnej historii
+
+- Data: 2026-12-12.
+- Status: ROBOCZA TECHNICZNA AGENTA w zatwierdzonym wymaganiu nieprzyznawania niepotwierdzonych osiągnięć 01D.1.2.
+- Decyzja: wartość postępu czasu pochodzi z confirmedRun; sumy ćwiczeń obejmują znane wyniki, a stan osiągnięcia i pewna data są rozpatrywane osobno. Wcześniejsza luka mogąca zmienić koniec lub datę przekroczenia daje oczekiwanie, bez ostatecznej daty. Nieosiągnięcie po końcu deklarujemy wyłącznie wtedy, gdy jest rozstrzygnięte dostępnymi danymi.
+- Uzasadnienie: nieznany wynik nie jest zerem, a późniejsza suma nie dowodzi kontynuacji przez lukę. Dzień końca wchodzi do sum ćwiczeń, ale nie jest kolejnym pełnym dniem ciągłości.
+- Konsekwencje: jedna stara asercja daty progu za 79 nieznanymi dniami zastąpiona sprawdzeniem stanu oczekującego i braku daty; pozostałe regresje zachowane. Pełna historia potwierdza daty. Korekta używa istniejącego audytu i potwierdzania końca.

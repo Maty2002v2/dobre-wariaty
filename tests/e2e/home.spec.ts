@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
-const shots = 'docs/assets/screenshots/etap-01c';
+const shots = 'test-results/stage-01c-regression';
 const mobileOrder = [
   'hero',
   'reward',
@@ -184,7 +184,7 @@ test('claim once synchronizes header, panels, profile, history, streak and own r
   const header = page.getByTestId('portal-header');
   await expect(header).toContainText('1 422');
   await expect(header).toContainText('127');
-  await expect(card(page, 'ranking').locator('[data-user-id="demo-user"]')).toContainText('1 422');
+  await expect(card(page, 'ranking').locator('[data-user-id="demo-user"]')).toContainText('1 652');
   await capture(page, 'reward-after');
   await page
     .getByTestId('daily-activity-module')
@@ -341,8 +341,8 @@ test('developer controls expose independent section and domain states; safe conf
   await page.getByRole('button', { name: 'Zastosuj podgląd filmu' }).click();
   await homeLink(page);
   await expect(card(page, 'ranking').locator('[data-user-id="demo-user"]')).toHaveCount(1);
-  await expect(card(page, 'ranking').locator('.is-own')).toContainText('1 420');
-  await expect(card(page, 'challenge')).toContainText('42 / 42');
+  await expect(card(page, 'ranking').locator('.is-own')).toContainText('3 000');
+  await expect(card(page, 'challenge')).toContainText('10 / 10');
   await expect(card(page, 'charity')).toContainText('125%');
   await expect(card(page, 'charity').getByRole('progressbar')).toHaveAttribute(
     'aria-valuenow',

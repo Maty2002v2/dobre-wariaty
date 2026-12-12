@@ -1,6 +1,6 @@
 # Dobre Wariaty
 
-Portal społeczności TJM — Dobre Wariaty. Etapy 00, 01A, 01A.1 i 01B są zaakceptowane. Etap 01C dostarcza modułową stronę główną z 11 obszarami, stanami danych i odbiorem PS wyłącznie w demonstracji. Zachowuje layout 01B, galerię, dwie skórki, naturalny cykl Warszawy i otoczenie. Produkcyjne konta, punkty i mechaniki społecznościowe nie są wdrożone. Raport do ręcznej akceptacji: [ETAP_01C_REPORT](docs/ETAP_01C_REPORT.md).
+Portal społeczności TJM — Dobre Wariaty. Etapy 00–01C są zaakceptowane. Etap 01D.1 rozszerza ranking, profile publiczne i Wyzwanie TJM, wyłącznie z izolowanymi danymi demonstracyjnymi. Zachowuje layout, cztery wyglądy i solar. Produkcyjne konta, PS, administracja i integracje platform nie są wdrożone. Raport: [ETAP_01D1_REPORT](docs/ETAP_01D1_REPORT.md).
 
 ## Wymagania
 
@@ -184,3 +184,42 @@ node scripts/verify-portal-build.mjs
 ```
 
 Jeżeli Chromium zainstalowano w niestandardowym katalogu, ustaw także `PLAYWRIGHT_BROWSERS_PATH`. Plansze po E2E: `node scripts/compose-home-screenshots.mjs`. Zależności i wersje narzędzi nie zmieniły się w 01C.
+
+## Sprawdzenie etapu 01D.1
+
+Uruchom `npm run dev`, a następnie otwórz:
+
+- `http://127.0.0.1:5173/ranking?podglad=uzytkownik` — ogólny ranking, 76 uczestników, remisy, wyszukiwanie i strony po 25.
+- `http://127.0.0.1:5173/ranking?podglad=uzytkownik&typ=miesieczny&miesiac=2026-11` — zakończony miesiąc.
+- `http://127.0.0.1:5173/spolecznosc/demo-ania` — publiczny profil z dobrowolnie widocznymi statystykami; `demo-user` ma domyślnie ukryte pola.
+- `http://127.0.0.1:5173/ustawienia?podglad=uzytkownik#prywatnosc` — pięć preferencji i ich podgląd.
+- `http://127.0.0.1:5173/wyzwanie` — dzień 127, cel 10/10, trzy sumy, kalendarz i kamienie milowe; symulator i zasady rozwijane.
+- `http://127.0.0.1:5173/dev/wyzwanie?podglad=uzytkownik` — osobny przycisk aktywacji administratora demonstracyjnego; zapisz wynik lub zasymuluj publikację.
+
+W Ustawieniach i galerii dostępny jest blok „Etap 01D.1”: stany danych, remisy, brak uczestników, długie nazwy, nieznane/częściowe wyniki, wyzwanie przed startem i historia 5001 dni. Kontrolki odtwarzają wybrany przykład. Nawiguj linkami portalu, aby zachować mutacje sesji. Odświeżenie/reset je usuwa; motyw i skórka zachowują dotychczasowe lokalne preferencje.
+
+Demonstracyjny dzień: 10 grudnia 2026. Data startu jest parametrem fixture, a rzeczywisty start pozostaje do ustalenia. Wspólne dane aktualizują ranking i wyzwanie na home. Kwota/seria odbioru z 01C nie zmieniły się; saldo 1420→1422, suma zdobytych PS 1650→1652, grudzień 20→22. Domyślne wykonanie dzisiejszego treningu jest nieznane, nie zerowe.
+
+Testy: `npm run check`, `npm run test:e2e`, `node scripts/verify-portal-build.mjs`, `npm audit`. Wymagany Chromium; przy instalacji z poprzednich etapów: `export PLAYWRIGHT_BROWSERS_PATH=/tmp/dobre-wariaty-playwright`. Build produkcyjny nie udostępnia warsztatu ani fikcyjnych danych, nawet z parametrami URL. Symulator matematyczny działa także bez danych.
+
+Historyczne screenshoty 01D.1: `docs/assets/screenshots/etap-01d1/`; plansze po testach: `node scripts/compose-community-screenshots.mjs`. Zrzuty regresji poprzednich etapów trafiają do ignorowanego `test-results`, bez nadpisywania historycznej dokumentacji.
+
+Zasady: [COMMUNITY_CHALLENGE](docs/COMMUNITY_CHALLENGE.md). Dalsze podłączenie: [BACKEND_INTEGRATION_01D1](docs/BACKEND_INTEGRATION_01D1.md). Bez nowych zależności, migracji i wdrożeń.
+
+## Sprawdzenie dopracowania 01D.1.1
+
+Na tej samej gałęzi `feature/stage-01d` uruchom `npm run dev`. Ranking: `/ranking?podglad=uzytkownik`, Wyzwanie: `/wyzwanie`, warsztat DEV: `/dev/wyzwanie?podglad=uzytkownik`.
+
+Ustawienia → adventure + ciemny: paleta „Górska noc”. W „Przykład rankingu” wybierz osiem remisów; podium zawsze ma trzy puchary, dodatkowe nazwy otwiera okno. „Znajdź mnie” przewija tabelę. „Przykład wyzwania” udostępnia aktywne, oczekujące, zakończone, zakończone z wcześniejszą luką i stan przed startem. Nawiguj linkami portalu, aby zachować stan.
+
+Domyślny przykład oczekuje na potwierdzenie dnia 85 (631/623 łącznie). Synchronizacja `#TJM_D85` w warsztacie potwierdza 7/7 i zmienia stan na aktywny. Niepełny zakończony dzień kończy wyzwanie; korekta zmieniająca zakończenie otwiera osobne potwierdzenie z przyczyną. Nie jest to restart ani nowa edycja. Brak logowania i prawdziwych API.
+
+Kontrole: `npm run check`, `npm run test:e2e`, `node scripts/verify-portal-build.mjs`, `npm audit`, `git diff --check`. Weryfikacja rzeczywistego buildu wymaga uprzedniego `npm run build`. Chromium i lokalne porty jak opisano wyżej. Nowe zrzuty/metryki/plansze: `docs/assets/screenshots/etap-01d1-1/`; zestawienie: `node scripts/compose-refinement-screenshots.mjs`.
+
+[Raport 01D.1.1](docs/ETAP_01D1_1_REPORT.md), [aktualne zasady](docs/COMMUNITY_CHALLENGE.md). Nie rozpoczynaj 01D.2 bez osobnego zlecenia.
+
+## Dopracowanie 01D.1.2 — kalendarz i kamienie milowe
+
+`/wyzwanie?podglad=uzytkownik`: cztery oznaczenia kalendarza, trzy sekcje postępu i domyślnie zwinięta pełna ścieżka 28 progów. Znane sumy i pewność historycznych osiągnięć są rozdzielone; domyślny przykład potwierdza 84 dni przed luką. W Ustawieniach dodatkowe testowe scenariusze pokazują 0/0, niezależne progi ćwiczeń, wysokie wartości i ukończony katalog. Nawiguj linkami portalu, aby zachować pamięciowy stan.
+
+[Raport 01D.1.2](docs/ETAP_01D1_2_REPORT.md), [aktualne reguły](docs/COMMUNITY_CHALLENGE.md). Nowe materiały: `docs/assets/screenshots/etap-01d1-2/`. `node scripts/capture-challenge-path.mjs after` mierzy kalendarz/legendę/ścieżkę na działającym dev; `before` chroni istniejącą bazę przed nadpisaniem. Zestawienie: `node scripts/compose-challenge-path.mjs`. Kontrole i uruchomienie pozostają takie jak wyżej. Bez nowych zależności lub funkcji backendowych.

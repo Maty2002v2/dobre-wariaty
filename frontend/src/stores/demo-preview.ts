@@ -10,12 +10,16 @@ import {
 } from '../demo/home';
 import type { HomeData, HomeSectionId, SectionStatus } from '../home/types';
 
+import { useCommunityStore } from './community';
+
 export const useDemoPreviewStore = defineStore('demo-preview', () => {
   const enabled = import.meta.env.DEV;
   const query = new URLSearchParams(window.location.search);
   const requested = query.get('scenariusz');
   const scenario = ref<HomeScenario>(enabled && isHomeScenario(requested) ? requested : 'standard');
   const initial = createHomeScenario(scenario.value);
+  const community = useCommunityStore();
+  community.reset(scenario.value, initial.user.name, initial.user.streakDays, initial.user.points);
   const mode = ref<PreviewMode>(resolvePreviewMode(enabled, window.location.search));
   const user = ref(initial.user);
   const reward = ref(initial.reward);
@@ -31,6 +35,7 @@ export const useDemoPreviewStore = defineStore('demo-preview', () => {
     user.value = next.user;
     reward.value = next.reward;
     home.value = next.home;
+    community.reset(value, next.user.name, next.user.streakDays, next.user.points);
   }
   function resetScenario() {
     setScenario(scenario.value);
@@ -44,6 +49,7 @@ export const useDemoPreviewStore = defineStore('demo-preview', () => {
     }
     // Apply the supplied demonstration snapshot once; never calculate production rewards.
     Object.assign(user.value, reward.value.after);
+    community.earned(reward.value.amount, user.value.streakDays);
     reward.value.status = 'claimed';
     const today = reward.value.week.find((day) => day.today);
     if (today) today.status = 'done';
@@ -66,38 +72,14 @@ export const useDemoPreviewStore = defineStore('demo-preview', () => {
   function rankingVariant(value: 'standard' | 'one' | 'two' | 'top' | 'unranked') {
     if (!enabled) return;
     retrySection('ranking');
-    const section = home.value.ranking;
-    if (section.status !== 'ready') return;
-    if (value === 'one' || value === 'two')
-      section.data.entries = section.data.entries.slice(0, value === 'one' ? 1 : 2);
-    if (value === 'top')
-      section.data.entries[1] = {
-        id: user.value.id,
-        name: user.value.name,
-        points: user.value.points,
-        position: 2,
-      };
-    if (value === 'unranked') delete section.data.personalPosition;
+    community.setRankingCase(value);
   }
   function challengeVariant(value: 'not-started' | 'before' | 'partial' | 'complete' | 'unknown') {
     if (!enabled) return;
     retrySection('challenge');
-    const section = home.value.challenge;
-    if (section.status !== 'ready') return;
-    section.data.status = value === 'unknown' ? 'before' : value;
-    if (value === 'partial') {
-      section.data.pushupsDone = 20;
-      section.data.pullupsDone = 5;
-    }
-    if (value === 'complete') {
-      section.data.pushupsDone = 42;
-      section.data.pullupsDone = 12;
-    }
-    if (value === 'unknown') {
-      delete section.data.pushupsDone;
-      delete section.data.pullupsDone;
-    }
+    community.setChallengeCase(value);
   }
+
   function charityVariant(value: 'active' | 'completed' | 'closed' | 'no-goal' | 'exceeded') {
     if (!enabled) return;
     retrySection('charity');
@@ -119,6 +101,70 @@ export const useDemoPreviewStore = defineStore('demo-preview', () => {
     section.data.platform = platform;
     if (!thumbnail) delete section.data.thumbnail;
   }
+  const publicHome = computed<HomeData>(() => {
+    const result = { ...home.value };
+    if (enabled && result.ranking.status === 'ready') {
+      const own = community.overall.find((row) => row.id === user.value.id);
+      result.ranking = {
+        status: 'ready',
+        data: {
+          entries: community.overall
+            .filter((row) => row.position !== null)
+            .map((row) => ({
+              id: row.id,
+              name: row.name,
+              points: row.score,
+              position: row.position!,
+            })),
+          ...(own?.position ? { personalPosition: own.position } : {}),
+        },
+      };
+    }
+    if (
+      enabled &&
+      result.challenge.status === 'ready' &&
+      community.today &&
+      community.stats &&
+      community.lifecycle
+    ) {
+      const life = community.lifecycle;
+      const day = community.today;
+      const record = life.endDay ? community.state.challenge.records[life.endDay] : day.record;
+      result.challenge = {
+        status: 'ready',
+        data: {
+          id: 'demo-tjm',
+          status:
+            life.phase === 'ended'
+              ? 'ended'
+              : life.phase === 'pending'
+                ? 'pending'
+                : day.status === 'before'
+                  ? 'not-started'
+                  : day.status === 'completed'
+                    ? 'complete'
+                    : day.record && (day.record.pushups || day.record.pullups)
+                      ? 'partial'
+                      : 'before',
+          day: life.days,
+          ...(life.endDate ? { endDate: life.endDate } : {}),
+          incomplete: !life.completeHistory,
+          pushupGoal: life.goal,
+          pullupGoal: life.goal,
+          ...(record ? { pushupsDone: record.pushups, pullupsDone: record.pullups } : {}),
+          totalPushups: community.stats.pushups,
+          totalPullups: community.stats.pullups,
+        },
+      };
+    }
+    for (const id of ['ranking', 'challenge'] as const) {
+      const status = id === 'ranking' ? community.rankingStatus : community.challengeStatus;
+      if (enabled && status !== 'ready')
+        result[id] =
+          status === 'error' ? { status, message: 'Nie udało się odczytać danych.' } : { status };
+    }
+    return result;
+  });
   return {
     enabled,
     mode: readonly(mode),
@@ -126,6 +172,7 @@ export const useDemoPreviewStore = defineStore('demo-preview', () => {
     user: readonly(user),
     reward: readonly(reward),
     home,
+    publicHome,
     scenario: readonly(scenario),
     setMode,
     setScenario,

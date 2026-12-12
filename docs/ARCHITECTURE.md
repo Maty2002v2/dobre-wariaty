@@ -82,3 +82,29 @@ Dane osobiste są współdzielone przez nagłówek, panele, profil, historię pu
 Poniżej 1280 px lista kluczy komponentów zachowuje kolejność mobilną (ranking przed wyzwaniem). Od 1280 px te same instancje są przemieszczane w DOM do układu desktopowego, bez duplikacji i bez rozbieżności wizualnej/fokusowej. `matchMedia` ma cleanup. Siatka przechodzi z jednej kolumny do dwóch od 768 px i sześciu jednostek od 1280 px. Progi i zachowanie menu 01B pozostają nietknięte.
 
 Krajobraz wybiera `landscapePair(skin)` w centralnym katalogu. `LandscapeBanner` przyjmuje opcjonalne `skin` i `compact`; `PairedArtwork` zachowuje przenikanie po decode. Zmiana skórki wymienia tylko parę obrazów; nie odtwarza layoutu ani store. Błąd obrazu pozostawia tekst na semantycznej powierzchni. Backend/shared i ekonomia nie zostały rozszerzone. Przyszłe API może dostarczyć dane do tych samych komponentów; zatwierdzanie jego kontraktów nastąpi osobno.
+
+## Ranking i Wyzwanie TJM 01D.1
+
+Czyste moduły `community/calendar`, `ranking`, `challenge`, `sync` oddzielają obliczenia od Vue. `community/fixtures` tworzy niezależne deterministyczne kopie. Nie są kontraktem API ani implementacją backendu. Store `community` posiada uczestników, zamknięte snapshoty i stan treningów/publikacji/audytu; istniejący `demo-preview` inicjalizuje scenariusz i zgłasza jednorazowy odbiór. `publicHome` wyprowadza ranking/trening z tego samego stanu co podstrony, bez użycia salda w rankingu.
+
+Router zachowuje katalog/menu 01B, zastępując komponenty tras ranking/challenge. Dodatkowe `/spolecznosc/:id` i DEV-only `/dev/wyzwanie` są podrzędne wobec tego samego layoutu. Profil otrzymuje allowlistę pól, nie prywatne konto. Prywatność w istniejących Ustawieniach nie tworzy pełnego panelu konta. Trasa administratora jest rejestrowana warunkowo podczas kompilacji, a każda mutacja sprawdza DEV i osobny stan administratora. W produkcji brak fixture i kont, strony mają empty; pozostaje niezależny symulator.
+
+Data cywilna → ordinal UTC służy wyłącznie odejmowaniu dni kalendarza; konwersja chwil do dat/miesięcy używa Europe/Warsaw. Nie zmieniono algorytmu solar. Historia renderuje 25 dni, wykresy rzeczywiste ostatnie 60, prognoza do 120 próbek z sumą O(1). Archiwum pozostaje snapshotem, trofea są projekcją zamkniętych wyników. Importy identyfikujemy platformą + ID, bez sumowania rezultatów. Audyt zawiera kopie poprzedniego/nowego zapisu i pozostaje prywatnym stanem warsztatu.
+
+Zasady i definicje: [COMMUNITY_CHALLENGE](COMMUNITY_CHALLENGE.md). Granice przyszłego serwera i decyzje produkcyjne: [BACKEND_INTEGRATION_01D1](BACKEND_INTEGRATION_01D1.md). Backend/shared, bindingi, pakiety i lockfile bez zmian.
+
+## Dopracowanie 01D.1.1
+
+`community/lifecycle.ts` wyprowadza stan/czas/cel/koniec/luki/wykluczone zapisy oraz wpływ proponowanej korekty. `challengeStats`, `trainingDay` i `milestones` respektują tę samą granicę. Kalendarz oblicza lifecycle raz dla zestawu komórek, a statystyki raz przed iteracją — bez kwadratowego skanowania historii. Nie ma produkcyjnego schedulera. Snapshot przed/po i potwierdzenie są częścią audytu ręcznych zapisów; import po końcu zachowuje publikację bez aktualizacji treningu.
+
+`RankingPodium` współdzieli trzy grupy i dostępny BaseModal, natywna tabela ma własny scroll oraz strony 25. Parametr `wiersz` odtwarza wewnętrzny scroll po powrocie z profilu. Zmiana query na tej samej trasie ranking nie przewija dokumentu. `ExerciseTile` i `ChallengeMilestones` wydzielają aktualne elementy widoku, bez nowych abstrakcji API. Dotychczasowy LineChart nadal obsługuje symulator; osobna publiczna lista historii i cztery wykresy zostały usunięte z kompozycji strony.
+
+Nowa paleta jest ograniczona do tokenów adventure dark. Nie zmieniono backendu/shared, bindingów, manifestów, zależności, assetów ani preferencji/solar. Pełne nowe reguły i konsekwencje przyszłego API: COMMUNITY_CHALLENGE oraz BACKEND_INTEGRATION_01D1.
+
+## Kalendarz i kamienie milowe 01D.1.2
+
+`community/calendar-presentation.ts` mapuje zachowane stany dnia na cztery publiczne oznaczenia, korzystając z wyprowadzonego końca. Komponenty nie zmieniają reguł lifecycle. `community/milestones.ts` ma jeden katalog 28 progów, projekcję kompatybilnego API `milestones` oraz obliczenia pewności i postępu. `challenge.ts` re-eksportuje API; zależność w przeciwnym kierunku jest tylko typem, bez cyklu wykonania.
+
+Obliczenia przechodzą raz po okresie wyzwania, z 18 stałymi progami ćwiczeń, O(dni × stały katalog). Kalendarz nadal renderuje tylko miesiąc. Pełna siatka ma 28 małych wpisów, a nie historię wszystkich dni. Daty osiągnięcia nie są dodatkowym mutowalnym stanem i są przeliczane po korekcie. Nie zmieniono `lifecycle`, `sync`, progresji, API, backendu, rankingu ani kontraktów profili.
+
+Historyczne screenshoty 01D.1.1 są chronione; stare E2E zapisują regresję do ignorowanego `test-results/stage-01d1-1-regression`. Nowe materiały i pomiary trafiają do `docs/assets/screenshots/etap-01d1-2/`.

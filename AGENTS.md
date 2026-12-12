@@ -1,7 +1,7 @@
 # Zasady pracy nad projektem
 
 1. Przed zadaniem przeczytaj README, REQUIREMENTS, ROADMAP i dokumentację dotyczącą zmiany.
-2. Implementuj wyłącznie zatwierdzony zakres bieżącego zadania. Aktualny etap 01C obejmuje modułową stronę główną, jej stany demonstracyjne i zatwierdzone krajobrazy gamingowe. Etapy 00, 01A, 01A.1 i 01B są zaakceptowane. Zachowaj layout 01B; nie rozpoczynaj 01D, animacji 01E ani przebudowy 01F bez osobnego zlecenia.
+2. Implementuj wyłącznie zatwierdzony zakres bieżącego zadania. Etap 01D.1.2 upraszcza publiczny kalendarz Wyzwania TJM do czterech oznaczeń i rozszerza katalog kamieni milowych do 28. Zachowaj zasady zakończenia i audytu z 01D.1.1, ranking, layout, cztery palety i backend. Przeczytaj docs/COMMUNITY_CHALLENGE.md i DW-026–029. Nie rozpoczynaj 01D.2–01D.4, 01E ani 01F bez osobnego zlecenia.
 3. Nie zmieniaj zasad biznesowych bez zgody właściciela.
 4. Sprzeczności wymagające istotnej decyzji przedstaw właścicielowi; nie rozstrzygaj ich po cichu.
 5. Oddzielaj logikę biznesową od UI; wspólne kontrakty umieszczaj w shared.

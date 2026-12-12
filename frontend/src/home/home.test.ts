@@ -84,7 +84,7 @@ describe('supplied home data, not a production economy', () => {
     ).toContain('1 422');
     expect(element.querySelector('[data-home-section="streak"]')?.textContent).toContain('127');
     expect(clean(element.querySelector('[data-user-id="demo-user"]')?.textContent ?? '')).toContain(
-      '1 422',
+      '1 652',
     );
     expect(element.querySelector('[aria-live="polite"]')?.textContent).toContain('Odebrano +2 PS');
     expect(element.querySelector<HTMLButtonElement>('.reward-button')?.disabled).toBe(true);
@@ -151,7 +151,7 @@ describe('supplied home data, not a production economy', () => {
   });
 });
 
-describe('ranking uses provided positions', () => {
+describe('ranking preview uses calculated earned scores', () => {
   it.each([0, 1, 2, 3])('renders %s real rows and never invents missing people', (count) => {
     const { plugins } = setup();
     const data = createHomeData().ranking;
@@ -165,16 +165,16 @@ describe('ranking uses provided positions', () => {
     if (!count) expect(element.textContent).toContain('Ranking zapełni się');
     expect(element.querySelector('.own-ranking')).toBeNull();
   });
-  it('highlights a top member once, updates points without sorting, and handles unknown own position', () => {
+  it('highlights a top member once, updates earned PS, and handles an unclassified user', () => {
     const { preview } = setup();
     preview.setMode('member');
     const getRanking = (): RankingData => {
-      if (preview.home.ranking.status !== 'ready') throw new Error('Expected ranking');
-      return preview.home.ranking.data;
+      if (preview.publicHome.ranking.status !== 'ready') throw new Error('Expected ranking');
+      return preview.publicHome.ranking.data;
     };
-    expect(rankingPreview(getRanking(), preview.user).own?.position).toBe(12);
+    expect(rankingPreview(getRanking(), preview.user).own?.position).toBe(39);
     preview.claimReward();
-    expect(rankingPreview(getRanking(), preview.user).own?.points).toBe(1422);
+    expect(rankingPreview(getRanking(), preview.user).own?.points).toBe(1652);
     preview.rankingVariant('top');
     const result = rankingPreview(getRanking(), preview.user);
     expect(result.top.filter((entry) => entry.id === preview.user.id)).toHaveLength(1);
@@ -190,21 +190,21 @@ describe('creator training, helping and videos', () => {
   it('distinguishes planned, completed, unknown and not-started training', async () => {
     const { preview, plugins } = setup();
     const { element } = mountComponent(
-      defineComponent(() => () => h(TjmChallengeCard, { section: preview.home.challenge })),
+      defineComponent(() => () => h(TjmChallengeCard, { section: preview.publicHome.challenge })),
       plugins,
     );
-    expect(clean(element.textContent)).toContain('0 / 42');
-    expect(clean(element.textContent)).toContain('0 / 12');
+    expect(clean(element.textContent)).toContain('Brak danych / 10');
+    expect(clean(element.textContent)).toContain('Brak danych / 10');
     preview.challengeVariant('partial');
     await nextTick();
-    expect(clean(element.textContent)).toContain('20 / 42');
+    expect(clean(element.textContent)).toContain('7 / 10');
     preview.challengeVariant('complete');
     await nextTick();
-    expect(clean(element.textContent)).toContain('42 / 42');
+    expect(clean(element.textContent)).toContain('10 / 10');
     preview.challengeVariant('unknown');
     await nextTick();
-    expect(clean(element.textContent)).toContain('Brak danych / 42');
-    expect(clean(element.textContent)).not.toContain('0 / 42');
+    expect(clean(element.textContent)).toContain('Brak danych / 10');
+    expect(clean(element.textContent)).not.toContain('0 / 10');
     preview.challengeVariant('not-started');
     await nextTick();
     expect(element.querySelector('dl')).toBeNull();

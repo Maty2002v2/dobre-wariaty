@@ -23,7 +23,7 @@ const status = computed(() =>
     route="ranking"
     @retry="$emit('retry')"
   >
-    <ol class="ranking-rows" aria-label="TOP 3">
+    <ol class="ranking-rows" aria-label="Czołówka rankingu ogólnego">
       <li
         v-for="entry in rows?.top"
         :key="entry.id"
@@ -42,9 +42,10 @@ const status = computed(() =>
       <span>{{ rows.own.position }}.</span><strong>{{ rows.own.name }} <small>· Ty</small></strong
       ><PointsAmount :amount="rows.own.points" :size="20" />
     </div>
-    <p v-else-if="rows?.unranked" class="unranked">
-      Twoja pozycja nie została jeszcze przydzielona.
+    <p v-if="rows && rows.remaining > 0" class="unranked">
+      Jeszcze {{ rows.remaining }} osób na miejscach 1–3. Zobacz pełny ranking.
     </p>
+    <p v-if="rows?.unranked" class="unranked">Twoja pozycja nie została jeszcze przydzielona.</p>
   </HomeSection>
 </template>
 <style scoped>
